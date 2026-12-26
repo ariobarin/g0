@@ -1,12 +1,12 @@
-# P300 Pro
+# G0-300
 
 **A 300 × 300 × 300 mm open-source CoreXY 3D printer — full parametric CadQuery CAD, BOM, FEA, code-generated wiring schematics, Klipper firmware, and slicer.**
 
-![P300 Pro](docs/images/full_iso_front_right.webp)
+![G0-300](docs/images/full_iso_front_right.webp)
 
 **Status:** Software-verified virtual prototype (not yet physically built or powered).
 
-**Full 3D CAD assembly:** [P300_CoreXY_Full_Assembly.step](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) opens directly in FreeCAD, Fusion, or SolidWorks with nested subassemblies, fasteners, and earth points intact.
+**Full 3D CAD assembly:** [P300_CoreXY_Full_Assembly.step](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) opens directly in FreeCAD, Fusion, or SolidWorks with nested subassemblies, fasteners, and earth points intact.
 
 ## Start Here
 
@@ -15,7 +15,7 @@
 | Build the machine | [Assembly manual](docs/ASSEMBLY_MANUAL.md) |
 | Compare build tiers | [Budget options](bom/BUDGET_OPTIONS.md) |
 | Source components | [BOM.csv](bom/BOM.csv) · [BOM report](bom/BOM_REPORT.md) |
-| Inspect full 3D assembly | [Full assembly STEP](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) |
+| Inspect full 3D assembly | [Full assembly STEP](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) |
 | Print parts | [58 STL files](cad/exports/stl) · [Print settings & quantities](docs/ASSEMBLY_MANUAL.md#section-1-3d-printing-guide) |
 | Wire & ground mains | [Wiring guide](electronics/WIRING_AND_ELECTRONICS.md) · [Wiring diagram](electronics/wiring_diagram.png) |
 | Configure Klipper | [printer.cfg](software/firmware/printer.cfg) · [macros.cfg](software/firmware/macros.cfg) |
@@ -43,16 +43,16 @@
 
 | Tier | Parts cost | Configuration | CAD included? |
 |---|---:|---|---|
-| **P300 Pro** | **$787.09** | Full CoreXY with MGN12H rails, triple TR8×2 Z, HGX-Lite direct drive | Yes (complete) |
-| **P300-Donor** | **$514.15** | Used Ender 3 Max donor adapted onto the Pro frame, rails, and Z stage | Partial (adapt donor head/bed) |
-| **P300-Eco** | **$297.78** | V-slot wheels, TR8×8 screws, Bowden extruder, 240 °C hotend | Parts list only |
+| **G0-300** | **$787.09** | Full CoreXY with MGN12H rails, triple TR8×2 Z, HGX-Lite direct drive | Yes (complete) |
+| **G0-300 Donor** | **$514.15** | Used Ender 3 Max donor adapted onto the Pro frame, rails, and Z stage | Partial (adapt donor head/bed) |
+| **G0-300 Eco** | **$297.78** | V-slot wheels, TR8×8 screws, Bowden extruder, 240 °C hotend | Parts list only |
 
 ## Folder Structure
 
 | Folder | Contents |
 |---|---|
 | [bom/](bom) | Parts lists, pricing, [component_specs.json](bom/component_specs.json), budget verifiers |
-| [cad/](cad) | CadQuery source ([params.py](cad/params.py)), 58 STLs, assembly tree, mates; STEP on [v1.0 Release](https://github.com/ariobarin/p-series/releases/tag/v1.0) |
+| [cad/](cad) | CadQuery source ([params.py](cad/params.py)), 58 STLs, assembly tree, mates; STEP on [v1.0 Release](https://github.com/ariobarin/g0/releases/tag/v1.0) |
 | [analysis/](analysis) | Orthotropic FEA, motion dynamics, thermal, and tolerance scripts ([ENGINEERING_ANALYSIS.md](analysis/ENGINEERING_ANALYSIS.md)) |
 | [electronics/](electronics) | Wiring guide, code-generated diagram, [WIRE_SCHEDULE.csv](electronics/WIRE_SCHEDULE.csv) |
 | [software/](software) | `p300_studio` slicer & simulator, Klipper configs, OrcaSlicer profile, test suite |

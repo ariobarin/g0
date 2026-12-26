@@ -14,7 +14,7 @@
 
 <p align="center">
   <b><a href="https://g0.ariobarin.com">Interactive 3D Studio (g0.ariobarin.com)</a></b> ·
-  <b><a href="https://github.com/ariobarin/p-series/releases/tag/v1.0">STEP Assemblies &amp; Build Films (v1.0)</a></b> ·
+  <b><a href="https://github.com/ariobarin/g0/releases/tag/v1.0">STEP Assemblies &amp; Build Films (v1.0)</a></b> ·
   <b><a href="https://github.com/ariobarin/agentic-mechatronics">Verification Toolchain (mechkit)</a></b>
 </p>
 
@@ -39,15 +39,15 @@
 | **Component BOM** | **$787.09** | **$320.94** ($338.19 with Pi Zero 2 W) |
 | **Full documentation** | [p300-corexy/README.md](p300-corexy/README.md) | [p180-mini/README.md](p180-mini/README.md) |
 
-*Component pricing recorded December 25–26, 2026, excluding shipping, tax, and filament. A low-cost parts-only BOM variant (`P300-Eco`, $297.78, no CAD) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md). P180 Mini targets builders who want an open Klipper desktop machine with a 100 °C bed, off-the-shelf serviceable components, and full parametric CAD ownership rather than a closed-ecosystem consumer appliance.*
+*Component pricing recorded December 25–26, 2026, excluding shipping, tax, and filament. A low-cost parts-only BOM variant (`G0-300 Eco`, $297.78, no CAD) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md). G0-180 targets builders who want an open Klipper desktop machine with a 100 °C bed, off-the-shelf serviceable components, and full parametric CAD ownership rather than a closed-ecosystem consumer appliance.*
 
 ---
 
 ## Inside the Machines
 
-| **P300 Pro** | **P180 Mini** |
+| **G0-300** | **G0-180** |
 |:---:|:---:|
-| [![P300 Pro exploded into five subsystems](p300-corexy/docs/images/full_exploded.webp)](p300-corexy/README.md) | [![P180 Mini exploded](p180-mini/docs/images/p180_exploded.webp)](p180-mini/README.md) |
+| [![G0-300 exploded into five subsystems](p300-corexy/docs/images/full_exploded.webp)](p300-corexy/README.md) | [![G0-180 exploded](p180-mini/docs/images/p180_exploded.webp)](p180-mini/README.md) |
 | 517 modeled parts across five modular subsystems | 367 modeled parts on four square-cut 2040 aluminum extrusions |
 | [![P300 toolhead cutaway](p300-corexy/docs/images/toolhead_cutaway_side.webp)](p300-corexy/cad/toolhead.py) | [![P180 toolhead](p180-mini/docs/images/p180_toolhead_detail.webp)](p180-mini/cad/toolhead.py) |
 | Sectioned 9.576:1 open-bay HGX-Lite gear drive & TZ-V6 hotend | Compact direct-drive carriage with 3 printed parts |
@@ -58,13 +58,13 @@
 
 Every rigid component enters along its true physical installation vector, swept against all previously installed parts to verify zero insertion collisions. Flexible parts (belts, PTFE tubing, wiring) are explicitly excluded from rigid path sweeps.
 
-| **P300 Pro — Live Assembly Preview** | **P180 Mini — Live Assembly Preview** |
+| **G0-300 — Live Assembly Preview** | **G0-180 — Live Assembly Preview** |
 |:---:|:---:|
-| [![P300 Pro animated assembly preview](docs/media/readme_p300_assembly.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [![P180 Mini animated assembly preview](docs/media/readme_p180_assembly.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
-| [Full 32-step build film (2:21 · 1080p MP4)](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [Full 23-step build film (1:45 · 1080p MP4)](https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
+| [![G0-300 animated assembly preview](docs/media/readme_p300_assembly.webp)](https://github.com/ariobarin/g0/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [![G0-180 animated assembly preview](docs/media/readme_p180_assembly.webp)](https://github.com/ariobarin/g0/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
+| [Full 32-step build film (2:21 · 1080p MP4)](https://github.com/ariobarin/g0/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [Full 23-step build film (1:45 · 1080p MP4)](https://github.com/ariobarin/g0/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
 
-- **[Product Film (37 s · 1080p 60 fps)](https://github.com/ariobarin/p-series/releases/download/v1.0/PSeries_Launch_Trailer.mp4)** — Both printers exploding, snapping together, and running full travel.
-- **[One-Shot Mechanical Fly-Through (66 s · 1080p)](https://github.com/ariobarin/p-series/releases/download/v1.0/PSeries_Engineering_Details_Keynote.mp4)** — Continuous single-camera flight inside P300 Pro: free leadscrew tops, CoreXY belt planes, 90° capstan clamp, thermal bed expansion, and shielded mains barrier.
+- **[Product Film (37 s · 1080p 60 fps)](https://github.com/ariobarin/g0/releases/download/v1.0/PSeries_Launch_Trailer.mp4)** — Both printers exploding, snapping together, and running full travel.
+- **[One-Shot Mechanical Fly-Through (66 s · 1080p)](https://github.com/ariobarin/g0/releases/download/v1.0/PSeries_Engineering_Details_Keynote.mp4)** — Continuous single-camera flight inside G0-300: free leadscrew tops, CoreXY belt planes, 90° capstan clamp, thermal bed expansion, and shielded mains barrier.
 
 ---
 
@@ -114,11 +114,11 @@ Both printers went through multi-wave independent mechanical, electrical, fasten
 <details>
 <summary><b>Full revision trail &amp; raw independent engineering audit reports</b></summary>
 
-- **P300 Pro — Wave 1:** [Mechanical](p300-corexy/docs/PRINCIPAL_ME_AUDIT.md) · [Electrical](p300-corexy/docs/ELECTRICAL_SAFETY_AUDIT.md) · [Fasteners](p300-corexy/docs/FASTENER_AND_ASSEMBLY_AUDIT.md) · [DFM](p300-corexy/docs/DFM_AUDIT.md)
-- **P300 Pro — Change Order:** [REV3_ECO.md](p300-corexy/docs/REV3_ECO.md)
-- **P300 Pro — Wave 2:** [Mechanical](p300-corexy/docs/AUDIT_WAVE2_MECH.md) · [Mechatronics](p300-corexy/docs/AUDIT_WAVE2_MECHATRONICS.md)
-- **P300 Pro — Wave 3:** [Mechanical](p300-corexy/docs/AUDIT_WAVE3_MECHANICAL.md) · [Electrical](p300-corexy/docs/AUDIT_WAVE3_ELECTRICAL.md) · [Toolhead](p300-corexy/docs/AUDIT_WAVE3_TOOLHEAD.md) · [Software](p300-corexy/docs/AUDIT_WAVE3_SOFTWARE.md)
-- **P180 Mini:** [Audit Wave 1](p180-mini/docs/P180_INDEPENDENT_AUDIT.md) · [Audit Wave 2](p180-mini/docs/P180_AUDIT_WAVE2.md)
+- **G0-300 — Wave 1:** [Mechanical](p300-corexy/docs/PRINCIPAL_ME_AUDIT.md) · [Electrical](p300-corexy/docs/ELECTRICAL_SAFETY_AUDIT.md) · [Fasteners](p300-corexy/docs/FASTENER_AND_ASSEMBLY_AUDIT.md) · [DFM](p300-corexy/docs/DFM_AUDIT.md)
+- **G0-300 — Change Order:** [REV3_ECO.md](p300-corexy/docs/REV3_ECO.md)
+- **G0-300 — Wave 2:** [Mechanical](p300-corexy/docs/AUDIT_WAVE2_MECH.md) · [Mechatronics](p300-corexy/docs/AUDIT_WAVE2_MECHATRONICS.md)
+- **G0-300 — Wave 3:** [Mechanical](p300-corexy/docs/AUDIT_WAVE3_MECHANICAL.md) · [Electrical](p300-corexy/docs/AUDIT_WAVE3_ELECTRICAL.md) · [Toolhead](p300-corexy/docs/AUDIT_WAVE3_TOOLHEAD.md) · [Software](p300-corexy/docs/AUDIT_WAVE3_SOFTWARE.md)
+- **G0-180:** [Audit Wave 1](p180-mini/docs/P180_INDEPENDENT_AUDIT.md) · [Audit Wave 2](p180-mini/docs/P180_AUDIT_WAVE2.md)
 
 </details>
 
@@ -138,13 +138,13 @@ Both printers went through multi-wave independent mechanical, electrical, fasten
 
 Clone hardware varies across vendors. Measure purchased parts with calipers before slicing:
 
-**P300 Pro** ([complete QC table](p300-corexy/docs/ASSEMBLY_MANUAL.md#caliper-qc-gate))
+**G0-300** ([complete QC table](p300-corexy/docs/ASSEMBLY_MANUAL.md#caliper-qc-gate))
 - [ ] HGX-Lite gears meshed over both 3 mm pins: `21.66 mm ± 0.10 mm` (verify before printing extruder housing, motor plate, or lever)
 - [ ] TZ-V6 hotend top mounting bores: M2.5, `3.5 mm` deep, `15.0 mm` center-to-center
 - [ ] MGN12**H** carriages: `20 × 20 mm` hole pattern, `13.0 mm` height, matched across all three rails
 - [ ] 2020 extrusions (`20.0 mm` width, `6.0 mm` slot), heated bed (`240 × 240 mm` holes, Ø8 mm copper keepout), and MOSFET hole pattern (`54 × 43` or `62.8 × 37.8 mm`)
 
-**P180 Mini** ([complete arrival check](p180-mini/docs/ASSEMBLY_MANUAL.md#step-0-check-what-arrived))
+**G0-180** ([complete arrival check](p180-mini/docs/ASSEMBLY_MANUAL.md#step-0-check-what-arrived))
 - [ ] HGX-Lite body mounting hole spacing (unpublished by vendors; `toolhead_plate` depends on it)
 - [ ] Lead screw pitch: 10 turns must move the nut exactly **`20 mm`** (`TR8×2`; an `80 mm` `TR8×8` screw will back-drive when unpowered)
 - [ ] 2040 aluminum bars (`305 / 305 / 310 / 200 mm`, square within `0.05 mm`), bed (`170 × 170 mm` holes, `5.0 mm` thick, `6–7 Ω`), and blind-hole screw stickout
@@ -157,8 +157,8 @@ Clone hardware varies across vendors. Measure purchased parts with calipers befo
 Requires Python 3.12. Run commands from the repository root:
 
 ```bash
-git clone https://github.com/ariobarin/p-series
-cd p-series
+git clone https://github.com/ariobarin/g0
+cd g0
 python -m venv .venv
 .venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -174,18 +174,18 @@ pip install -r requirements.txt
 | Strict DFM & hardware linter | `python p300-corexy/docs/dfm_check.py --strict` · `python p300-corexy/lint_hardware.py` |
 | P180 geometry & mate verification | `python p180-mini/cad/verify_p180.py` |
 
-*Full STEP assemblies live on the [v1.0 GitHub Release](https://github.com/ariobarin/p-series/releases/tag/v1.0) to keep git clones fast. Export them with `assembly.py` or download them into each printer's `cad/exports/` directory before running STEP-dependent checks.*
+*Full STEP assemblies live on the [v1.0 GitHub Release](https://github.com/ariobarin/g0/releases/tag/v1.0) to keep git clones fast. Export them with `assembly.py` or download them into each printer's `cad/exports/` directory before running STEP-dependent checks.*
 
 ## Repository Layout
 
 ```text
-p300-corexy/     P300 Pro (CAD, 58 STLs, BOM, FEA, wiring, Klipper, p300_studio slicer, docs)
-p180-mini/       P180 Mini (CAD, 16 STLs, BOM, FEA, wiring, Klipper, docs)
+p300-corexy/     G0-300 (CAD, 58 STLs, BOM, FEA, wiring, Klipper, p300_studio slicer, docs)
+p180-mini/       G0-180 (CAD, 16 STLs, BOM, FEA, wiring, Klipper, docs)
 pseries_kit/     Shared geometric verification modules (DFM, clashes, build-order sweeps, STEP)
 tools/           Deterministic STL rebuilder and family renderer
 ```
 
-Start building: **[P300 Pro Assembly Manual](p300-corexy/docs/ASSEMBLY_MANUAL.md)** · **[P180 Mini Assembly Manual](p180-mini/docs/ASSEMBLY_MANUAL.md)**
+Start building: **[G0-300 Assembly Manual](p300-corexy/docs/ASSEMBLY_MANUAL.md)** · **[G0-180 Assembly Manual](p180-mini/docs/ASSEMBLY_MANUAL.md)**
 
 ## Credits & License
 

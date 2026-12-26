@@ -1,14 +1,14 @@
-# P180 Mini
+# G0-180
 
 **A 180 × 180 × 180 mm open-source Klipper 3D printer built from four square-cut 2040 aluminum extrusions, four linear carriages, and 16 printed parts — $321 in components.**
 
-![P180 Mini](docs/images/p180_iso_front_right.webp)
+![G0-180](docs/images/p180_iso_front_right.webp)
 
 **Status:** Software-verified virtual prototype (not yet physically built or powered).
 
 ## Overview
 
-| Parameter | **P180 Mini** | **P300 Pro** |
+| Parameter | **G0-180** | **G0-300** |
 |---|---|---|
 | Build volume | 180 × 180 × 180 mm | 300 × 300 × 300 mm |
 | Frame | Four 2040 aluminum bars (zero milling) | Enclosed-ready 2020 CoreXY cube |
@@ -45,7 +45,7 @@
 
 ## Verify Locally
 
-Run from the repository root (`verify_p180.py` requires `P180_Mini_Full_Assembly.step` in `p180-mini/cad/exports/`, exported via `cad/assembly.py --all` or downloaded from the [v1.0 Release](https://github.com/ariobarin/p-series/releases/tag/v1.0)):
+Run from the repository root (`verify_p180.py` requires `P180_Mini_Full_Assembly.step` in `p180-mini/cad/exports/`, exported via `cad/assembly.py --all` or downloaded from the [v1.0 Release](https://github.com/ariobarin/g0/releases/tag/v1.0)):
 
 ```bash
 .venv/Scripts/python.exe p180-mini/cad/verify_p180.py
