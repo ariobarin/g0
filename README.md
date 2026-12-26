@@ -59,7 +59,7 @@ Every rigid component enters along its true physical installation vector, swept 
 
 - **[G0 Launch Film (32 s · 1080p 60 fps)](https://github.com/ariobarin/g0/releases/download/v1.0/G0_X_Launch_Film.mp4)**: Beat-synced 128 BPM launch trailer for G0-300 and G0-180.
 - **[Studio Product Reel (37 s · 1080p 60 fps)](https://github.com/ariobarin/g0/releases/download/v1.0/PSeries_Launch_Trailer.mp4)**: Clean daylight studio overview of both machines.
-- **[One-Shot Mechanical Fly-Through (66 s · 1080p)](https://github.com/ariobarin/g0/releases/download/v1.0/PSeries_Engineering_Details_Keynote.mp4)**: Continuous single-camera flight inside G0-300 covering free leadscrew tops, CoreXY belt planes, 90° capstan clamp, thermal bed expansion, and shielded mains barrier.
+- **[One-Shot Mechanical Fly-Through (66 s · 1080p)](https://github.com/ariobarin/g0/releases/download/v1.0/G0_Engineering_Flythrough.mp4)**: Continuous single-camera flight inside G0-300 covering free leadscrew tops, CoreXY belt planes, 90° capstan clamp, thermal bed expansion, and shielded mains barrier.
 
 ---
 
