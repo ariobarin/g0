@@ -1,6 +1,6 @@
 # G0-300
 
-**A 300 × 300 × 300 mm open-source CoreXY 3D printer — full parametric CadQuery CAD, BOM, FEA, code-generated wiring schematics, Klipper firmware, and slicer.**
+**A 300 × 300 × 300 mm open-source CoreXY 3D printer with full parametric CadQuery CAD, BOM, FEA, code-generated wiring schematics, Klipper firmware, and slicer.**
 
 ![G0-300](docs/images/full_iso_front_right.webp)
 
@@ -26,7 +26,7 @@
 | Parameter | Specification |
 |---|---|
 | Build volume | 300 × 300 × 300 mm |
-| Frame | 460 × 480 × 440 mm, 2020 T-slot aluminum — square saw cuts only, zero milling |
+| Frame | 460 × 480 × 440 mm, 2020 T-slot aluminum (square saw cuts only, zero milling) |
 | XY kinematics | CoreXY, stacked 6 mm GT2 belts (`Z = 456 / 446 mm`), 3 × MGN12H rails (400 / 400 / 350 mm), 359 mm X beam |
 | Z stage | 3 × TR8×2 self-locking leadscrews (free top ends, ±1.10 mm floating nuts), single motor + 1310 mm closed belt |
 | Toolhead | Open-bay HGX-Lite direct drive (9.576:1), LDO NEMA 14, TZ-V6 60 W hotend (290 °C max) |
@@ -44,7 +44,7 @@
 | Tier | Parts cost | Configuration | CAD included? |
 |---|---:|---|---|
 | **G0-300** | **$787.09** | Full CoreXY with MGN12H rails, triple TR8×2 Z, HGX-Lite direct drive | Yes (complete) |
-| **G0-300 Donor** | **$514.15** | Used Ender 3 Max donor adapted onto the Pro frame, rails, and Z stage | Partial (adapt donor head/bed) |
+| **G0-300 Donor** | **$514.15** | Used Ender 3 Max donor adapted onto the G0-300 frame, rails, and Z stage | Partial (adapt donor head/bed) |
 | **G0-300 Eco** | **$297.78** | V-slot wheels, TR8×8 screws, Bowden extruder, 240 °C hotend | Parts list only |
 
 ## Folder Structure
@@ -61,44 +61,39 @@
 
 ## Local Commands
 
-Run from `p300-corexy/` with the repository root Python 3.12 virtual environment:
-
-```powershell
-$py = "..\.venv\Scripts\python.exe"
-```
+Run from `p300-corexy/` with the repository root Python 3.12 virtual environment activated:
 
 ### Verify
 
-```powershell
-& $py bom\verify_bom.py              # Pro BOM, pricing, fasteners, firmware parity
-& $py bom\verify_budget_300.py       # Eco BOM verification
-& $py cad\verify_frame_z.py          # Frame & Z stage interference
-& $py cad\verify_xy_toolhead.py      # Gantry & toolhead interference
-& $py cad\assembly.py --verify       # Complete assembly verification
-& $py -m pytest software\tests       # Slicer, simulator, and firmware tests
-& $py lint_hardware.py               # Hardware linter (requires STEP in cad/exports/)
-& $py docs\dfm_check.py --strict     # Strict FDM DFM across all 58 STLs
+```bash
+python bom/verify_bom.py              # G0-300 BOM, pricing, fasteners, firmware parity
+python bom/verify_budget_300.py       # Eco BOM verification
+python cad/verify_frame_z.py          # Frame & Z stage interference
+python cad/verify_xy_toolhead.py      # Gantry & toolhead interference
+python cad/assembly.py --verify       # Complete assembly verification
+python -m pytest software/tests       # Slicer, simulator, and firmware tests
+python lint_hardware.py               # Hardware linter (requires STEP in cad/exports/)
+python docs/dfm_check.py --strict     # Strict FDM DFM across all 58 STLs
 ```
 
 ### Export CAD & Run Analysis
 
-```powershell
-& $py cad\assembly.py                # Export full STEP, STLs, renders, and verification
-& $py analysis\fea_structural.py     # Structural FEA (~6 min; run before other analyses)
-& $py analysis\motion_dynamics.py
-& $py analysis\thermal_power.py
-& $py analysis\tolerance_stackup.py
+```bash
+python cad/assembly.py                # Export full STEP, STLs, renders, and verification
+python analysis/fea_structural.py     # Structural FEA (~6 min; run before other analyses)
+python analysis/motion_dynamics.py
+python analysis/thermal_power.py
+python analysis/tolerance_stackup.py
 ```
 
 ### Slice & Simulate
 
-```powershell
+```bash
 cd software
-$py = "..\..\.venv\Scripts\python.exe"
-& $py -m p300_studio.cli slice part.stl --preview
-& $py -m p300_studio.cli analyze part.gcode
-& $py -m p300_studio.cli simulate part.gcode
-& $py -m p300_studio.cli send part.gcode --moonraker http://PRINTER:7125
+python -m p300_studio.cli slice part.stl --preview
+python -m p300_studio.cli analyze part.gcode
+python -m p300_studio.cli simulate part.gcode
+python -m p300_studio.cli send part.gcode --moonraker http://PRINTER:7125
 ```
 
 For OrcaSlicer, import [orca_p300_profile.json](software/firmware/orca_p300_profile.json).
@@ -107,6 +102,6 @@ For OrcaSlicer, import [orca_p300_profile.json](software/firmware/orca_p300_prof
 
 - **Mains wiring:** Set the Mean Well LRS-350-24 selector to 115 V or 230 V before power-on. Wire the inlet rocker switch in series with Live via the 18 AWG link documented in the [wiring guide](electronics/WIRING_AND_ELECTRONICS.md), install the T10A slow-blow fuse, bond all 12 earth jumpers to scraped bare aluminum (`< 0.1 Ω` to every extrusion), and fit the V-0 terminal cover before energizing.
 - **Leadscrews & lubrication:** Use `TR8×2` screws with NLGI #2 lithium grease so the bed self-locks unpowered. Never substitute `TR8×8` or low-friction PTFE spray.
-- **Tensioner shaft bolt:** Tighten the front M5×40 idler shaft nut fully and print load-bearing brackets solid as specified — the clamped bolt acts as a structural strut.
+- **Tensioner shaft bolt:** Tighten the front M5×40 idler shaft nut fully and print load-bearing brackets solid as specified, since the clamped bolt acts as a structural strut.
 - **Hardware thermal cut-off:** The 115 °C bimetallic disc breaks the `0.1 A` coil loop of a 40 A DC-rated relay in series with the bed supply, stopping thermal runaway even if the bed MOSFET shorts closed.
 - **Input shaper & material checks:** Measure real resonance with an ADXL345 before running at 4,300 mm/s², complete the [caliper QC gate](docs/ASSEMBLY_MANUAL.md#caliper-qc-gate) before printing, and review the margin summary in [ENGINEERING_ANALYSIS.md](analysis/ENGINEERING_ANALYSIS.md#verdict).

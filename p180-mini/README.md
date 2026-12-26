@@ -1,6 +1,6 @@
 # G0-180
 
-**A 180 × 180 × 180 mm open-source Klipper 3D printer built from four square-cut 2040 aluminum extrusions, four linear carriages, and 16 printed parts — $321 in components.**
+**A 180 × 180 × 180 mm open-source Klipper 3D printer built from four square-cut 2040 aluminum extrusions, four linear carriages, and 16 printed parts ($321 in components).**
 
 ![G0-180](docs/images/p180_iso_front_right.webp)
 
@@ -41,16 +41,16 @@
 - **Verify `TR8×2` leadscrew pitch:** Ten full turns must advance the nut exactly `20 mm` so the X arm holds position unpowered.
 - **Never omit `z_top_cap`:** Klipper drops Z current to `0.35 A` during unhomed lift so the carriage stalls cleanly against `z_top_cap` with `1.0 mm` of rail margin remaining.
 - **Cantilever dynamics:** Calculated nozzle droop across X is `0.046 mm` (compensated by bed mesh); bed resonance sits near `34 Hz` (firmware acceleration capped at `3,300 mm/s²`), and cantilever arm sway near `14 Hz` may show light ringing on tall parts.
-- **Thermal cut-off:** The 117 °C one-shot DC-rated Microtemp cut-off protects against runaway under an insulated/covered bed; in open air, a stuck heater may stabilize below trip temperature — never operate unattended.
+- **Thermal cut-off:** The 117 °C one-shot DC-rated Microtemp cut-off protects against runaway under an insulated/covered bed; in open air, a stuck heater may stabilize below trip temperature; never operate unattended.
 
 ## Verify Locally
 
-Run from the repository root (`verify_p180.py` requires `P180_Mini_Full_Assembly.step` in `p180-mini/cad/exports/`, exported via `cad/assembly.py --all` or downloaded from the [v1.0 Release](https://github.com/ariobarin/g0/releases/tag/v1.0)):
+Run from the repository root with the Python 3.12 virtual environment activated (`verify_p180.py` requires `P180_Mini_Full_Assembly.step` in `p180-mini/cad/exports/`, exported via `cad/assembly.py --all` or downloaded from the [v1.0 Release](https://github.com/ariobarin/g0/releases/tag/v1.0)):
 
 ```bash
-.venv/Scripts/python.exe p180-mini/cad/verify_p180.py
-.venv/Scripts/python.exe p180-mini/bom/verify_bom.py
-.venv/Scripts/python.exe p180-mini/analysis/fea_p180.py
-.venv/Scripts/python.exe p180-mini/electronics/generate_wiring_diagram.py
-.venv/Scripts/python.exe -m pytest -W error p180-mini/software/tests
+python p180-mini/cad/verify_p180.py
+python p180-mini/bom/verify_bom.py
+python p180-mini/analysis/fea_p180.py
+python p180-mini/electronics/generate_wiring_diagram.py
+python -m pytest -W error p180-mini/software/tests
 ```
