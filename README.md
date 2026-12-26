@@ -54,19 +54,23 @@ P-Series is a two-printer open hardware family engineered from scratch in CadQue
 | [![P300 wiring diagram](docs/media/p300_wiring.webp)](p300-corexy/electronics/WIRING_AND_ELECTRONICS.md) | [![P180 wiring diagram](docs/media/p180_wiring.webp)](p180-mini/electronics/WIRING_AND_ELECTRONICS.md) |
 | Code-generated schematic ([Python](p300-corexy/electronics/generate_wiring_diagram.py) · [SVG](p300-corexy/electronics/wiring_diagram.svg)) | Code-generated schematic ([Python](p180-mini/electronics/generate_wiring_diagram.py) · [SVG](p180-mini/electronics/wiring_diagram.svg)) |
 
-### Piece-by-Piece Assembly Films
+### Piece-by-Piece Assembly & Films
 
 Every rigid component enters along its true physical installation vector, swept against all previously installed parts to verify zero insertion collisions. Flexible parts (belts, PTFE tubing, wiring) are explicitly excluded from rigid path sweeps.
 
-[![Nine frames from the P300 build film](docs/media/p300_build_steps.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4)
-<p align="center"><sub><b>P300 Pro</b> — 517 parts in 32 steps · <a href="https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4">Download MP4 (2:21, 50 MB)</a></sub></p>
+| **P300 Pro — Live Assembly Preview** | **P180 Mini — Live Assembly Preview** |
+|:---:|:---:|
+| [![P300 Pro animated assembly preview](docs/media/readme_p300_assembly.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [![P180 Mini animated assembly preview](docs/media/readme_p180_assembly.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
+| [Full 32-step build film (2:21 · 1080p MP4)](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_Assembly_PieceByPiece.mp4) | [Full 23-step build film (1:45 · 1080p MP4)](https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4) |
 
-[![Every step of the P180 build film](docs/media/p180_build_steps.webp)](https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4)
-<p align="center"><sub><b>P180 Mini</b> — 367 parts in 23 steps · <a href="https://github.com/ariobarin/p-series/releases/download/v1.0/P180_Assembly_PieceByPiece.mp4">Download MP4 (1:45, 22 MB)</a></sub></p>
+- **[Product Film (37 s · 1080p 60 fps)](https://github.com/ariobarin/p-series/releases/download/v1.0/PSeries_Launch_Trailer.mp4)** — Both printers exploding, snapping together, and running full travel.
+- **[One-Shot Mechanical Fly-Through (66 s · 1080p)](https://github.com/ariobarin/p-series/releases/download/v1.0/PSeries_Engineering_Details_Keynote.mp4)** — Continuous single-camera flight inside P300 Pro: free leadscrew tops, CoreXY belt planes, 90° capstan clamp, thermal bed expansion, and shielded mains barrier.
 
 ---
 
 ## Every Part Is Python — Verify It in One Command
+
+![Toolhead backplate rendered next to the Python CadQuery lines that generate its 45-degree diamond louvers, teardrop bolt pockets, and 90-degree GT2 belt teeth](docs/media/readme_p300_backplate_hero.png)
 
 ![Four printed parts on the build plate: toolhead backplate, extruder body, bed yoke cap, belt tensioner](docs/media/printed-parts-from-python.webp)
 
