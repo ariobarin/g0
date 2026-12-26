@@ -1,10 +1,10 @@
-# P-Series
+# G0 — Open Parametric 3D Printers
 
-**Two open-source 3D printers — every bracket, gear bay, wiring schematic, and Klipper config generated deterministically from Python.**
+**Two open-source 3D printers (`G0-300` & `G0-180`) — every bracket, gear bay, wiring schematic, and Klipper config generated deterministically from Python.**
 
-![P300 Pro and P180 Mini rendered in one scene at the same scale](docs/media/p-series-same-scale.webp)
+![G0-300 and G0-180 rendered in one scene at the same scale](docs/media/p-series-same-scale.webp)
 
-<p align="center"><sub>P300 Pro (300 mm³ CoreXY) and P180 Mini (180 mm³ cantilever), rendered in one orthographic scene at true relative scale from the CAD in this repository.</sub></p>
+<p align="center"><sub>G0-300 (300 mm³ CoreXY) and G0-180 (180 mm³ cantilever), rendered in one orthographic scene at true relative scale from the CAD in this repository.</sub></p>
 
 <p align="center">
   <img alt="Status: Software-Verified Prototype" src="https://img.shields.io/badge/status-software--verified%20prototype-0f766e">
@@ -13,12 +13,12 @@
 </p>
 
 <p align="center">
-  <b><a href="https://pseries.ariobarin.com">Interactive 3D Studio</a></b> ·
+  <b><a href="https://g0.ariobarin.com">Interactive 3D Studio (g0.ariobarin.com)</a></b> ·
   <b><a href="https://github.com/ariobarin/p-series/releases/tag/v1.0">STEP Assemblies &amp; Build Films (v1.0)</a></b> ·
   <b><a href="https://github.com/ariobarin/agentic-mechatronics">Verification Toolchain (mechkit)</a></b>
 </p>
 
-P-Series is a two-printer open hardware family engineered from scratch in CadQuery Python — **P300 Pro**, a 300 mm³ enclosed-ready CoreXY with a belted triple-leadscrew Z stage and 9.576:1 geared direct drive, and **P180 Mini**, a 180 mm³ desktop Klipper machine built from four aluminum extrusions and 16 printed parts for $321 in components. Zero external STLs or STEPs were imported; every solid, fastener, earth bond, and motion envelope is verified in code across FEA, orthotropic FDM manufacturability, 12-pose collision sweeps, and 3D insertion-path checks.
+**G0** is a two-printer open hardware family engineered from scratch in CadQuery Python — **G0-300** (`p300-corexy/`), a 300 × 300 × 300 mm enclosed-ready CoreXY with a belted triple-leadscrew Z stage and 9.576:1 geared direct drive, and **G0-180** (`p180-mini/`), a 180 × 180 × 180 mm desktop Klipper machine built from four aluminum extrusions and 16 printed designs for $321 in components. Zero external STLs or STEPs were imported; every solid, fastener, earth bond, and motion envelope is verified in code across FEA, orthotropic FDM manufacturability, 12-pose collision sweeps, and 3D insertion-path checks.
 
 > **Prototype status:** Software-verified virtual prototypes — neither machine has been physically built, measured, or powered yet. All purchased-part dimensions come from vendor datasheets and listings. Complete the [caliper check](#measure-before-you-print) before printing, and have mains wiring inspected by a qualified person before first power-on.
 
@@ -26,7 +26,7 @@ P-Series is a two-printer open hardware family engineered from scratch in CadQue
 
 ## The Line-Up
 
-| | **P300 Pro** | **P180 Mini** |
+| | **G0-300** (`p300-corexy`) | **G0-180** (`p180-mini`) |
 |---|---|---|
 | **Build volume** | 300 × 300 × 300 mm | 180 × 180 × 180 mm |
 | **Architecture** | CoreXY, 2020 frame, MGN12H linear rails | Cantilever bed-slinger, four 2040 extrusions, MGN12H rails |
