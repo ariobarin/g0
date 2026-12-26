@@ -1,0 +1,32 @@
+{
+ "_help": "Declared load directions of the structural printed parts, in ASSEMBLY axes. 'stress_axes' is the direction the material is pulled or bent apart. The linter works out the real layer normal of each STL from the exports and compares the two. Stress in MPa is nominal; Kt = 2.5 is applied by the linter. 'metrics' points into analysis/results/metrics.json. A case whose stress was calculated by hand carries 'geometry' [volume cm3, area cm2]: if the part changes, the case goes STALE and fails until someone re-derives it.",
+ "cases": [
+  {"stl": "front_tensioner_block(_right|_left)?", "what": "belt pull, 90 N into the nut and shaft", "stress_axes": "Y",
+   "metrics": "fea_structural/safety/tensioner_block", "ref": "ME P0-2; DFM 4.4",
+   "note": "Rev 3.0. Bond stress across the layers is smaller but not zero; its factors are checked in fea_structural (Tensioner clevis, layers)."},
+  {"stl": "ab_motor_mount_(left|right)", "what": "belt pull, 90 N on the motor plate", "stress_axes": "Y",
+   "metrics": "fea_structural/safety/ab_mount", "ref": "ME P0-5; DFM 4.2"},
+  {"stl": "front_idler_mount_(left|right)", "what": "belt resultant, 90 N sideways on the ear and 90 N on the tension screw", "stress_axes": "XY",
+   "metrics": "fea_structural/safety/idler_ear", "ref": "DFM 4.3",
+   "note": "Rev 3.0: 16 mm ear, 45 deg gusset, printed flat (layers along Z), solid. The ear foot also sees a smaller stress across the layers; the solid FEA checks it on its own (creep 1.79, peak 4.01)."},
+  {"stl": "xy_joint(_plate)?_(left|right)", "what": "idler and X-beam load", "stress_axes": "XY",
+   "metrics": "fea_structural/safety/xy_joint", "ref": "ME P0-15; DFM 4.1"},
+  {"stl": "bed_yoke_front(_mirrored)?", "what": "bending between the four cap screws, M3 at 0.2 N.m", "stress_axes": "Y",
+   "metrics": "fea_structural/safety/bed_yoke_front", "ref": "DFM 4.5",
+   "note": "Rev 3.0: no jaw. The screws squeeze the layers together and bend the seat along them. Stress across the layers while tightening: factor 3.99 in the solid FEA."},
+  {"stl": "bed_yoke_rear", "what": "bending between the four cap screws, M3 at 0.2 N.m", "stress_axes": "X",
+   "metrics": "fea_structural/safety/bed_yoke_front", "ref": "DFM 4.5",
+   "note": "Same seat as the front yoke, turned by 90 deg. Solved once: factors 4 % better than the front."},
+  {"stl": "bed_yoke_cap", "what": "crown bent between the four cap screws, M3 at 0.2 N.m", "stress_axes": "Y",
+   "metrics": "fea_structural/safety/bed_yoke_cap", "ref": "DFM 4.5",
+   "note": "Front caps as placed. Stress across the layers while tightening: factor 4.04 in the solid FEA, solved before Rev 3.2 opened the insert holes to 5.6 mm at the outer face. The same model gives 3.74 for the new shape (limit 3). Print solid."},
+  {"stl": "spool_holder_bambu", "what": "mandrel bending, 12.3 N static and 25 N pull", "stress_axes": "X",
+   "metrics": "fea_structural/spool_holder", "ref": "ME section 3; DFM 5"},
+  {"stl": "corner_bracket_(lower|upper)", "what": "frame racking, column leg", "stress_axes": "Z",
+   "peak_mpa": 0.30, "geometry_any": [[76.60, 271.6], [84.05, 280.2]], "ref": "DFM 5",
+   "note": "Rev 3.0, recalculated: 10 N at Z 440, pinned feet, 1100 N.mm at one corner fading to zero at the leg end, elastic bending on every section of the CAD solid. Maximum 0.304 MPa at Z 81.5."},
+  {"stl": "z_lower_mount_.*", "what": "rod clamp hoop load (bed weight is compression)", "stress_axes": "XY", "ref": "DFM 5"},
+  {"stl": "z_upper_clamp_.*", "what": "rod clamp hoop load", "stress_axes": "XY", "ref": "DFM 5"},
+  {"stl": "z_motor_mount", "what": "Z belt pull", "stress_axes": "XY", "ref": "DFM 5"}
+ ]
+}

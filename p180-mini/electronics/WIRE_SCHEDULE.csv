@@ -1,0 +1,21 @@
+Wire_ID,Circuit,From,End_A,To,End_B,Gauge,Conductors,Cut_Length_mm,Current_A,Voltage_Drop_V,Color,Route
+W01,"Mains L, fused and switched",Inlet module: L > fuse > switch 1 > switch 2,factory lead,PSU 1 (L),insulated fork,as supplied,1,as supplied,3.2,,"factory RED, marked black at both ends",inside mains_cover; L and N together in one extra insulating sleeve
+W02,Mains N,Inlet module: N,factory lead,PSU 2 (N),insulated fork,as supplied,1,as supplied,3.2,,"factory BLACK, marked white at both ends","with W01, in the same sleeve"
+W03,"PE, inlet to PSU",Inlet module: PE,factory lead,PSU 3 (FG),insulated fork,as supplied,1,as supplied,0,,"factory YELLOW, marked green at both ends","inside mains_cover, longest slack of the three"
+W04,"PE, PSU to frame","PSU 3 (FG), second fork",insulated fork,"Y beam, bond 1",M5 ring,18 AWG,1,400,0,0.00,green,out of mains_cover through the small hole on the mains side
+W05,PE jumper,"Y beam, bond 2",M5 ring,"Spine, bond 3",M5 ring,18 AWG,1,300,0,0.00,green,"left face of the beam, front face of the spine"
+W06,PE jumper,"Spine, bond 4",M5 ring,"Tower, bond 5",M5 ring,18 AWG,1,350,0,0.00,green,"front face of the spine, right face of the tower"
+W07,24 V feed,"PSU 7 and 8 (+V), 5 and 6 (-V)",insulated fork,"POWER: lower pin (+24 V), upper pin (GND)",twin ferrule 2 x 1.0 mm2,18 AWG,4,900,7.0,0.13,"two red +24 V, two black 0 V","out of the low-voltage side of mains_cover, along the Y beam"
+W08,Bed heater,"HB: lower pin (+24 V), upper pin (switched)",ferrule,"Bed heater, red lead through the 117 C cut-off","factory lead, cut-off crimped with 2 butt connectors",as supplied,2,420,3.7,,"red +24 V, black switched","free loop under the bed, clamped at both ends"
+W09,Bed thermistor,THB,JST-XH 2-pin,Bed NTC 100K,factory lead,as supplied,2,420,0.001,,any,with W08
+W10,X motor,X,JST-XH 4-pin,"Motor X, left end of the arm",splice to factory cable,22 AWG,4,1000,0.8,0.08,"4 colours, coil by coil","spine, tower, loop to the arm"
+W11,Y motor,Y,JST-XH 4-pin,"Motor Y, rear of the Y beam",factory cable,as supplied,4,as supplied,0.8,,as supplied,along the Y beam
+W12,Z motor,Z1,JST-XH 4-pin,"Motor Z, foot of the tower",factory cable,as supplied,4,as supplied,0.8,,as supplied,along the spine
+W13,Extruder motor,E,JST-XH 4-pin,Extruder NEMA14,splice or motor plug,22 AWG,4,1300,0.55,0.08,"4 colours, coil by coil","spine, tower, toolhead loop"
+W14,Hotend heater 60 W,"HE: lower pin (+24 V), upper pin (switched)",ferrule,Heater leads,crimp splice,22 AWG,2,1300,2.5,0.34,"red +24 V, black switched",toolhead loop
+W15,Hotend thermistor,TH0,JST-XH 2-pin,NTC lead,JST-XH pair,22 AWG,2,1300,0.001,0.00,any,"toolhead loop, not twisted with W14"
+W16,Part fan 5015,"FAN1: upper pin (+24 V), lower pin (switched)",JST-XH 2-pin,Fan lead,JST-XH pair,22 AWG,2,1300,0.15,0.02,"red +24 V, black switched",toolhead loop
+W17,Hotend fan 4010,"FAN2: upper pin (+24 V), lower pin (switched)",JST-XH 2-pin,Fan lead,JST-XH pair,22 AWG,2,1300,0.1,0.01,"red +24 V, black switched",toolhead loop
+W18,Driver fan 4010,"FAN3: upper pin (+24 V), lower pin (switched)",JST-XH 2-pin,Fan on mcu_lid,fan lead,22 AWG,2,300,0.1,0.00,"red +24 V, black switched",under the board lid
+W19,Probe TL-Q5MC2-Z,"WD-DET: 24 V, GND, P_S from top to bottom",JST-XH 3-pin,"Probe cable: brown, blue, black",splice to factory cable,22 AWG,3,300,0.02,0.00,"red to brown, black to blue, yellow to black","toolhead loop, apart from W14"
+W20,USB data,TYPE-C,USB-C plug,Klipper host,USB-A plug,USB cable,1,1500,0,,-,"bought cable, max 1.8 m"

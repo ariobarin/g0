@@ -1,0 +1,1627 @@
+{
+ "status": "calculated, nothing built or measured",
+ "checks_passed": 47,
+ "checks_total": 47,
+ "failing": [],
+ "checks_apply_to": "the released CAD: cad/params.py with the z_bracket, feet and PSU cradles of the CAD files, without tower_foot",
+ "open_items": [
+  "The first mode at Z 90 is 14.0 Hz. The optional tower_foot raises it to 19.6 Hz. It is not in the CAD, BOM or part count.",
+  "The total nozzle drop is 0.26 mm. It does not meet the brief's 0.05 mm. Z homing removes it, apart from the 0.046 mm across X.",
+  "Once the plastic has crept to 40 % of its stiffness, the change across X grows to 0.051 mm, over the 0.05 mm limit. The bed mesh corrects it.",
+  "5,000 mm/s2 is not supported in Y: the bed resonates at 34 Hz, which allows 3360 mm/s2 with an MZV shaper. printer.cfg uses 3300.",
+  "100 C takes 19 to 39 minutes and leaves only 3 W spare in the slower model. A draught can stop it.",
+  "With the heater stuck on in open air the plate settles at 102 to 119 C, so the 117 C cut-off may never open. The bed limits itself there.",
+  "J16 (M3x12 through a 0.5 mm washer, tray and spacer into the Y carriage) reaches 2.50 mm, 3.20 mm in the worst case, in a 3.5 mm thread. Without the washer it can bottom. Measure it.",
+  "Print motor_mount with its lower edge on the bed, as the STL is exported. With the motor plate down it has a creep factor of 1.09 (limit 1.38).",
+  "The Z motor carries 14 N along its shaft; 10 N is typical for its size."
+ ],
+ "checks": [
+  {
+   "group": "Structure",
+   "check": "Solver against closed-form beams, worst error",
+   "value": 0.053506,
+   "limit": "<= 1",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "X arm: elastic bending at the tip, arm alone",
+   "value": 0.0050609,
+   "limit": "<= 0.05",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "Nozzle height change across 180 mm of X, new parts",
+   "value": 0.046394,
+   "limit": "<= 0.05",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "2040 yield safety, gravity + 45 N belts + 5,000 mm/s2",
+   "value": 60.663,
+   "limit": ">= 5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "Tower foot stays pressed on the spine, front edge total",
+   "value": 42.486,
+   "limit": ">= 0",
+   "unit": "N",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "X shaper value in printer.cfg against FEA, error",
+   "value": 0.45942,
+   "limit": "<= 10",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "Y shaper value in printer.cfg against FEA, error",
+   "value": 3.0422,
+   "limit": "<= 10",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "max_accel over the X shaper limit",
+   "value": 0.38002,
+   "limit": "<= 1",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Structure",
+   "check": "max_accel over the Y shaper limit",
+   "value": 0.9822,
+   "limit": "<= 1",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "z_motor_mount (tower-to-base tie): creep",
+   "value": 17.454,
+   "limit": ">= 1.38",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "z_motor_mount (tower-to-base tie): peak",
+   "value": 46.543,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "z_bracket (Z-to-X cantilever): creep",
+   "value": 7.385,
+   "limit": ">= 1.38",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "z_bracket (Z-to-X cantilever): peak",
+   "value": 12.662,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "motor_mount (X and Y): creep",
+   "value": 2.1769,
+   "limit": ">= 1.38",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "motor_mount (X and Y): peak",
+   "value": 6.9072,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "spool_arm: creep",
+   "value": 5.8231,
+   "limit": ">= 1.38",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "spool_arm: peak",
+   "value": 8.1438,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Printed parts",
+   "check": "z_top_cap (Z end stop): peak",
+   "value": 5.6034,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Lead screw: greased friction over the locking value",
+   "value": 1.1383,
+   "limit": ">= 1",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Lead screw: torque that turns it with power off, friction 0.10",
+   "value": -0.59723,
+   "limit": "<= 0",
+   "unit": "N.mm",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Z motor torque over lifting torque",
+   "value": 7.1107,
+   "limit": ">= 2",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Z end stop: friction of its three M5 screws over the thrust of a stalled motor",
+   "value": 6.9019,
+   "limit": ">= 2",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Lead screw buckling",
+   "value": 26.554,
+   "limit": ">= 3",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "X motor force at 300 mm/s over need, printer.cfg accel",
+   "value": 6.6153,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "X motor force at 300 mm/s over need, 5,000 mm/s2",
+   "value": 4.3661,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "X belt stays taut at 35 N",
+   "value": 14.937,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Y motor force at 300 mm/s over need, printer.cfg accel",
+   "value": 2.8564,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Y motor force at 300 mm/s over need, 5,000 mm/s2",
+   "value": 1.8852,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Drives",
+   "check": "Y belt stays taut at 35 N",
+   "value": 9.516,
+   "limit": ">= 1.5",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "60 \u00b0C from cold, slower model",
+   "value": 6.0167,
+   "limit": "<= 10",
+   "unit": "min",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "80 \u00b0C from cold, slower model",
+   "value": 12.833,
+   "limit": "<= 20",
+   "unit": "min",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "100 \u00b0C can be reached, slower model: plate maximum",
+   "value": 101.78,
+   "limit": ">= 100",
+   "unit": "\u00b0C",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "verify_heater: rise in its window over the rise it asks for, at 95 \u00b0C",
+   "value": 2.5513,
+   "limit": ">= 2",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Cut-off stays below its holding limit with the bed at 100 \u00b0C",
+   "value": 97.234,
+   "limit": "<= 102",
+   "unit": "\u00b0C",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Heater stuck on, open bed: hottest plate",
+   "value": 119.22,
+   "limit": "<= 130",
+   "unit": "\u00b0C",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Heater stuck on, covered bed: cut-off opens in every case (1 = yes)",
+   "value": 1,
+   "limit": ">= 1",
+   "unit": "",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Heater stuck on, covered bed: plate when it opens",
+   "value": 128.61,
+   "limit": "<= 130",
+   "unit": "\u00b0C",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "SKR Pico bed output load",
+   "value": 36.0,
+   "limit": "<= 50",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Cut-off current load, cold bed, 24 V DC rating",
+   "value": 73.846,
+   "limit": "<= 80",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "24 V supply load, everything on",
+   "value": 79.356,
+   "limit": "<= 85",
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "group": "Bed",
+   "check": "Bed corner growth against 0.20 mm hole clearance",
+   "value": 0.053046,
+   "limit": "<= 0.2",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Arm level across X, 3 sigma, before the mesh",
+   "value": 0.36694,
+   "limit": "<= 0.5",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Arm level across X, worst case, before the mesh",
+   "value": 0.75117,
+   "limit": "<= 1",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Skew X to Y over 180 mm, 3 sigma, before correction",
+   "value": 0.20946,
+   "limit": "<= 0.3",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Z nut: hole diameter needed for the worst case",
+   "value": 4.4,
+   "limit": "<= 4.5",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Blind screws: smallest room before bottoming, 3 sigma",
+   "value": 0.1735,
+   "limit": ">= 0",
+   "unit": "mm",
+   "pass": true
+  },
+  {
+   "group": "Tolerances",
+   "check": "Blind screws: smallest room, worst case",
+   "value": 0.06,
+   "limit": ">= 0",
+   "unit": "mm",
+   "pass": true
+  }
+ ],
+ "tower_foot_mm": {
+  "reach": 70.0,
+  "w": 64.0,
+  "h": 38.0
+ },
+ "structure": {
+  "cad": {
+   "sag": {
+    "0.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.20104,
+      -0.20004,
+      -0.19956,
+      -0.19963,
+      -0.20024,
+      -0.2014,
+      -0.20311,
+      -0.20539,
+      -0.20824,
+      -0.21166,
+      -0.21567,
+      -0.22026,
+      -0.22545
+     ],
+     "tip": 0.1704,
+     "total": 0.22545,
+     "over_travel": 0.025884,
+     "von_mises": 2.3757,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    },
+    "90.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.20875,
+      -0.2084,
+      -0.20863,
+      -0.20945,
+      -0.21086,
+      -0.21286,
+      -0.21547,
+      -0.21869,
+      -0.22253,
+      -0.22698,
+      -0.23207,
+      -0.23779,
+      -0.24415
+     ],
+     "tip": 0.18474,
+     "total": 0.24415,
+     "over_travel": 0.035749,
+     "von_mises": 2.3757,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    },
+    "180.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.21646,
+      -0.21677,
+      -0.2177,
+      -0.21927,
+      -0.22148,
+      -0.22433,
+      -0.22783,
+      -0.23199,
+      -0.23681,
+      -0.2423,
+      -0.24847,
+      -0.25531,
+      -0.26285
+     ],
+     "tip": 0.19907,
+     "total": 0.26285,
+     "over_travel": 0.046394,
+     "von_mises": 2.3757,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    }
+   },
+   "modes": {
+    "0.0": [
+     {
+      "hz": 17.622,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 24.067,
+      "shape": "toolhead, Y"
+     },
+     {
+      "hz": 34.137,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 41.801,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 43.448,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 55.205,
+      "shape": "toolhead, X"
+     }
+    ],
+    "90.0": [
+     {
+      "hz": 13.965,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 23.093,
+      "shape": "toolhead, X"
+     },
+     {
+      "hz": 34.106,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 38.655,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 43.072,
+      "shape": "bed tilt, Z"
+     },
+     {
+      "hz": 52.303,
+      "shape": "tower top, Y"
+     }
+    ],
+    "180.0": [
+     {
+      "hz": 11.107,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 21.711,
+      "shape": "toolhead, X"
+     },
+     {
+      "hz": 34.016,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 35.084,
+      "shape": "tower top, X"
+     },
+     {
+      "hz": 42.694,
+      "shape": "bed tilt, Z"
+     },
+     {
+      "hz": 48.339,
+      "shape": "tower top, Y"
+     }
+    ]
+   },
+   "modes_no_spool": [
+    {
+     "hz": 15.02,
+     "shape": "tower top, Y"
+    },
+    {
+     "hz": 25.558,
+     "shape": "tower top, Y"
+    },
+    {
+     "hz": 34.115,
+     "shape": "bed, Y"
+    },
+    {
+     "hz": 42.9,
+     "shape": "bed tilt, Z"
+    },
+    {
+     "hz": 46.587,
+     "shape": "toolhead, Z"
+    },
+    {
+     "hz": 56.075,
+     "shape": "toolhead, X"
+    }
+   ],
+   "peak": {
+    "x": {
+     "0.0": 54.5,
+     "90.0": 70.7,
+     "180.0": 70.7
+    },
+    "y": {
+     "0.0": 34.0,
+     "90.0": 34.0,
+     "180.0": 33.9
+    }
+   },
+   "peak_range": {
+    "x": [
+     54.7,
+     67.8,
+     70.1,
+     70.3,
+     71.0,
+     78.4,
+     78.5
+    ],
+    "y": [
+     31.7,
+     31.8,
+     33.9,
+     33.9,
+     34.1,
+     40.3,
+     40.4
+    ]
+   },
+   "print_von_mises": 2.3903,
+   "nozzle_dyn": [
+    -0.11728,
+    0.0071171,
+    0.12608
+   ]
+  },
+  "foot": {
+   "sag": {
+    "0.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.1394,
+      -0.1381,
+      -0.13733,
+      -0.13711,
+      -0.13743,
+      -0.13831,
+      -0.13974,
+      -0.14174,
+      -0.1443,
+      -0.14744,
+      -0.15116,
+      -0.15548,
+      -0.16039
+     ],
+     "tip": 0.12876,
+     "total": 0.16039,
+     "over_travel": 0.023274,
+     "von_mises": 2.334,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    },
+    "90.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.1471,
+      -0.14646,
+      -0.1464,
+      -0.14693,
+      -0.14805,
+      -0.14977,
+      -0.1521,
+      -0.15503,
+      -0.15858,
+      -0.16276,
+      -0.16756,
+      -0.173,
+      -0.17909
+     ],
+     "tip": 0.14309,
+     "total": 0.17909,
+     "over_travel": 0.032686,
+     "von_mises": 2.334,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    },
+    "180.0": {
+     "x": [
+      -90.0,
+      -75.0,
+      -60.0,
+      -45.0,
+      -30.0,
+      -15.0,
+      0.0,
+      15.0,
+      30.0,
+      45.0,
+      60.0,
+      75.0,
+      90.0
+     ],
+     "nozzle": [
+      -0.15481,
+      -0.15483,
+      -0.15547,
+      -0.15675,
+      -0.15867,
+      -0.16124,
+      -0.16445,
+      -0.16833,
+      -0.17287,
+      -0.17808,
+      -0.18396,
+      -0.19053,
+      -0.19779
+     ],
+     "tip": 0.15742,
+     "total": 0.19779,
+     "over_travel": 0.042981,
+     "von_mises": 2.334,
+     "contact": [
+      15.791,
+      -58.277
+     ],
+     "nut": 14.718
+    }
+   },
+   "modes": {
+    "0.0": [
+     {
+      "hz": 22.706,
+      "shape": "toolhead, Y"
+     },
+     {
+      "hz": 34.394,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 35.232,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 43.007,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 44.602,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 57.522,
+      "shape": "toolhead, X"
+     }
+    ],
+    "90.0": [
+     {
+      "hz": 19.551,
+      "shape": "toolhead, Y"
+     },
+     {
+      "hz": 31.896,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 34.394,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 40.803,
+      "shape": "toolhead, Z"
+     },
+     {
+      "hz": 44.128,
+      "shape": "bed tilt, Z"
+     },
+     {
+      "hz": 54.378,
+      "shape": "toolhead, Y"
+     }
+    ],
+    "180.0": [
+     {
+      "hz": 16.775,
+      "shape": "toolhead, Y"
+     },
+     {
+      "hz": 27.45,
+      "shape": "tower top, Y"
+     },
+     {
+      "hz": 34.381,
+      "shape": "bed, Y"
+     },
+     {
+      "hz": 38.357,
+      "shape": "spool end, Y"
+     },
+     {
+      "hz": 43.911,
+      "shape": "bed tilt, Z"
+     },
+     {
+      "hz": 49.818,
+      "shape": "tower top, Y"
+     }
+    ]
+   },
+   "modes_no_spool": [
+    {
+     "hz": 19.585,
+     "shape": "toolhead, Y"
+    },
+    {
+     "hz": 34.198,
+     "shape": "tower top, Y"
+    },
+    {
+     "hz": 34.423,
+     "shape": "bed, Y"
+    },
+    {
+     "hz": 44.128,
+     "shape": "bed tilt, Z"
+    },
+    {
+     "hz": 53.179,
+     "shape": "tower top, Y"
+    },
+    {
+     "hz": 57.615,
+     "shape": "toolhead, X"
+    }
+   ],
+   "peak": {
+    "x": {
+     "0.0": 56.9,
+     "90.0": 72.7,
+     "180.0": 71.7
+    },
+    "y": {
+     "0.0": 34.3,
+     "90.0": 34.3,
+     "180.0": 34.3
+    }
+   },
+   "peak_range": {
+    "x": [
+     53.1,
+     55.1,
+     55.6,
+     71.6,
+     71.7,
+     80.4,
+     80.5
+    ],
+    "y": [
+     32.0,
+     32.0,
+     34.2,
+     34.3,
+     34.3,
+     40.8,
+     40.9
+    ]
+   },
+   "print_von_mises": 2.3355,
+   "nozzle_dyn": [
+    -0.1156,
+    -0.018568,
+    0.11534
+   ]
+  },
+  "corner_push_mm": 0.044943,
+  "arm_bending_mm": 0.0050609,
+  "solver_error": 0.00053506
+ },
+ "nozzle_height_change_across_x_mm": {
+  "cad": 0.046394,
+  "foot": 0.042981
+ },
+ "nozzle_drop_total_mm": {
+  "cad": 0.26285,
+  "foot": 0.19779
+ },
+ "nozzle_height_change_aged_plastic_mm": 0.050736,
+ "shaper": {
+  "configured_hz": {
+   "x": 65.0,
+   "y": 35.0
+  },
+  "fea_hz": {
+   "x": [
+    54.5,
+    70.7,
+    70.7
+   ],
+   "y": [
+    34.0,
+    34.0,
+    33.9
+   ]
+  },
+  "accel_limit_mm_s2": {
+   "x": 8683.8,
+   "y": 3359.8
+  },
+  "max_accel_mm_s2": 3300.0
+ },
+ "printed_parts": [
+  {
+   "part": "z_motor_mount (tower-to-base tie)",
+   "print": "rear wall down, as the STL is exported",
+   "material": "PETG",
+   "needs": "two side webs, 4 x 34 mm",
+   "sustained_xy_mpa": 0.57295,
+   "sustained_z_mpa": 0.057295,
+   "peak_xy_mpa": 0.85942,
+   "peak_z_mpa": 0.085942,
+   "fos_creep": 17.454,
+   "fos_peak": 46.543
+  },
+  {
+   "part": "z_bracket (Z-to-X cantilever)",
+   "print": "left end down, as the STL is exported",
+   "material": "ASA",
+   "needs": "plate 60 x 14 mm, 6 x 25 mm rib and corner gusset under the nut lobe",
+   "sustained_xy_mpa": 1.3027,
+   "sustained_z_mpa": 0.67705,
+   "peak_xy_mpa": 1.5796,
+   "peak_z_mpa": 1.5796,
+   "fos_creep": 7.385,
+   "fos_peak": 12.662
+  },
+  {
+   "part": "motor_mount (X and Y)",
+   "print": "lower edge down, as the STL is exported",
+   "material": "PETG",
+   "needs": "two side webs, 4 x 30 mm, joined to the foot plate",
+   "sustained_xy_mpa": 4.5938,
+   "sustained_z_mpa": 0.45937,
+   "peak_xy_mpa": 5.7911,
+   "peak_z_mpa": 0.57911,
+   "fos_creep": 2.1769,
+   "fos_peak": 6.9072
+  },
+  {
+   "part": "spool_arm",
+   "print": "front face down, as the STL is exported",
+   "material": "PETG",
+   "needs": "6 x 60 mm upright with two 5 x 18 mm ribs, 50 mm tube with 4 mm wall",
+   "sustained_xy_mpa": 1.7173,
+   "sustained_z_mpa": 0.17173,
+   "peak_xy_mpa": 4.9117,
+   "peak_z_mpa": 0.49117,
+   "fos_creep": 5.8231,
+   "fos_peak": 8.1438
+  },
+  {
+   "part": "z_top_cap (Z end stop)",
+   "print": "roof down, as the STL is exported",
+   "material": "PETG",
+   "needs": "three legs, 8 mm thick, one M5 each",
+   "sustained_xy_mpa": 0.0,
+   "sustained_z_mpa": 0.0,
+   "peak_xy_mpa": 0.35693,
+   "peak_z_mpa": 3.5693,
+   "fos_creep": 1000000000.0,
+   "fos_peak": 5.6034
+  }
+ ],
+ "printed_part_notes": {
+  "motor_mount_flat_creep_fos": 1.0884,
+  "screw_thrust_n": 14.718,
+  "z_stop_stall_thrust_n": 217.33,
+  "z_stop_hop_thrust_n": 95.082,
+  "z_stop_screw_hold_n": 1500.0,
+  "z_stop_screw_margin": 6.9019
+ },
+ "drives": {
+  "x": {
+   "moving_kg": 0.511,
+   "rotor_equiv_kg": 0.10377,
+   "force_at_max_speed_n": 16.421,
+   "accel_limit_mm_s2": 21830.0,
+   "margin_at_firmware_accel": 6.6153,
+   "margin_at_5000": 4.3661,
+   "belt_slack_margin": 14.937
+  },
+  "y": {
+   "moving_kg": 1.32,
+   "rotor_equiv_kg": 0.10377,
+   "force_at_max_speed_n": 16.421,
+   "accel_limit_mm_s2": 9426.1,
+   "margin_at_firmware_accel": 2.8564,
+   "margin_at_5000": 1.8852,
+   "belt_slack_margin": 9.516
+  },
+  "z": {
+   "mu_crit": 0.087847,
+   "mu_greased": [
+    0.1,
+    0.2
+   ],
+   "friction_margin": 1.1383,
+   "load_n": 13.69,
+   "back_drive_torque_nmm": {
+    "0.06": 1.3736,
+    "0.1": -0.59723,
+    "0.15": -3.0402,
+    "0.2": -5.4605
+   },
+   "lift_torque_nmm": 14.701,
+   "torque_margin": 7.1107,
+   "buckling_fos": 26.554,
+   "tr8x8_mu_crit": 0.35139
+  }
+ },
+ "thermal": {
+  "warm_up": {
+   "constant_86W": {
+    "PLA": {
+     "target_c": 60.0,
+     "minutes": 5.5333,
+     "surface_within_5c_min": 5.0167,
+     "rate_5c_below_c_per_min": 5.5472
+    },
+    "PETG": {
+     "target_c": 80.0,
+     "minutes": 10.45,
+     "surface_within_5c_min": 9.95,
+     "rate_5c_below_c_per_min": 3.6902
+    },
+    "ABS": {
+     "target_c": 100.0,
+     "minutes": 18.983,
+     "surface_within_5c_min": 18.767,
+     "rate_5c_below_c_per_min": 2.0298
+    }
+   },
+   "copper_heater": {
+    "PLA": {
+     "target_c": 60.0,
+     "minutes": 6.0167,
+     "surface_within_5c_min": 5.3667,
+     "rate_5c_below_c_per_min": 4.7519
+    },
+    "PETG": {
+     "target_c": 80.0,
+     "minutes": 12.833,
+     "surface_within_5c_min": 12.0,
+     "rate_5c_below_c_per_min": 2.5281
+    },
+    "ABS": {
+     "target_c": 100.0,
+     "minutes": 39.417,
+     "surface_within_5c_min": 36.75,
+     "rate_5c_below_c_per_min": 0.63782
+    }
+   },
+   "covered_bed_86W": {
+    "PLA": {
+     "target_c": 60.0,
+     "minutes": 5.0,
+     "surface_within_5c_min": 4.4167,
+     "rate_5c_below_c_per_min": 6.7116
+    },
+    "PETG": {
+     "target_c": 80.0,
+     "minutes": 8.4,
+     "surface_within_5c_min": 7.7333,
+     "rate_5c_below_c_per_min": 5.652
+    },
+    "ABS": {
+     "target_c": 100.0,
+     "minutes": 12.417,
+     "surface_within_5c_min": 11.7,
+     "rate_5c_below_c_per_min": 4.7598
+    }
+   }
+  },
+  "stuck_on": {
+   "constant_86W": {
+    "steady_plate_c": 119.22,
+    "steady_tray_c": 95.69,
+    "fuse": {
+     "good contact, earliest 112 C": {
+      "opens": true,
+      "minutes": 35.15,
+      "plate_c": 114.43
+     },
+     "good contact, latest 117 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 119.22
+     },
+     "poor contact, earliest 112 C": {
+      "opens": true,
+      "minutes": 74.217,
+      "plate_c": 119.07
+     },
+     "poor contact, latest 117 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 119.22
+     }
+    }
+   },
+   "copper_heater": {
+    "steady_plate_c": 101.78,
+    "steady_tray_c": 82.909,
+    "fuse": {
+     "good contact, earliest 112 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 101.78
+     },
+     "good contact, latest 117 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 101.78
+     },
+     "poor contact, earliest 112 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 101.78
+     },
+     "poor contact, latest 117 C": {
+      "opens": false,
+      "minutes": null,
+      "plate_c": 101.78
+     }
+    }
+   },
+   "covered_bed_86W": {
+    "steady_plate_c": 196.51,
+    "steady_tray_c": 151.8,
+    "fuse": {
+     "good contact, earliest 112 C": {
+      "opens": true,
+      "minutes": 16.167,
+      "plate_c": 115.8
+     },
+     "good contact, latest 117 C": {
+      "opens": true,
+      "minutes": 17.5,
+      "plate_c": 120.84
+     },
+     "poor contact, earliest 112 C": {
+      "opens": true,
+      "minutes": 18.233,
+      "plate_c": 123.49
+     },
+     "poor contact, latest 117 C": {
+      "opens": true,
+      "minutes": 19.717,
+      "plate_c": 128.61
+     }
+    }
+   }
+  },
+  "hold": {
+   "PLA": {
+    "power_w": 27.529,
+    "sheet_c": 57.801,
+    "tray_c": 51.53,
+    "fuse_c": [
+     58.832,
+     57.209
+    ]
+   },
+   "PETG": {
+    "power_w": 45.306,
+    "sheet_c": 76.304,
+    "tray_c": 66.335,
+    "fuse_c": [
+     78.07,
+     75.462
+    ]
+   },
+   "ABS": {
+    "power_w": 64.752,
+    "sheet_c": 94.619,
+    "tray_c": 80.897,
+    "fuse_c": [
+     97.234,
+     93.604
+    ]
+   }
+  },
+  "hottest_plate_with_fuse_c": 128.61,
+  "electrical": {
+   "cold_a": 3.6923,
+   "running_a": 3.6,
+   "hb_load_pct": 36.0,
+   "fuse_load_pct": 73.846,
+   "psu_load_pct": 79.356,
+   "load_w": 167.6
+  },
+  "corner_growth_mm": 0.053046
+ },
+ "tolerances": {
+  "arm_level_mm": {
+   "worst": 0.75117,
+   "three_sigma": 0.36694,
+   "items": {
+    "tower squared to 0.10 mm per 100 mm": 0.18,
+    "tower end cut, 0.05 mm over 40 mm": 0.225,
+    "carriage pair, 0.02 mm over 70 mm": 0.051429,
+    "z_bracket faces, 0.05 mm over 95 mm": 0.094737,
+    "bed and tray flatness": 0.2
+   }
+  },
+  "xy_skew_mm": {
+   "worst": 0.32474,
+   "three_sigma": 0.20946,
+   "items": {
+    "spine square to Y beam, 0.10 per 100 mm": 0.18,
+    "rail straight in its slot": 0.05,
+    "arm parallel to spine, 0.05 mm over 95 mm": 0.094737
+   }
+  },
+  "nut_float_mm": {
+   "worst": 0.7,
+   "three_sigma": 0.33912,
+   "items": {
+    "motor mount": 0.2,
+    "motor pilot": 0.05,
+    "coupler runout": 0.1,
+    "z_bracket holes": 0.2,
+    "rail to tower": 0.15
+   },
+   "hole_needed_mm": 4.4
+  },
+  "screws": [
+   {
+    "id": "J01",
+    "joint": "Tower back plate to tower and spine",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J02",
+    "joint": "motor_mount x2 to 2040",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J03",
+    "joint": "belt_end_cap x2 to 2040",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J04",
+    "joint": "z_motor_mount to tower and spine",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J05",
+    "joint": "psu_cradle x2 to Y beam",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J06",
+    "joint": "mcu_tray to Y beam",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J07",
+    "joint": "spool_arm to spine",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J08",
+    "joint": "z_bracket to arm",
+    "screw": "M5x12",
+    "past_mm": 3.5,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.0,
+    "three_sigma_mm": 3.8808,
+    "min_mm": 3.0,
+    "blind": true
+   },
+   {
+    "id": "J09",
+    "joint": "foot x3 to 2040",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J10",
+    "joint": "foot x2 to psu_cradle",
+    "screw": "M5x20",
+    "past_mm": 11.0,
+    "bottom_mm": null,
+    "worst_mm": 11.57,
+    "three_sigma_mm": 11.446,
+    "min_mm": 10.43,
+    "blind": false
+   },
+   {
+    "id": "J11",
+    "joint": "Idler axle in belt_end_cap (bosses, no washers)",
+    "screw": "M5x30",
+    "past_mm": 11.5,
+    "bottom_mm": null,
+    "worst_mm": 12.07,
+    "three_sigma_mm": 11.946,
+    "min_mm": 10.93,
+    "blind": false
+   },
+   {
+    "id": "J12",
+    "joint": "Earth bond: ring and lock washer on bare metal",
+    "screw": "M5x6",
+    "past_mm": 3.9,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.29,
+    "three_sigma_mm": 4.183,
+    "min_mm": 3.51,
+    "blind": true
+   },
+   {
+    "id": "J13",
+    "joint": "MGN12 rails to 2040, every second hole",
+    "screw": "M3x8",
+    "past_mm": 4.5,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.94,
+    "three_sigma_mm": 4.8265,
+    "min_mm": 4.06,
+    "blind": true
+   },
+   {
+    "id": "J14",
+    "joint": "Z carriages to z_bracket",
+    "screw": "M3x8",
+    "past_mm": 3.0,
+    "bottom_mm": 3.5,
+    "worst_mm": 3.44,
+    "three_sigma_mm": 3.3265,
+    "min_mm": 2.56,
+    "blind": true
+   },
+   {
+    "id": "J15",
+    "joint": "X carriage to toolhead_plate",
+    "screw": "M3x8",
+    "past_mm": 3.0,
+    "bottom_mm": 3.5,
+    "worst_mm": 3.44,
+    "three_sigma_mm": 3.3265,
+    "min_mm": 2.56,
+    "blind": true
+   },
+   {
+    "id": "J16",
+    "joint": "Y tray and y_belt_spacer to Y carriage, M3 washer under the head",
+    "screw": "M3x12",
+    "past_mm": 2.5,
+    "bottom_mm": 3.5,
+    "worst_mm": 3.2,
+    "three_sigma_mm": 2.9123,
+    "min_mm": 1.8,
+    "blind": true
+   },
+   {
+    "id": "J17",
+    "joint": "NEMA17 x3 to mounts",
+    "screw": "M3x8",
+    "past_mm": 4.0,
+    "bottom_mm": 4.5,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J18",
+    "joint": "Z nut to z_bracket (floating holes)",
+    "screw": "M3x16",
+    "past_mm": 6.5,
+    "bottom_mm": null,
+    "worst_mm": 7.0,
+    "three_sigma_mm": 6.8808,
+    "min_mm": 6.0,
+    "blind": false
+   },
+   {
+    "id": "J19",
+    "joint": "Bed to tray, two M3 nuts as spacer",
+    "screw": "M3x20csk",
+    "past_mm": 6.2,
+    "bottom_mm": null,
+    "worst_mm": 6.77,
+    "three_sigma_mm": 6.646,
+    "min_mm": 5.63,
+    "blind": false
+   },
+   {
+    "id": "J20",
+    "joint": "hotend_clamp to toolhead_plate",
+    "screw": "M3x20",
+    "past_mm": 6.0,
+    "bottom_mm": null,
+    "worst_mm": 6.57,
+    "three_sigma_mm": 6.446,
+    "min_mm": 5.43,
+    "blind": false
+   },
+   {
+    "id": "J21",
+    "joint": "Extruder to toolhead_plate deck",
+    "screw": "M3x12",
+    "past_mm": 5.5,
+    "bottom_mm": null,
+    "worst_mm": 6.0,
+    "three_sigma_mm": 5.8808,
+    "min_mm": 5.0,
+    "blind": false
+   },
+   {
+    "id": "J22",
+    "joint": "4010 fans x2",
+    "screw": "M3x16",
+    "past_mm": 6.0,
+    "bottom_mm": null,
+    "worst_mm": 6.5,
+    "three_sigma_mm": 6.3808,
+    "min_mm": 5.5,
+    "blind": false
+   },
+   {
+    "id": "J23",
+    "joint": "5015 blower",
+    "screw": "M3x20",
+    "past_mm": 5.0,
+    "bottom_mm": null,
+    "worst_mm": 5.57,
+    "three_sigma_mm": 5.446,
+    "min_mm": 4.43,
+    "blind": false
+   },
+   {
+    "id": "J24",
+    "joint": "Probe through its own two holes",
+    "screw": "M3x20",
+    "past_mm": 3.0,
+    "bottom_mm": null,
+    "worst_mm": 3.57,
+    "three_sigma_mm": 3.446,
+    "min_mm": 2.43,
+    "blind": false
+   },
+   {
+    "id": "J25",
+    "joint": "mcu_lid to mcu_tray",
+    "screw": "M3x8",
+    "past_mm": 5.0,
+    "bottom_mm": null,
+    "worst_mm": 5.44,
+    "three_sigma_mm": 5.3265,
+    "min_mm": 4.56,
+    "blind": false
+   },
+   {
+    "id": "J26",
+    "joint": "mains_cover to psu_cradle",
+    "screw": "M3x8",
+    "past_mm": 5.0,
+    "bottom_mm": null,
+    "worst_mm": 5.44,
+    "three_sigma_mm": 5.3265,
+    "min_mm": 4.56,
+    "blind": false
+   },
+   {
+    "id": "J27",
+    "joint": "part_duct to toolhead_plate, holds the cowl on its own",
+    "screw": "M3x8",
+    "past_mm": 5.0,
+    "bottom_mm": null,
+    "worst_mm": 5.44,
+    "three_sigma_mm": 5.3265,
+    "min_mm": 4.56,
+    "blind": false
+   },
+   {
+    "id": "J28",
+    "joint": "z_top_cap to tower, Z end stop",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   },
+   {
+    "id": "J29",
+    "joint": "Corner brackets x5, in place of the 10 mm screws of the kit",
+    "screw": "M5x8",
+    "past_mm": 4.0,
+    "bottom_mm": 6.0,
+    "worst_mm": 4.44,
+    "three_sigma_mm": 4.3265,
+    "min_mm": 3.56,
+    "blind": true
+   }
+  ]
+ }
+}

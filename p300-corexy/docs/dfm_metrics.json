@@ -1,0 +1,10244 @@
+{
+ "summary": {
+  "count": 58,
+  "PASS": 24,
+  "WARN": 34,
+  "FAIL": 0,
+  "load_review": {
+   "STALE": 0,
+   "MISSING": 0
+  }
+ },
+ "limits": {
+  "bed_mm": 256.0,
+  "layer_mm": 0.2,
+  "contact_z": 0.15,
+  "overhang_z": 0.4,
+  "overhang_deg": 45,
+  "island_fail_mm2": 0.5,
+  "cantilever_fail": [
+   3.0,
+   10.0
+  ],
+  "bridge_warn_fail_mm": [
+   10.0,
+   25.0
+  ],
+  "strength_z_mpa": 20.0,
+  "creep_mpa": 10.0,
+  "kt": 2.5,
+  "fos_required_peak_creep": [
+   3.0,
+   1.38
+  ]
+ },
+ "parts": [
+  {
+   "stl": "ab_motor_mount_left.stl",
+   "signature": [
+    40.72,
+    152.8,
+    90.0,
+    59.5,
+    49.2
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 40.72,
+   "bed_fit": {
+    "extents_mm": [
+     90.0,
+     59.5,
+     49.2
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 83.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3109.5,
+    "footprint_mm2": 5355.0,
+    "ratio": 0.581,
+    "slenderness": 0.9
+   },
+   "overhang": {
+    "total_mm2": 395.5,
+    "patches": 11,
+    "flat_90deg_mm2": 395.5,
+    "largest": [
+     {
+      "area_mm2": 72.67,
+      "z_min": 9.7,
+      "z_max": 9.7,
+      "flat_area_mm2": 72.67,
+      "size_xy": [
+       25.8,
+       2.9
+      ],
+      "centre_xy": [
+       -4.0,
+       26.5
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       35.0,
+       -19.8
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       13.0,
+       -19.8
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -11.0,
+       -19.8
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 246,
+    "first_layer": {
+     "area_mm2": 3109.9,
+     "islands": 1,
+     "smallest_island_mm2": 3109.86,
+     "hull_min_width_mm": 54.7
+    },
+    "min_section_area_mm2": {
+     "area": 29.3,
+     "z": 48.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 8,
+     "total_mm2": 239.8,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 8,
+      "total_mm2": 239.8
+     },
+     "worst": [
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -11.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        13.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        35.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -35.0,
+        0.3
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 3,
+     "total_mm2": 91.0,
+     "worst": [
+      {
+       "z": 9.6,
+       "area_mm2": 64.98,
+       "at_xy": [
+        -4.0,
+        26.6
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 64.98
+      },
+      {
+       "z": 9.6,
+       "area_mm2": 19.5,
+       "at_xy": [
+        18.2,
+        26.6
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 19.5
+      },
+      {
+       "z": 9.6,
+       "area_mm2": 6.53,
+       "at_xy": [
+        -23.7,
+        26.5
+       ],
+       "reach_mm": 2.7,
+       "grown_mm2": 6.53
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "ab_mount_left",
+     "fos_creep": 2.95,
+     "fos_peak": 6.62,
+     "status": "OK",
+     "build_axis": "Z"
+    },
+    "reason": "Prints plate down since Rev 3.0: the pull of belt A (90 N along Y) now lies in the layer plane; the plate-to-gusset corner carries what is left across layers",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 2.6 mm reach, 64.98 mm2 at Z 9.6",
+    "cantilever 2.6 mm reach, 19.5 mm2 at Z 9.6",
+    "cantilever 2.7 mm reach, 6.53 mm2 at Z 9.6",
+    "8 bridges around a hole or needing two directions, 239.8 mm2"
+   ]
+  },
+  {
+   "stl": "ab_motor_mount_right.stl",
+   "signature": [
+    40.1,
+    151.4,
+    90.0,
+    59.5,
+    49.2
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 40.1,
+   "bed_fit": {
+    "extents_mm": [
+     90.0,
+     59.5,
+     49.2
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 83.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3042.1,
+    "footprint_mm2": 5355.0,
+    "ratio": 0.568,
+    "slenderness": 0.9
+   },
+   "overhang": {
+    "total_mm2": 441.7,
+    "patches": 12,
+    "flat_90deg_mm2": 441.7,
+    "largest": [
+     {
+      "area_mm2": 72.67,
+      "z_min": 9.7,
+      "z_max": 9.7,
+      "flat_area_mm2": 72.67,
+      "size_xy": [
+       25.8,
+       2.9
+      ],
+      "centre_xy": [
+       4.0,
+       26.5
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -35.0,
+       -19.8
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -13.0,
+       -19.8
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       11.0,
+       -19.8
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 246,
+    "first_layer": {
+     "area_mm2": 3042.0,
+     "islands": 1,
+     "smallest_island_mm2": 3041.95,
+     "hull_min_width_mm": 54.7
+    },
+    "min_section_area_mm2": {
+     "area": 29.3,
+     "z": 48.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 9,
+     "total_mm2": 284.6,
+     "max_span_mm": 16.7,
+     "awkward": {
+      "count": 8,
+      "total_mm2": 239.8
+     },
+     "worst": [
+      {
+       "z": 6.6,
+       "area_mm2": 44.82,
+       "at_xy": [
+        4.0,
+        23.7
+       ],
+       "span_mm": 16.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -35.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -13.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        11.0,
+        -19.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 3,
+     "total_mm2": 91.0,
+     "worst": [
+      {
+       "z": 9.6,
+       "area_mm2": 64.98,
+       "at_xy": [
+        4.0,
+        26.6
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 64.98
+      },
+      {
+       "z": 9.6,
+       "area_mm2": 19.48,
+       "at_xy": [
+        -18.3,
+        26.6
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 19.48
+      },
+      {
+       "z": 9.6,
+       "area_mm2": 6.55,
+       "at_xy": [
+        23.7,
+        26.5
+       ],
+       "reach_mm": 2.7,
+       "grown_mm2": 6.55
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "ab_mount_right",
+     "fos_creep": 4.37,
+     "fos_peak": 9.82,
+     "status": "OK",
+     "build_axis": "Z"
+    },
+    "reason": "Prints plate down since Rev 3.0: the pull of belt B (90 N along Y) now lies in the layer plane; the plate-to-gusset corner carries what is left across layers",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 2.6 mm reach, 64.98 mm2 at Z 9.6",
+    "cantilever 2.6 mm reach, 19.48 mm2 at Z 9.6",
+    "cantilever 2.7 mm reach, 6.55 mm2 at Z 9.6",
+    "bridge 16.7 mm, 44.82 mm2 at Z 6.6",
+    "8 bridges around a hole or needing two directions, 239.8 mm2"
+   ]
+  },
+  {
+   "stl": "bed_cable_clamp.stl",
+   "signature": [
+    3.55,
+    24.3,
+    34.0,
+    18.0,
+    9.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 3.55,
+   "bed_fit": {
+    "extents_mm": [
+     34.0,
+     18.0,
+     9.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 111.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 571.1,
+    "footprint_mm2": 612.0,
+    "ratio": 0.933,
+    "slenderness": 0.5
+   },
+   "overhang": {
+    "total_mm2": 144.0,
+    "patches": 2,
+    "flat_90deg_mm2": 144.0,
+    "largest": [
+     {
+      "area_mm2": 72.0,
+      "z_min": 3.6,
+      "z_max": 3.6,
+      "flat_area_mm2": 72.0,
+      "size_xy": [
+       4.0,
+       18.0
+      ],
+      "centre_xy": [
+       3.0,
+       0.0
+      ]
+     },
+     {
+      "area_mm2": 72.0,
+      "z_min": 3.6,
+      "z_max": 3.6,
+      "flat_area_mm2": 72.0,
+      "size_xy": [
+       4.0,
+       18.0
+      ],
+      "centre_xy": [
+       11.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 45,
+    "first_layer": {
+     "area_mm2": 571.1,
+     "islands": 1,
+     "smallest_island_mm2": 571.08,
+     "hull_min_width_mm": 17.9
+    },
+    "min_section_area_mm2": {
+     "area": 198.7,
+     "z": 8.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 122.4,
+     "max_span_mm": 3.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 3.6,
+       "area_mm2": 61.2,
+       "at_xy": [
+        3.0,
+        0.0
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 3.6,
+       "area_mm2": 61.2,
+       "at_xy": [
+        11.0,
+        0.0
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Cable drag only; the cable ties close round the saddle itself",
+    "cases": [
+     {
+      "case": "cable drag 10 N",
+      "force_n": 10.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.035,
+      "at_z": 5.0,
+      "section_mm2": 350.7,
+      "tau_mpa": 0.066,
+      "fos_peak": 231.2
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "bed_corner_tab.stl",
+   "signature": [
+    0.9,
+    8.7,
+    26.0,
+    10.4,
+    4.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.9,
+   "bed_fit": {
+    "extents_mm": [
+     26.0,
+     10.4,
+     4.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 115.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 192.8,
+    "footprint_mm2": 270.4,
+    "ratio": 0.713,
+    "slenderness": 0.59
+   },
+   "overhang": {
+    "total_mm2": 6.1,
+    "patches": 1,
+    "flat_90deg_mm2": 6.1,
+    "largest": [
+     {
+      "area_mm2": 6.12,
+      "z_min": 4.0,
+      "z_max": 4.0,
+      "flat_area_mm2": 6.12,
+      "size_xy": [
+       4.4,
+       4.4
+      ],
+      "centre_xy": [
+       0.0,
+       0.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 23,
+    "first_layer": {
+     "area_mm2": 192.7,
+     "islands": 1,
+     "smallest_island_mm2": 192.72,
+     "hull_min_width_mm": 7.9
+    },
+    "min_section_area_mm2": {
+     "area": 130.3,
+     "z": 2.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "WARN",
+    "reason": "Screw load is in compression between insert and slot lip; 8 mm wide round the insert since Rev 3.0, but the lips are still only 1.3 mm. Print solid, do not overtighten",
+    "cases": [
+     {
+      "case": "bed screw 60 N",
+      "force_n": 60.0,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.0,
+      "note": "layers in compression",
+      "tau_mpa": 0.0
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "strength: Screw load is in compression between insert and slot lip; 8 mm wide round the insert since Rev 3.0, but the lips are still only 1.3 mm. Print solid, do not overtighten"
+   ]
+  },
+  {
+   "stl": "bed_cutoff_clamp.stl",
+   "signature": [
+    4.86,
+    27.8,
+    42.5,
+    10.0,
+    20.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 4.86,
+   "bed_fit": {
+    "extents_mm": [
+     42.5,
+     10.0,
+     20.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 106.75,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 259.4,
+    "footprint_mm2": 425.0,
+    "ratio": 0.61,
+    "slenderness": 2.04
+   },
+   "overhang": {
+    "total_mm2": 31.0,
+    "patches": 3,
+    "flat_90deg_mm2": 4.0,
+    "largest": [
+     {
+      "area_mm2": 20.19,
+      "z_min": 11.98,
+      "z_max": 12.7,
+      "flat_area_mm2": 4.04,
+      "size_xy": [
+       3.7,
+       5.0
+      ],
+      "centre_xy": [
+       -11.2,
+       2.5
+      ]
+     },
+     {
+      "area_mm2": 5.41,
+      "z_min": 15.71,
+      "z_max": 16.85,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       1.4,
+       3.0
+      ],
+      "centre_xy": [
+       5.6,
+       -3.5
+      ]
+     },
+     {
+      "area_mm2": 5.41,
+      "z_min": 15.71,
+      "z_max": 16.85,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       1.4,
+       3.0
+      ],
+      "centre_xy": [
+       15.9,
+       -3.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 100,
+    "first_layer": {
+     "area_mm2": 259.3,
+     "islands": 1,
+     "smallest_island_mm2": 259.3,
+     "hull_min_width_mm": 9.8
+    },
+    "min_section_area_mm2": {
+     "area": 210.1,
+     "z": 9.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 7.0,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 12.6,
+       "area_mm2": 7.0,
+       "at_xy": [
+        -11.2,
+        2.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "WARN",
+    "reason": "The leaf bends along its layers, but it sits 6 mm under a 100 C plate, so its spring force relaxes. Print in ABS/ASA or better and check at every service that the disc still touches the plate",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "strength: The leaf bends along its layers, but it sits 6 mm under a 100 C plate, so its spring force relaxes. Print in ABS/ASA or better and check at every service that the disc still touches the plate"
+   ]
+  },
+  {
+   "stl": "bed_relay_mount.stl",
+   "signature": [
+    18.58,
+    94.5,
+    58.0,
+    55.9,
+    19.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 18.58,
+   "bed_fit": {
+    "extents_mm": [
+     58.0,
+     55.9,
+     19.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 99.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3078.8,
+    "footprint_mm2": 3242.2,
+    "ratio": 0.95,
+    "slenderness": 0.34
+   },
+   "overhang": {
+    "total_mm2": 36.8,
+    "patches": 1,
+    "flat_90deg_mm2": 36.8,
+    "largest": [
+     {
+      "area_mm2": 36.78,
+      "z_min": 2.4,
+      "z_max": 2.4,
+      "flat_area_mm2": 36.78,
+      "size_xy": [
+       9.6,
+       8.3
+      ],
+      "centre_xy": [
+       22.5,
+       8.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 95,
+    "first_layer": {
+     "area_mm2": 3078.7,
+     "islands": 1,
+     "smallest_island_mm2": 3078.68,
+     "hull_min_width_mm": 55.8
+    },
+    "min_section_area_mm2": {
+     "area": 204.0,
+     "z": 18.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 28.9,
+     "max_span_mm": 7.8,
+     "awkward": {
+      "count": 1,
+      "total_mm2": 28.9
+     },
+     "worst": [
+      {
+       "z": 2.4,
+       "area_mm2": 28.9,
+       "at_xy": [
+        22.5,
+        8.5
+       ],
+       "span_mm": 7.8,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Relay and socket weigh under 1 N and lie against the plate; the screws press its layers together. If the tab screw works loose, a 10 N tug on the socket wires turns the relay against one rail, across layers",
+    "cases": [
+     {
+      "case": "relay turned against one rail, 20 N at mid height",
+      "force_n": 20.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 1.35,
+      "at_z": 5.4,
+      "section_mm2": 115.0,
+      "tau_mpa": 0.261,
+      "fos_peak": 5.9
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "1 bridges around a hole or needing two directions, 28.9 mm2"
+   ]
+  },
+  {
+   "stl": "bed_spine_gusset.stl",
+   "signature": [
+    14.81,
+    66.1,
+    66.0,
+    59.5,
+    6.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 14.81,
+   "bed_fit": {
+    "extents_mm": [
+     66.0,
+     59.5,
+     6.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 95.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 2529.4,
+    "footprint_mm2": 3927.0,
+    "ratio": 0.644,
+    "slenderness": 0.1
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 30,
+    "first_layer": {
+     "area_mm2": 2529.2,
+     "islands": 1,
+     "smallest_island_mm2": 2529.24,
+     "hull_min_width_mm": 59.4
+    },
+    "min_section_area_mm2": {
+     "area": 2331.7,
+     "z": 5.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Flat plate, bending in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "bed_yoke_cap.stl",
+   "signature": [
+    10.59,
+    52.1,
+    45.0,
+    30.4,
+    12.9
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 10.59,
+   "bed_fit": {
+    "extents_mm": [
+     45.0,
+     30.4,
+     12.9
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 105.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 644.2,
+    "footprint_mm2": 1368.0,
+    "ratio": 0.471,
+    "slenderness": 0.43
+   },
+   "overhang": {
+    "total_mm2": 145.6,
+    "patches": 3,
+    "flat_90deg_mm2": 145.6,
+    "largest": [
+     {
+      "area_mm2": 126.59,
+      "z_min": 8.8,
+      "z_max": 8.8,
+      "flat_area_mm2": 126.59,
+      "size_xy": [
+       45.0,
+       2.8
+      ],
+      "centre_xy": [
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "area_mm2": 9.52,
+      "z_min": 4.95,
+      "z_max": 4.95,
+      "flat_area_mm2": 9.52,
+      "size_xy": [
+       45.0,
+       0.2
+      ],
+      "centre_xy": [
+       0.0,
+       -5.4
+      ]
+     },
+     {
+      "area_mm2": 9.52,
+      "z_min": 4.95,
+      "z_max": 4.95,
+      "flat_area_mm2": 9.52,
+      "size_xy": [
+       45.0,
+       0.2
+      ],
+      "centre_xy": [
+       0.0,
+       5.4
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 64,
+    "first_layer": {
+     "area_mm2": 647.5,
+     "islands": 2,
+     "smallest_island_mm2": 323.76,
+     "hull_min_width_mm": 30.3
+    },
+    "min_section_area_mm2": {
+     "area": 647.5,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 108.0,
+     "max_span_mm": 2.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 8.8,
+       "area_mm2": 108.0,
+       "at_xy": [
+        0.0,
+        0.0
+       ],
+       "span_mm": 2.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "bed_yoke_cap",
+     "fos_creep": 0.94,
+     "fos_peak": 3.74,
+     "status": "WARN",
+     "build_axis": "X",
+     "fos_clamp_half_relaxed": 8.88,
+     "fos_insert_creep_service": 20.72
+    },
+    "preload": true,
+    "reason": "Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_cap: creep 0.94, peak 3.74]",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "strength: Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_cap: creep 0.94, peak 3.74]"
+   ]
+  },
+  {
+   "stl": "bed_yoke_front.stl",
+   "signature": [
+    54.06,
+    163.4,
+    47.0,
+    65.2,
+    67.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 54.06,
+   "bed_fit": {
+    "extents_mm": [
+     47.0,
+     65.2,
+     67.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 95.4,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1689.5,
+    "footprint_mm2": 3064.4,
+    "ratio": 0.551,
+    "slenderness": 1.43
+   },
+   "overhang": {
+    "total_mm2": 530.0,
+    "patches": 13,
+    "flat_90deg_mm2": 259.0,
+    "largest": [
+     {
+      "area_mm2": 131.97,
+      "z_min": 28.38,
+      "z_max": 29.01,
+      "flat_area_mm2": 106.95,
+      "size_xy": [
+       8.9,
+       14.5
+      ],
+      "centre_xy": [
+       -1.0,
+       -17.6
+      ]
+     },
+     {
+      "area_mm2": 101.76,
+      "z_min": 29.91,
+      "z_max": 33.15,
+      "flat_area_mm2": 20.35,
+      "size_xy": [
+       5.6,
+       16.5
+      ],
+      "centre_xy": [
+       -8.2,
+       -17.6
+      ]
+     },
+     {
+      "area_mm2": 61.92,
+      "z_min": 45.37,
+      "z_max": 46.6,
+      "flat_area_mm2": 12.38,
+      "size_xy": [
+       9.0,
+       6.3
+      ],
+      "centre_xy": [
+       -1.5,
+       -4.6
+      ]
+     },
+     {
+      "area_mm2": 61.92,
+      "z_min": 61.37,
+      "z_max": 62.6,
+      "flat_area_mm2": 12.38,
+      "size_xy": [
+       9.0,
+       6.3
+      ],
+      "centre_xy": [
+       -1.5,
+       -4.6
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 335,
+    "first_layer": {
+     "area_mm2": 1690.3,
+     "islands": 1,
+     "smallest_island_mm2": 1690.3,
+     "hull_min_width_mm": 46.9
+    },
+    "min_section_area_mm2": {
+     "area": 228.4,
+     "z": 25.8
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 10,
+     "total_mm2": 214.1,
+     "max_span_mm": 12.3,
+     "awkward": {
+      "count": 4,
+      "total_mm2": 62.7
+     },
+     "worst": [
+      {
+       "z": 29.0,
+       "area_mm2": 108.58,
+       "at_xy": [
+        -0.9,
+        -17.6
+       ],
+       "span_mm": 12.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -16.0,
+        6.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        14.0,
+        6.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -16.0,
+        28.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 23.1,
+     "worst": [
+      {
+       "z": 17.6,
+       "area_mm2": 8.01,
+       "at_xy": [
+        -0.9,
+        -23.4
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.01
+      },
+      {
+       "z": 17.6,
+       "area_mm2": 8.01,
+       "at_xy": [
+        -0.9,
+        -11.7
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.01
+      },
+      {
+       "z": 33.0,
+       "area_mm2": 3.63,
+       "at_xy": [
+        -8.3,
+        -16.0
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 3.63
+      },
+      {
+       "z": 33.0,
+       "area_mm2": 3.49,
+       "at_xy": [
+        -8.3,
+        -19.2
+       ],
+       "reach_mm": 1.0,
+       "grown_mm2": 3.49
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.7,
+     "min_at_z": 15.2,
+     "min_at_xy": [
+      -0.9,
+      -20.5
+     ],
+     "layers": 1,
+     "z_range": [
+      15.2,
+      15.2
+     ],
+     "longest_mm": 8.9,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "bed_yoke_front",
+     "fos_creep": 1.0,
+     "fos_peak": 3.99,
+     "status": "WARN",
+     "build_axis": "X",
+     "fos_clamp_half_relaxed": 8.88,
+     "fos_insert_creep_service": 20.72
+    },
+    "preload": true,
+    "reason": "Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_front: creep 1.0, peak 3.99]",
+    "cases": [
+     {
+      "case": "bed weight, half of 35 N at one station",
+      "force_n": 17.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 1.512,
+      "at_z": 21.0,
+      "section_mm2": 247.8,
+      "tau_mpa": 0.115,
+      "fos_peak": 5.3,
+      "fos_creep": 2.6
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.1 mm reach, 3.63 mm2 at Z 33",
+    "cantilever 1.0 mm reach, 3.49 mm2 at Z 33",
+    "bridge 12.3 mm, 108.58 mm2 at Z 29",
+    "4 bridges around a hole or needing two directions, 62.7 mm2",
+    "strength: Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_front: creep 1.0, peak 3.99]"
+   ]
+  },
+  {
+   "stl": "bed_yoke_front_mirrored.stl",
+   "signature": [
+    54.06,
+    163.4,
+    47.0,
+    65.2,
+    67.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 54.06,
+   "bed_fit": {
+    "extents_mm": [
+     47.0,
+     65.2,
+     67.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 95.4,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1689.5,
+    "footprint_mm2": 3064.4,
+    "ratio": 0.551,
+    "slenderness": 1.43
+   },
+   "overhang": {
+    "total_mm2": 530.0,
+    "patches": 13,
+    "flat_90deg_mm2": 259.0,
+    "largest": [
+     {
+      "area_mm2": 131.97,
+      "z_min": 28.38,
+      "z_max": 29.01,
+      "flat_area_mm2": 106.95,
+      "size_xy": [
+       8.9,
+       14.5
+      ],
+      "centre_xy": [
+       1.0,
+       -17.6
+      ]
+     },
+     {
+      "area_mm2": 101.76,
+      "z_min": 29.91,
+      "z_max": 33.15,
+      "flat_area_mm2": 20.35,
+      "size_xy": [
+       5.6,
+       16.5
+      ],
+      "centre_xy": [
+       8.2,
+       -17.6
+      ]
+     },
+     {
+      "area_mm2": 61.92,
+      "z_min": 45.37,
+      "z_max": 46.6,
+      "flat_area_mm2": 12.38,
+      "size_xy": [
+       9.0,
+       6.3
+      ],
+      "centre_xy": [
+       1.5,
+       -4.6
+      ]
+     },
+     {
+      "area_mm2": 61.92,
+      "z_min": 61.37,
+      "z_max": 62.6,
+      "flat_area_mm2": 12.38,
+      "size_xy": [
+       9.0,
+       6.3
+      ],
+      "centre_xy": [
+       1.5,
+       -4.6
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 335,
+    "first_layer": {
+     "area_mm2": 1690.3,
+     "islands": 1,
+     "smallest_island_mm2": 1690.3,
+     "hull_min_width_mm": 46.9
+    },
+    "min_section_area_mm2": {
+     "area": 228.4,
+     "z": 25.8
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 10,
+     "total_mm2": 214.1,
+     "max_span_mm": 12.3,
+     "awkward": {
+      "count": 4,
+      "total_mm2": 62.7
+     },
+     "worst": [
+      {
+       "z": 29.0,
+       "area_mm2": 108.58,
+       "at_xy": [
+        1.0,
+        -17.6
+       ],
+       "span_mm": 12.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -14.0,
+        6.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        16.0,
+        6.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -14.0,
+        28.4
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 23.1,
+     "worst": [
+      {
+       "z": 17.6,
+       "area_mm2": 8.01,
+       "at_xy": [
+        1.0,
+        -23.4
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.01
+      },
+      {
+       "z": 17.6,
+       "area_mm2": 8.01,
+       "at_xy": [
+        1.0,
+        -11.7
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.01
+      },
+      {
+       "z": 33.0,
+       "area_mm2": 3.63,
+       "at_xy": [
+        8.4,
+        -16.0
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 3.63
+      },
+      {
+       "z": 33.0,
+       "area_mm2": 3.49,
+       "at_xy": [
+        8.4,
+        -19.2
+       ],
+       "reach_mm": 1.0,
+       "grown_mm2": 3.49
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.7,
+     "min_at_z": 15.2,
+     "min_at_xy": [
+      1.0,
+      -20.5
+     ],
+     "layers": 1,
+     "z_range": [
+      15.2,
+      15.2
+     ],
+     "longest_mm": 8.9,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "bed_yoke_front",
+     "fos_creep": 1.0,
+     "fos_peak": 3.99,
+     "status": "WARN",
+     "build_axis": "X",
+     "fos_clamp_half_relaxed": 8.88,
+     "fos_insert_creep_service": 20.72
+    },
+    "preload": true,
+    "reason": "Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_front: creep 1.0, peak 3.99]",
+    "cases": [
+     {
+      "case": "bed weight, half of 35 N at one station",
+      "force_n": 17.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 1.512,
+      "at_z": 21.0,
+      "section_mm2": 247.8,
+      "tau_mpa": 0.115,
+      "fos_peak": 5.3,
+      "fos_creep": 2.6
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.1 mm reach, 3.63 mm2 at Z 33",
+    "cantilever 1.0 mm reach, 3.49 mm2 at Z 33",
+    "bridge 12.3 mm, 108.58 mm2 at Z 29",
+    "4 bridges around a hole or needing two directions, 62.7 mm2",
+    "strength: Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m [FEA bed_yoke_front: creep 1.0, peak 3.99]"
+   ]
+  },
+  {
+   "stl": "bed_yoke_rear.stl",
+   "signature": [
+    121.23,
+    325.6,
+    77.9,
+    54.0,
+    122.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 121.23,
+   "bed_fit": {
+    "extents_mm": [
+     77.9,
+     54.0,
+     122.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 89.05,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1908.8,
+    "footprint_mm2": 4206.6,
+    "ratio": 0.454,
+    "slenderness": 2.6
+   },
+   "overhang": {
+    "total_mm2": 437.2,
+    "patches": 13,
+    "flat_90deg_mm2": 337.5,
+    "largest": [
+     {
+      "area_mm2": 140.87,
+      "z_min": 28.38,
+      "z_max": 29.01,
+      "flat_area_mm2": 114.16,
+      "size_xy": [
+       14.5,
+       9.5
+      ],
+      "centre_xy": [
+       16.9,
+       2.8
+      ]
+     },
+     {
+      "area_mm2": 43.53,
+      "z_min": 73.0,
+      "z_max": 73.0,
+      "flat_area_mm2": 43.53,
+      "size_xy": [
+       9.2,
+       9.2
+      ],
+      "centre_xy": [
+       25.9,
+       17.5
+      ]
+     },
+     {
+      "area_mm2": 43.53,
+      "z_min": 73.0,
+      "z_max": 73.0,
+      "flat_area_mm2": 43.53,
+      "size_xy": [
+       9.2,
+       9.2
+      ],
+      "centre_xy": [
+       -18.0,
+       17.5
+      ]
+     },
+     {
+      "area_mm2": 27.52,
+      "z_min": 114.37,
+      "z_max": 115.6,
+      "flat_area_mm2": 5.5,
+      "size_xy": [
+       6.3,
+       4.0
+      ],
+      "centre_xy": [
+       16.9,
+       0.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 610,
+    "first_layer": {
+     "area_mm2": 1909.2,
+     "islands": 1,
+     "smallest_island_mm2": 1909.18,
+     "hull_min_width_mm": 46.9
+    },
+    "min_section_area_mm2": {
+     "area": 170.2,
+     "z": 110.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 10,
+     "total_mm2": 285.0,
+     "max_span_mm": 12.3,
+     "awkward": {
+      "count": 6,
+      "total_mm2": 134.2
+     },
+     "worst": [
+      {
+       "z": 29.0,
+       "area_mm2": 115.9,
+       "at_xy": [
+        17.0,
+        2.8
+       ],
+       "span_mm": 12.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 73.0,
+       "area_mm2": 35.76,
+       "at_xy": [
+        -18.0,
+        17.5
+       ],
+       "span_mm": 8.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 73.0,
+       "area_mm2": 35.76,
+       "at_xy": [
+        26.0,
+        17.5
+       ],
+       "span_mm": 8.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -29.0,
+        -17.5
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 2,
+     "total_mm2": 17.1,
+     "worst": [
+      {
+       "z": 17.6,
+       "area_mm2": 8.55,
+       "at_xy": [
+        11.1,
+        2.8
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.55
+      },
+      {
+       "z": 17.6,
+       "area_mm2": 8.55,
+       "at_xy": [
+        22.8,
+        2.8
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 8.55
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.7,
+     "min_at_z": 15.2,
+     "min_at_xy": [
+      14.0,
+      2.8
+     ],
+     "layers": 4,
+     "z_range": [
+      15.2,
+      66.0
+     ],
+     "longest_mm": 9.5,
+     "min_persistent_mm": 1.24
+    }
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "bed_yoke_front",
+     "fos_creep": 1.0,
+     "fos_peak": 3.99,
+     "status": "WARN",
+     "build_axis": "X",
+     "fos_clamp_half_relaxed": 8.88,
+     "fos_insert_creep_service": 20.72
+    },
+    "preload": true,
+    "reason": "Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m. Same seat as the front yoke, whose FEA factor is used (the rear one is 3 % better, analysis/printed_parts.py) [FEA bed_yoke_front: creep 1.0, peak 3.99]",
+    "cases": [
+     {
+      "case": "bed weight, half of 35 N at one station",
+      "force_n": 17.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.794,
+      "at_z": 21.0,
+      "section_mm2": 498.6,
+      "tau_mpa": 0.056,
+      "fos_peak": 10.1,
+      "fos_creep": 5.0
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "bridge 12.3 mm, 115.9 mm2 at Z 29",
+    "6 bridges around a hole or needing two directions, 134.2 mm2",
+    "strength: Two-piece V-block clamp: the four M3x20 screws press the seat onto the bearing. The creep factor at full preload is under 1.38 (tightening to 0.2 N.m), so the clamp relaxes over time; the joint still holds the bed several times over at half preload. Never tighten past 0.2 N.m. Same seat as the front yoke, whose FEA factor is used (the rear one is 3 % better, analysis/printed_parts.py) [FEA bed_yoke_front: creep 1.0, peak 3.99]"
+   ]
+  },
+  {
+   "stl": "cal_gauge_fits.stl",
+   "signature": [
+    12.81,
+    79.5,
+    79.0,
+    32.0,
+    9.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 12.81,
+   "bed_fit": {
+    "extents_mm": [
+     79.0,
+     32.0,
+     9.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 88.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1742.7,
+    "footprint_mm2": 2528.0,
+    "ratio": 0.689,
+    "slenderness": 0.28
+   },
+   "overhang": {
+    "total_mm2": 22.5,
+    "patches": 48,
+    "flat_90deg_mm2": 9.9,
+    "largest": [
+     {
+      "area_mm2": 1.12,
+      "z_min": 6.11,
+      "z_max": 6.44,
+      "flat_area_mm2": 0.27,
+      "size_xy": [
+       1.7,
+       0.6
+      ],
+      "centre_xy": [
+       -30.8,
+       -15.7
+      ]
+     },
+     {
+      "area_mm2": 1.12,
+      "z_min": 6.11,
+      "z_max": 6.44,
+      "flat_area_mm2": 0.27,
+      "size_xy": [
+       1.7,
+       0.6
+      ],
+      "centre_xy": [
+       -28.0,
+       -15.7
+      ]
+     },
+     {
+      "area_mm2": 1.12,
+      "z_min": 6.11,
+      "z_max": 6.44,
+      "flat_area_mm2": 0.27,
+      "size_xy": [
+       1.7,
+       0.6
+      ],
+      "centre_xy": [
+       -6.7,
+       -15.7
+      ]
+     },
+     {
+      "area_mm2": 1.12,
+      "z_min": 6.11,
+      "z_max": 6.44,
+      "flat_area_mm2": 0.27,
+      "size_xy": [
+       1.7,
+       0.6
+      ],
+      "centre_xy": [
+       -3.9,
+       -15.7
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 45,
+    "first_layer": {
+     "area_mm2": 1742.2,
+     "islands": 1,
+     "smallest_island_mm2": 1742.23,
+     "hull_min_width_mm": 31.9
+    },
+    "min_section_area_mm2": {
+     "area": 1300.5,
+     "z": 5.8
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.7,
+     "min_at_z": 8.4,
+     "min_at_xy": [
+      -30.4,
+      12.7
+     ],
+     "layers": 2,
+     "z_range": [
+      8.4,
+      8.8
+     ],
+     "longest_mm": 3.1,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Workshop aid: fit gauge, unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "corner_bracket_lower.stl",
+   "signature": [
+    76.6,
+    271.6,
+    87.0,
+    87.0,
+    95.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 76.6,
+   "bed_fit": {
+    "extents_mm": [
+     87.0,
+     87.0,
+     95.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 84.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 952.5,
+    "footprint_mm2": 7569.0,
+    "ratio": 0.126,
+    "slenderness": 1.52
+   },
+   "overhang": {
+    "total_mm2": 123.8,
+    "patches": 6,
+    "flat_90deg_mm2": 24.8,
+    "largest": [
+     {
+      "area_mm2": 20.64,
+      "z_min": 65.37,
+      "z_max": 66.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       -26.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 13.37,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       3.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 13.37,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       33.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 65.37,
+      "z_max": 66.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       6.3,
+       3.0
+      ],
+      "centre_xy": [
+       -26.5,
+       -42.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 475,
+    "first_layer": {
+     "area_mm2": 984.8,
+     "islands": 1,
+     "smallest_island_mm2": 984.76,
+     "hull_min_width_mm": 62.5
+    },
+    "min_section_area_mm2": {
+     "area": 288.2,
+     "z": 94.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 6,
+     "total_mm2": 21.9,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        3.5,
+        -42.1
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        33.5,
+        -42.1
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        -42.1,
+        3.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        -42.1,
+        33.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.15,
+     "min_at_z": 49.6,
+     "min_at_xy": [
+      -16.3,
+      -27.0
+     ],
+     "layers": 4,
+     "z_range": [
+      48.4,
+      49.6
+     ],
+     "longest_mm": 37.8,
+     "min_persistent_mm": 1.05
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Racking bends the column leg across layers at low stress",
+    "cases": [
+     {
+      "case": "frame racking 10 N at mid column",
+      "force_n": 10.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 1.445,
+      "at_z": 82.2,
+      "section_mm2": 305.2,
+      "tau_mpa": 0.049,
+      "fos_peak": 5.5
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "bed contact 952.5 mm2 is only 13% of the footprint"
+   ]
+  },
+  {
+   "stl": "corner_bracket_upper.stl",
+   "signature": [
+    84.05,
+    280.2,
+    87.0,
+    87.0,
+    95.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 84.05,
+   "bed_fit": {
+    "extents_mm": [
+     87.0,
+     87.0,
+     95.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 84.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 952.5,
+    "footprint_mm2": 7569.0,
+    "ratio": 0.126,
+    "slenderness": 1.52
+   },
+   "overhang": {
+    "total_mm2": 123.8,
+    "patches": 6,
+    "flat_90deg_mm2": 24.8,
+    "largest": [
+     {
+      "area_mm2": 20.64,
+      "z_min": 65.37,
+      "z_max": 66.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       26.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 13.37,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       -3.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 13.37,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       3.0,
+       6.3
+      ],
+      "centre_xy": [
+       -42.0,
+       -33.5
+      ]
+     },
+     {
+      "area_mm2": 20.64,
+      "z_min": 65.37,
+      "z_max": 66.6,
+      "flat_area_mm2": 4.13,
+      "size_xy": [
+       6.3,
+       3.0
+      ],
+      "centre_xy": [
+       -26.5,
+       42.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 475,
+    "first_layer": {
+     "area_mm2": 984.8,
+     "islands": 1,
+     "smallest_island_mm2": 984.76,
+     "hull_min_width_mm": 62.5
+    },
+    "min_section_area_mm2": {
+     "area": 288.2,
+     "z": 94.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 6,
+     "total_mm2": 21.9,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        -42.1,
+        -33.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        -42.1,
+        -3.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        3.5,
+        42.2
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.65,
+       "at_xy": [
+        33.5,
+        42.2
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.15,
+     "min_at_z": 57.6,
+     "min_at_xy": [
+      -27.0,
+      16.4
+     ],
+     "layers": 4,
+     "z_range": [
+      56.4,
+      57.6
+     ],
+     "longest_mm": 37.8,
+     "min_persistent_mm": 1.05
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Racking bends the column leg across layers at low stress",
+    "cases": [
+     {
+      "case": "frame racking 10 N at mid column",
+      "force_n": 10.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 1.445,
+      "at_z": 82.2,
+      "section_mm2": 305.2,
+      "tau_mpa": 0.049,
+      "fos_peak": 5.5
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "bed contact 952.5 mm2 is only 13% of the footprint"
+   ]
+  },
+  {
+   "stl": "corner_fascia.stl",
+   "signature": [
+    66.29,
+    295.1,
+    27.0,
+    27.0,
+    249.4
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 66.29,
+   "bed_fit": {
+    "extents_mm": [
+     27.0,
+     27.0,
+     249.4
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 114.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 267.9,
+    "footprint_mm2": 729.0,
+    "ratio": 0.367,
+    "slenderness": 12.86
+   },
+   "overhang": {
+    "total_mm2": 7.0,
+    "patches": 1,
+    "flat_90deg_mm2": 7.0,
+    "largest": [
+     {
+      "area_mm2": 7.0,
+      "z_min": 237.4,
+      "z_max": 237.4,
+      "flat_area_mm2": 7.0,
+      "size_xy": [
+       4.5,
+       4.5
+      ],
+      "centre_xy": [
+       -9.5,
+       -9.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 1247,
+    "first_layer": {
+     "area_mm2": 268.2,
+     "islands": 1,
+     "smallest_island_mm2": 268.21,
+     "hull_min_width_mm": 19.4
+    },
+    "min_section_area_mm2": {
+     "area": 261.1,
+     "z": 12.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 5.0,
+     "max_span_mm": 4.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 237.4,
+       "area_mm2": 5.04,
+       "at_xy": [
+        -9.6,
+        -9.6
+       ],
+       "span_mm": 4.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "slender: height is 12.86x the narrowest base width"
+   ]
+  },
+  {
+   "stl": "corner_fascia_accent.stl",
+   "signature": [
+    1.76,
+    27.9,
+    225.0,
+    4.7,
+    1.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 1.76,
+   "bed_fit": {
+    "extents_mm": [
+     225.0,
+     4.7,
+     1.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 15.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1057.5,
+    "footprint_mm2": 1057.5,
+    "ratio": 1.0,
+    "slenderness": 0.37
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 9,
+    "first_layer": {
+     "area_mm2": 1057.5,
+     "islands": 1,
+     "smallest_island_mm2": 1057.5,
+     "hull_min_width_mm": 4.6
+    },
+    "min_section_area_mm2": {
+     "area": 1057.5,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "crossmember_cleat_left.stl",
+   "signature": [
+    6.57,
+    33.3,
+    23.5,
+    32.0,
+    19.5
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 6.57,
+   "bed_fit": {
+    "extents_mm": [
+     23.5,
+     32.0,
+     19.5
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 112.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 729.1,
+    "footprint_mm2": 752.0,
+    "ratio": 0.97,
+    "slenderness": 0.83
+   },
+   "overhang": {
+    "total_mm2": 37.2,
+    "patches": 2,
+    "flat_90deg_mm2": 7.8,
+    "largest": [
+     {
+      "area_mm2": 21.03,
+      "z_min": 13.28,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.61,
+      "size_xy": [
+       6.4,
+       3.0
+      ],
+      "centre_xy": [
+       -2.3,
+       -10.5
+      ]
+     },
+     {
+      "area_mm2": 16.15,
+      "z_min": 11.98,
+      "z_max": 12.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       3.7,
+       4.0
+      ],
+      "centre_xy": [
+       -2.2,
+       -14.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 98,
+    "first_layer": {
+     "area_mm2": 729.1,
+     "islands": 1,
+     "smallest_island_mm2": 729.08,
+     "hull_min_width_mm": 23.4
+    },
+    "min_section_area_mm2": {
+     "area": 157.5,
+     "z": 11.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 8.8,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 12.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        -2.2,
+        -14.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.24,
+       "at_xy": [
+        -2.2,
+        -10.3
+       ],
+       "span_mm": 1.3,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Upright flange bends across layers, light load",
+    "cases": [
+     {
+      "case": "20 N on upright flange",
+      "force_n": 20.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.438,
+      "at_z": 10.0,
+      "section_mm2": 160.9,
+      "tau_mpa": 0.19,
+      "fos_peak": 18.3
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "crossmember_cleat_right.stl",
+   "signature": [
+    6.57,
+    33.3,
+    23.5,
+    32.0,
+    19.5
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 6.57,
+   "bed_fit": {
+    "extents_mm": [
+     23.5,
+     32.0,
+     19.5
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 112.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 729.1,
+    "footprint_mm2": 752.0,
+    "ratio": 0.97,
+    "slenderness": 0.83
+   },
+   "overhang": {
+    "total_mm2": 37.2,
+    "patches": 2,
+    "flat_90deg_mm2": 7.8,
+    "largest": [
+     {
+      "area_mm2": 21.03,
+      "z_min": 13.28,
+      "z_max": 14.6,
+      "flat_area_mm2": 4.61,
+      "size_xy": [
+       6.4,
+       3.0
+      ],
+      "centre_xy": [
+       2.3,
+       -10.5
+      ]
+     },
+     {
+      "area_mm2": 16.15,
+      "z_min": 11.98,
+      "z_max": 12.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       3.7,
+       4.0
+      ],
+      "centre_xy": [
+       2.2,
+       -14.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 98,
+    "first_layer": {
+     "area_mm2": 729.1,
+     "islands": 1,
+     "smallest_island_mm2": 729.08,
+     "hull_min_width_mm": 23.4
+    },
+    "min_section_area_mm2": {
+     "area": 157.5,
+     "z": 11.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 8.8,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 12.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        2.3,
+        -14.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 14.6,
+       "area_mm2": 3.24,
+       "at_xy": [
+        2.3,
+        -10.3
+       ],
+       "span_mm": 1.3,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Upright flange bends across layers, light load",
+    "cases": [
+     {
+      "case": "20 N on upright flange",
+      "force_n": 20.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.438,
+      "at_z": 10.0,
+      "section_mm2": 160.9,
+      "tau_mpa": 0.19,
+      "fos_peak": 18.3
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "electronics_tray.stl",
+   "signature": [
+    99.66,
+    432.2,
+    211.5,
+    145.0,
+    20.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 99.66,
+   "bed_fit": {
+    "extents_mm": [
+     211.5,
+     145.0,
+     20.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 22.25,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 11113.3,
+    "footprint_mm2": 30667.5,
+    "ratio": 0.362,
+    "slenderness": 0.14
+   },
+   "overhang": {
+    "total_mm2": 148.2,
+    "patches": 10,
+    "flat_90deg_mm2": 100.1,
+    "largest": [
+     {
+      "area_mm2": 43.53,
+      "z_min": 15.0,
+      "z_max": 15.0,
+      "flat_area_mm2": 43.53,
+      "size_xy": [
+       9.2,
+       9.2
+      ],
+      "centre_xy": [
+       -40.2,
+       -62.5
+      ]
+     },
+     {
+      "area_mm2": 43.53,
+      "z_min": 15.0,
+      "z_max": 15.0,
+      "flat_area_mm2": 43.53,
+      "size_xy": [
+       9.2,
+       9.2
+      ],
+      "centre_xy": [
+       9.8,
+       -62.5
+      ]
+     },
+     {
+      "area_mm2": 16.15,
+      "z_min": 11.98,
+      "z_max": 12.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       3.7,
+       4.0
+      ],
+      "centre_xy": [
+       -45.2,
+       70.5
+      ]
+     },
+     {
+      "area_mm2": 16.15,
+      "z_min": 11.98,
+      "z_max": 12.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       3.7,
+       4.0
+      ],
+      "centre_xy": [
+       76.8,
+       70.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 100,
+    "first_layer": {
+     "area_mm2": 11124.6,
+     "islands": 1,
+     "smallest_island_mm2": 11124.61,
+     "hull_min_width_mm": 144.9
+    },
+    "min_section_area_mm2": {
+     "area": 2519.4,
+     "z": 14.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 4,
+     "total_mm2": 79.8,
+     "max_span_mm": 8.7,
+     "awkward": {
+      "count": 2,
+      "total_mm2": 68.9
+     },
+     "worst": [
+      {
+       "z": 15.0,
+       "area_mm2": 34.47,
+       "at_xy": [
+        -40.3,
+        -62.5
+       ],
+       "span_mm": 8.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 15.0,
+       "area_mm2": 34.4,
+       "at_xy": [
+        9.8,
+        -62.5
+       ],
+       "span_mm": 8.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 12.6,
+       "area_mm2": 5.47,
+       "at_xy": [
+        -45.2,
+        70.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 12.6,
+       "area_mm2": 5.47,
+       "at_xy": [
+        76.7,
+        70.5
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.35,
+     "min_at_z": 9.2,
+     "min_at_xy": [
+      -50.5,
+      54.0
+     ],
+     "layers": 5,
+     "z_range": [
+      9.2,
+      10.8
+     ],
+     "longest_mm": 26.6,
+     "min_persistent_mm": 1.35
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "PSU 7.5 N bends the deck in the layer plane",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "2 bridges around a hole or needing two directions, 68.9 mm2"
+   ]
+  },
+  {
+   "stl": "electronics_tray_mcu.stl",
+   "signature": [
+    15.97,
+    189.7,
+    115.0,
+    75.0,
+    5.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 15.97,
+   "bed_fit": {
+    "extents_mm": [
+     115.0,
+     75.0,
+     5.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 70.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 7949.5,
+    "footprint_mm2": 8625.0,
+    "ratio": 0.922,
+    "slenderness": 0.07
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 25,
+    "first_layer": {
+     "area_mm2": 7956.1,
+     "islands": 1,
+     "smallest_island_mm2": 7956.07,
+     "hull_min_width_mm": 74.8
+    },
+    "min_section_area_mm2": {
+     "area": 842.9,
+     "z": 4.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Under 1 N",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "foot_tpu.stl",
+   "signature": [
+    23.93,
+    68.3,
+    50.0,
+    50.0,
+    15.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 23.93,
+   "bed_fit": {
+    "extents_mm": [
+     50.0,
+     50.0,
+     15.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 103.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1250.9,
+    "footprint_mm2": 2500.0,
+    "ratio": 0.5,
+    "slenderness": 0.39
+   },
+   "overhang": {
+    "total_mm2": 159.9,
+    "patches": 44,
+    "flat_90deg_mm2": 113.2,
+    "largest": [
+     {
+      "area_mm2": 113.18,
+      "z_min": 1.2,
+      "z_max": 1.2,
+      "flat_area_mm2": 113.18,
+      "size_xy": [
+       34.0,
+       34.0
+      ],
+      "centre_xy": [
+       -0.0,
+       -0.0
+      ]
+     },
+     {
+      "area_mm2": 35.4,
+      "z_min": 0.17,
+      "z_max": 1.4,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       30.8,
+       1.7
+      ],
+      "centre_xy": [
+       -0.0,
+       20.2
+      ]
+     },
+     {
+      "area_mm2": 0.27,
+      "z_min": 7.0,
+      "z_max": 7.63,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       0.7,
+       0.6
+      ],
+      "centre_xy": [
+       -4.7,
+       15.3
+      ]
+     },
+     {
+      "area_mm2": 0.27,
+      "z_min": 7.0,
+      "z_max": 7.63,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       0.7,
+       0.6
+      ],
+      "centre_xy": [
+       -4.9,
+       15.9
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 75,
+    "first_layer": {
+     "area_mm2": 1269.2,
+     "islands": 2,
+     "smallest_island_mm2": 502.08,
+     "hull_min_width_mm": 38.1
+    },
+    "min_section_area_mm2": {
+     "area": 83.2,
+     "z": 12.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.1,
+     "min_at_z": 0.8,
+     "min_at_xy": [
+      -9.0,
+      19.9
+     ],
+     "layers": 1,
+     "z_range": [
+      0.8,
+      0.8
+     ],
+     "longest_mm": 3.8,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Compression",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "front_bezel_accent.stl",
+   "signature": [
+    1.37,
+    25.2,
+    283.6,
+    2.9,
+    1.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 1.37,
+   "bed_fit": {
+    "extents_mm": [
+     283.6,
+     2.9,
+     1.7
+    ],
+    "height_ok": true,
+    "fit": "diagonal",
+    "best_angle_deg": 45.0,
+    "margin_per_side_mm": 26.71,
+    "brim_fits": true,
+    "clears_x1p1_keepout": {
+     "one_diagonal": true,
+     "other_diagonal": true
+    }
+   },
+   "contact": {
+    "area_mm2": 822.4,
+    "footprint_mm2": 822.4,
+    "ratio": 1.0,
+    "slenderness": 0.61
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 9,
+    "first_layer": {
+     "area_mm2": 822.4,
+     "islands": 1,
+     "smallest_island_mm2": 822.44,
+     "hull_min_width_mm": 2.8
+    },
+    "min_section_area_mm2": {
+     "area": 822.4,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "fits only diagonally, 26.71 mm margin per side"
+   ]
+  },
+  {
+   "stl": "front_idler_mount_left.stl",
+   "signature": [
+    47.68,
+    152.5,
+    96.0,
+    35.4,
+    34.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 47.68,
+   "bed_fit": {
+    "extents_mm": [
+     96.0,
+     35.4,
+     34.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 80.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1299.2,
+    "footprint_mm2": 3398.4,
+    "ratio": 0.382,
+    "slenderness": 0.96
+   },
+   "overhang": {
+    "total_mm2": 351.6,
+    "patches": 10,
+    "flat_90deg_mm2": 309.5,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -38.0,
+       -11.3
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       22.0,
+       7.7
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       39.0,
+       7.7
+      ]
+     },
+     {
+      "area_mm2": 50.95,
+      "z_min": 10.25,
+      "z_max": 10.25,
+      "flat_area_mm2": 50.95,
+      "size_xy": [
+       2.2,
+       25.4
+      ],
+      "centre_xy": [
+       3.6,
+       -5.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 170,
+    "first_layer": {
+     "area_mm2": 1300.0,
+     "islands": 1,
+     "smallest_island_mm2": 1299.96,
+     "hull_min_width_mm": 35.3
+    },
+    "min_section_area_mm2": {
+     "area": 1058.1,
+     "z": 13.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 7,
+     "total_mm2": 159.6,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 3,
+      "total_mm2": 131.8
+     },
+     "worst": [
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -38.0,
+        -11.3
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        22.0,
+        7.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        39.0,
+        7.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.2,
+       "area_mm2": 5.95,
+       "at_xy": [
+        3.6,
+        -5.2
+       ],
+       "span_mm": 6.6,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 3,
+     "total_mm2": 103.2,
+     "worst": [
+      {
+       "z": 10.2,
+       "area_mm2": 36.69,
+       "at_xy": [
+        3.6,
+        -5.2
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 36.69
+      },
+      {
+       "z": 6.0,
+       "area_mm2": 36.34,
+       "at_xy": [
+        -24.1,
+        -5.4
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 36.34
+      },
+      {
+       "z": 13.4,
+       "area_mm2": 30.14,
+       "at_xy": [
+        -11.3,
+        6.3
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 30.14
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.3,
+     "min_at_z": 12.4,
+     "min_at_xy": [
+      -34.3,
+      -16.1
+     ],
+     "layers": 11,
+     "z_range": [
+      12.4,
+      25.6
+     ],
+     "longest_mm": 18.6,
+     "min_persistent_mm": 1.1
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "idler_ear",
+     "fos_creep": 1.79,
+     "fos_peak": 4.01,
+     "status": "OK",
+     "build_axis": "Z"
+    },
+    "reason": "Prints top down since Rev 3.0: both belt pulls lie in the layer plane; the inboard ear carries the bending across layers. Print solid",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.7 mm reach, 36.69 mm2 at Z 10.2",
+    "cantilever 1.7 mm reach, 36.34 mm2 at Z 6",
+    "cantilever 1.1 mm reach, 30.14 mm2 at Z 13.4",
+    "3 bridges around a hole or needing two directions, 131.8 mm2"
+   ]
+  },
+  {
+   "stl": "front_idler_mount_right.stl",
+   "signature": [
+    47.68,
+    152.5,
+    96.0,
+    35.4,
+    34.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 47.68,
+   "bed_fit": {
+    "extents_mm": [
+     96.0,
+     35.4,
+     34.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 80.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1299.2,
+    "footprint_mm2": 3398.4,
+    "ratio": 0.382,
+    "slenderness": 0.96
+   },
+   "overhang": {
+    "total_mm2": 351.6,
+    "patches": 10,
+    "flat_90deg_mm2": 309.5,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       38.0,
+       -11.3
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -22.0,
+       7.7
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -39.0,
+       7.7
+      ]
+     },
+     {
+      "area_mm2": 50.95,
+      "z_min": 10.25,
+      "z_max": 10.25,
+      "flat_area_mm2": 50.95,
+      "size_xy": [
+       2.2,
+       25.4
+      ],
+      "centre_xy": [
+       -3.6,
+       -5.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 170,
+    "first_layer": {
+     "area_mm2": 1300.9,
+     "islands": 1,
+     "smallest_island_mm2": 1300.91,
+     "hull_min_width_mm": 35.3
+    },
+    "min_section_area_mm2": {
+     "area": 1060.5,
+     "z": 13.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 7,
+     "total_mm2": 159.6,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 3,
+      "total_mm2": 131.8
+     },
+     "worst": [
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        38.0,
+        -11.3
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -39.0,
+        7.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -22.0,
+        7.7
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.2,
+       "area_mm2": 5.98,
+       "at_xy": [
+        -3.6,
+        -5.1
+       ],
+       "span_mm": 6.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 3,
+     "total_mm2": 103.2,
+     "worst": [
+      {
+       "z": 10.2,
+       "area_mm2": 36.69,
+       "at_xy": [
+        -3.6,
+        -5.1
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 36.69
+      },
+      {
+       "z": 6.0,
+       "area_mm2": 36.34,
+       "at_xy": [
+        24.1,
+        -5.4
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 36.34
+      },
+      {
+       "z": 13.4,
+       "area_mm2": 30.14,
+       "at_xy": [
+        11.2,
+        6.3
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 30.14
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.3,
+     "min_at_z": 12.4,
+     "min_at_xy": [
+      34.3,
+      -16.1
+     ],
+     "layers": 11,
+     "z_range": [
+      12.4,
+      25.6
+     ],
+     "longest_mm": 18.6,
+     "min_persistent_mm": 1.1
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "idler_ear",
+     "fos_creep": 1.79,
+     "fos_peak": 4.01,
+     "status": "OK",
+     "build_axis": "Z"
+    },
+    "reason": "Prints top down since Rev 3.0: both belt pulls lie in the layer plane; the inboard ear carries the bending across layers. Print solid",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.7 mm reach, 36.69 mm2 at Z 10.2",
+    "cantilever 1.7 mm reach, 36.34 mm2 at Z 6",
+    "cantilever 1.1 mm reach, 30.14 mm2 at Z 13.4",
+    "3 bridges around a hole or needing two directions, 131.8 mm2"
+   ]
+  },
+  {
+   "stl": "front_logo_badge.stl",
+   "signature": [
+    0.67,
+    13.4,
+    52.0,
+    15.9,
+    1.6
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.67,
+   "bed_fit": {
+    "extents_mm": [
+     52.0,
+     15.89,
+     1.6
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 102.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 418.4,
+    "footprint_mm2": 826.2,
+    "ratio": 0.506,
+    "slenderness": 0.1
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 8,
+    "first_layer": {
+     "area_mm2": 418.0,
+     "islands": 1,
+     "smallest_island_mm2": 417.98,
+     "hull_min_width_mm": 15.8
+    },
+    "min_section_area_mm2": {
+     "area": 417.8,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "front_tensioner_block.stl",
+   "signature": [
+    10.36,
+    49.1,
+    39.0,
+    22.4,
+    29.5
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 10.36,
+   "bed_fit": {
+    "extents_mm": [
+     39.0,
+     22.4,
+     29.5
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 108.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 506.2,
+    "footprint_mm2": 873.6,
+    "ratio": 0.579,
+    "slenderness": 1.32
+   },
+   "overhang": {
+    "total_mm2": 282.3,
+    "patches": 9,
+    "flat_90deg_mm2": 138.1,
+    "largest": [
+     {
+      "area_mm2": 100.8,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 100.8,
+      "size_xy": [
+       4.5,
+       22.4
+      ],
+      "centre_xy": [
+       -14.5,
+       0.0
+      ]
+     },
+     {
+      "area_mm2": 51.5,
+      "z_min": 20.37,
+      "z_max": 22.73,
+      "flat_area_mm2": 20.29,
+      "size_xy": [
+       9.1,
+       5.2
+      ],
+      "centre_xy": [
+       -14.9,
+       -4.6
+      ]
+     },
+     {
+      "area_mm2": 45.03,
+      "z_min": 20.37,
+      "z_max": 22.73,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       5.2,
+       7.5
+      ],
+      "centre_xy": [
+       16.9,
+       2.2
+      ]
+     },
+     {
+      "area_mm2": 42.81,
+      "z_min": 19.98,
+      "z_max": 20.7,
+      "flat_area_mm2": 8.56,
+      "size_xy": [
+       10.6,
+       3.7
+      ],
+      "centre_xy": [
+       -14.2,
+       1.8
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 148,
+    "first_layer": {
+     "area_mm2": 508.4,
+     "islands": 2,
+     "smallest_island_mm2": 44.8,
+     "hull_min_width_mm": 22.3
+    },
+    "min_section_area_mm2": {
+     "area": 61.6,
+     "z": 27.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 131.9,
+     "max_span_mm": 4.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 22.0,
+       "area_mm2": 17.94,
+       "at_xy": [
+        -17.5,
+        -4.6
+       ],
+       "span_mm": 4.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 2.0,
+       "area_mm2": 87.36,
+       "at_xy": [
+        -14.5,
+        0.0
+       ],
+       "span_mm": 4.0,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 20.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        -14.5,
+        -9.2
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 20.6,
+       "area_mm2": 14.84,
+       "at_xy": [
+        -14.2,
+        1.8
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 1.0,
+     "worst": [
+      {
+       "z": 20.8,
+       "area_mm2": 0.98,
+       "at_xy": [
+        17.1,
+        -1.5
+       ],
+       "reach_mm": 4.9,
+       "grown_mm2": 6.6
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.3,
+     "min_at_z": 20.8,
+     "min_at_xy": [
+      16.5,
+      -1.5
+     ],
+     "layers": 19,
+     "z_range": [
+      14.4,
+      21.6
+     ],
+     "longest_mm": 9.7,
+     "min_persistent_mm": 0.7
+    }
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "tensioner_block",
+     "fos_creep": 1.51,
+     "fos_peak": 3.4,
+     "status": "OK",
+     "build_axis": "X"
+    },
+    "reason": "M5 nut now bears on a 4 mm wall and the 90 N belt pull lies in the layer plane, but it is only strong enough printed SOLID and with the idler shaft clamped tight: creep factor 1.17 at 40 % infill and 0.77 with a loose shaft (needs 1.38) [FEA tensioner_block: creep 1.51, peak 3.4]",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 4.9 mm reach, 6.6 mm2 at Z 20.8",
+    "wall 0.7 mm: under two perimeters",
+    "strength: M5 nut now bears on a 4 mm wall and the 90 N belt pull lies in the layer plane, but it is only strong enough printed SOLID and with the idler shaft clamped tight: creep factor 1.17 at 40 % infill and 0.77 with a loose shaft (needs 1.38) [FEA tensioner_block: creep 1.51, peak 3.4]"
+   ]
+  },
+  {
+   "stl": "front_tensioner_block_right.stl",
+   "signature": [
+    10.36,
+    49.1,
+    39.0,
+    22.4,
+    29.5
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 10.36,
+   "bed_fit": {
+    "extents_mm": [
+     39.0,
+     22.4,
+     29.5
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 108.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 506.2,
+    "footprint_mm2": 873.6,
+    "ratio": 0.579,
+    "slenderness": 1.32
+   },
+   "overhang": {
+    "total_mm2": 282.3,
+    "patches": 9,
+    "flat_90deg_mm2": 138.1,
+    "largest": [
+     {
+      "area_mm2": 100.8,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 100.8,
+      "size_xy": [
+       4.5,
+       22.4
+      ],
+      "centre_xy": [
+       14.5,
+       0.0
+      ]
+     },
+     {
+      "area_mm2": 51.5,
+      "z_min": 20.37,
+      "z_max": 22.73,
+      "flat_area_mm2": 20.29,
+      "size_xy": [
+       9.1,
+       5.2
+      ],
+      "centre_xy": [
+       14.9,
+       -4.6
+      ]
+     },
+     {
+      "area_mm2": 45.03,
+      "z_min": 20.37,
+      "z_max": 22.73,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       5.2,
+       7.5
+      ],
+      "centre_xy": [
+       -16.9,
+       2.2
+      ]
+     },
+     {
+      "area_mm2": 42.81,
+      "z_min": 19.98,
+      "z_max": 20.7,
+      "flat_area_mm2": 8.56,
+      "size_xy": [
+       10.6,
+       3.7
+      ],
+      "centre_xy": [
+       14.2,
+       1.8
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 148,
+    "first_layer": {
+     "area_mm2": 508.4,
+     "islands": 2,
+     "smallest_island_mm2": 47.02,
+     "hull_min_width_mm": 22.3
+    },
+    "min_section_area_mm2": {
+     "area": 61.6,
+     "z": 27.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 131.9,
+     "max_span_mm": 4.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 22.0,
+       "area_mm2": 17.94,
+       "at_xy": [
+        17.6,
+        -4.6
+       ],
+       "span_mm": 4.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 2.0,
+       "area_mm2": 87.36,
+       "at_xy": [
+        14.5,
+        0.0
+       ],
+       "span_mm": 4.0,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 20.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        14.5,
+        -9.2
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 20.6,
+       "area_mm2": 6.16,
+       "at_xy": [
+        -12.1,
+        1.8
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 1.0,
+     "worst": [
+      {
+       "z": 20.8,
+       "area_mm2": 0.98,
+       "at_xy": [
+        -17.0,
+        -1.5
+       ],
+       "reach_mm": 4.9,
+       "grown_mm2": 6.6
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.3,
+     "min_at_z": 20.8,
+     "min_at_xy": [
+      -16.5,
+      -1.5
+     ],
+     "layers": 19,
+     "z_range": [
+      14.4,
+      21.6
+     ],
+     "longest_mm": 9.7,
+     "min_persistent_mm": 0.7
+    }
+   },
+   "load_review": {
+    "status": "WARN",
+    "fea": {
+     "key": "tensioner_block",
+     "fos_creep": 1.51,
+     "fos_peak": 3.4,
+     "status": "OK",
+     "build_axis": "X"
+    },
+    "reason": "M5 nut now bears on a 4 mm wall and the 90 N belt pull lies in the layer plane, but it is only strong enough printed SOLID and with the idler shaft clamped tight: creep factor 1.17 at 40 % infill and 0.77 with a loose shaft (needs 1.38) [FEA tensioner_block: creep 1.51, peak 3.4]",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 4.9 mm reach, 6.6 mm2 at Z 20.8",
+    "wall 0.7 mm: under two perimeters",
+    "strength: M5 nut now bears on a 4 mm wall and the 90 N belt pull lies in the layer plane, but it is only strong enough printed SOLID and with the idler shaft clamped tight: creep factor 1.17 at 40 % infill and 0.77 with a loose shaft (needs 1.38) [FEA tensioner_block: creep 1.51, peak 3.4]"
+   ]
+  },
+  {
+   "stl": "front_top_bezel.stl",
+   "signature": [
+    67.73,
+    305.3,
+    299.0,
+    56.0,
+    16.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 67.73,
+   "bed_fit": {
+    "extents_mm": [
+     299.0,
+     56.0,
+     16.0
+    ],
+    "height_ok": true,
+    "fit": "diagonal",
+    "best_angle_deg": 45.0,
+    "margin_per_side_mm": 14.51,
+    "brim_fits": true,
+    "clears_x1p1_keepout": {
+     "one_diagonal": false,
+     "other_diagonal": true
+    }
+   },
+   "contact": {
+    "area_mm2": 8646.4,
+    "footprint_mm2": 16744.0,
+    "ratio": 0.516,
+    "slenderness": 0.3
+   },
+   "overhang": {
+    "total_mm2": 1241.1,
+    "patches": 10,
+    "flat_90deg_mm2": 1145.1,
+    "largest": [
+     {
+      "area_mm2": 908.8,
+      "z_min": 1.4,
+      "z_max": 1.4,
+      "flat_area_mm2": 908.8,
+      "size_xy": [
+       284.0,
+       3.2
+      ],
+      "centre_xy": [
+       0.0,
+       -11.0
+      ]
+     },
+     {
+      "area_mm2": 236.34,
+      "z_min": 0.8,
+      "z_max": 0.8,
+      "flat_area_mm2": 236.34,
+      "size_xy": [
+       76.0,
+       28.0
+      ],
+      "centre_xy": [
+       0.0,
+       9.0
+      ]
+     },
+     {
+      "area_mm2": 11.99,
+      "z_min": 8.95,
+      "z_max": 9.5,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       12.9,
+       0.8
+      ],
+      "centre_xy": [
+       -125.0,
+       -14.9
+      ]
+     },
+     {
+      "area_mm2": 11.99,
+      "z_min": 8.95,
+      "z_max": 9.5,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       12.9,
+       0.8
+      ],
+      "centre_xy": [
+       -125.0,
+       -21.1
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 80,
+    "first_layer": {
+     "area_mm2": 8736.0,
+     "islands": 2,
+     "smallest_island_mm2": 1864.28,
+     "hull_min_width_mm": 53.7
+    },
+    "min_section_area_mm2": {
+     "area": 313.1,
+     "z": 15.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 722.5,
+     "max_span_mm": 2.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 1.4,
+       "area_mm2": 722.54,
+       "at_xy": [
+        -0.0,
+        -11.0
+       ],
+       "span_mm": 2.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "fits only diagonally, 14.51 mm margin per side"
+   ]
+  },
+  {
+   "stl": "iec_inlet_cover.stl",
+   "signature": [
+    25.48,
+    202.1,
+    74.0,
+    56.7,
+    23.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 25.48,
+   "bed_fit": {
+    "extents_mm": [
+     74.0,
+     56.7,
+     23.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 91.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3916.1,
+    "footprint_mm2": 4195.8,
+    "ratio": 0.933,
+    "slenderness": 0.42
+   },
+   "overhang": {
+    "total_mm2": 42.2,
+    "patches": 2,
+    "flat_90deg_mm2": 42.2,
+    "largest": [
+     {
+      "area_mm2": 21.09,
+      "z_min": 17.0,
+      "z_max": 17.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       31.0,
+       0.6
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 17.0,
+      "z_max": 17.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -31.0,
+       0.6
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 115,
+    "first_layer": {
+     "area_mm2": 3941.6,
+     "islands": 1,
+     "smallest_island_mm2": 3941.62,
+     "hull_min_width_mm": 55.2
+    },
+    "min_section_area_mm2": {
+     "area": 707.0,
+     "z": 16.8
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 31.4,
+     "max_span_mm": 5.7,
+     "awkward": {
+      "count": 2,
+      "total_mm2": 31.4
+     },
+     "worst": [
+      {
+       "z": 17.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -31.0,
+        0.7
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 17.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        31.0,
+        0.7
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Protective cover, unloaded",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "2 bridges around a hole or needing two directions, 31.4 mm2"
+   ]
+  },
+  {
+   "stl": "iec_inlet_mount.stl",
+   "signature": [
+    40.48,
+    241.5,
+    74.0,
+    57.0,
+    36.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 40.48,
+   "bed_fit": {
+    "extents_mm": [
+     74.0,
+     57.0,
+     36.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 91.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 2687.5,
+    "footprint_mm2": 4218.0,
+    "ratio": 0.637,
+    "slenderness": 0.65
+   },
+   "overhang": {
+    "total_mm2": 144.6,
+    "patches": 11,
+    "flat_90deg_mm2": 83.3,
+    "largest": [
+     {
+      "area_mm2": 17.95,
+      "z_min": 12.2,
+      "z_max": 13.0,
+      "flat_area_mm2": 3.59,
+      "size_xy": [
+       4.1,
+       4.0
+      ],
+      "centre_xy": [
+       -25.0,
+       -26.5
+      ]
+     },
+     {
+      "area_mm2": 17.95,
+      "z_min": 12.2,
+      "z_max": 13.0,
+      "flat_area_mm2": 3.59,
+      "size_xy": [
+       4.1,
+       4.0
+      ],
+      "centre_xy": [
+       25.0,
+       -26.5
+      ]
+     },
+     {
+      "area_mm2": 13.6,
+      "z_min": 31.0,
+      "z_max": 31.0,
+      "flat_area_mm2": 13.6,
+      "size_xy": [
+       4.0,
+       3.4
+      ],
+      "centre_xy": [
+       -20.0,
+       26.8
+      ]
+     },
+     {
+      "area_mm2": 13.6,
+      "z_min": 31.0,
+      "z_max": 31.0,
+      "flat_area_mm2": 13.6,
+      "size_xy": [
+       4.0,
+       3.4
+      ],
+      "centre_xy": [
+       -10.0,
+       26.8
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 180,
+    "first_layer": {
+     "area_mm2": 2712.8,
+     "islands": 1,
+     "smallest_island_mm2": 2712.82,
+     "hull_min_width_mm": 55.5
+    },
+    "min_section_area_mm2": {
+     "area": 846.9,
+     "z": 26.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 57.8,
+     "max_span_mm": 3.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 31.0,
+       "area_mm2": 11.56,
+       "at_xy": [
+        -20.0,
+        26.8
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 31.0,
+       "area_mm2": 11.56,
+       "at_xy": [
+        -10.0,
+        26.8
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 31.0,
+       "area_mm2": 11.56,
+       "at_xy": [
+        0.0,
+        26.8
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 31.0,
+       "area_mm2": 11.56,
+       "at_xy": [
+        10.0,
+        26.8
+       ],
+       "span_mm": 3.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Pulling the mains plug loads the panel root across layers, low stress",
+    "cases": [
+     {
+      "case": "plug pulled out, 40 N",
+      "force_n": 40.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.053,
+      "at_z": 13.2,
+      "section_mm2": 901.3,
+      "tau_mpa": 0.0,
+      "fos_peak": 150.3
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "klicky_dock.stl",
+   "signature": [
+    22.25,
+    95.1,
+    44.0,
+    31.6,
+    70.5
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 22.25,
+   "bed_fit": {
+    "extents_mm": [
+     44.0,
+     31.6,
+     70.5
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 106.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1088.4,
+    "footprint_mm2": 1390.4,
+    "ratio": 0.783,
+    "slenderness": 2.24
+   },
+   "overhang": {
+    "total_mm2": 38.4,
+    "patches": 4,
+    "flat_90deg_mm2": 38.4,
+    "largest": [
+     {
+      "area_mm2": 13.0,
+      "z_min": 53.0,
+      "z_max": 53.0,
+      "flat_area_mm2": 13.0,
+      "size_xy": [
+       6.5,
+       2.0
+      ],
+      "centre_xy": [
+       15.2,
+       -3.2
+      ]
+     },
+     {
+      "area_mm2": 13.0,
+      "z_min": 53.0,
+      "z_max": 53.0,
+      "flat_area_mm2": 13.0,
+      "size_xy": [
+       6.5,
+       2.0
+      ],
+      "centre_xy": [
+       -15.2,
+       -3.2
+      ]
+     },
+     {
+      "area_mm2": 6.2,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 6.2,
+      "size_xy": [
+       1.0,
+       6.2
+      ],
+      "centre_xy": [
+       11.5,
+       3.4
+      ]
+     },
+     {
+      "area_mm2": 6.2,
+      "z_min": 30.0,
+      "z_max": 30.0,
+      "flat_area_mm2": 6.2,
+      "size_xy": [
+       1.0,
+       6.2
+      ],
+      "centre_xy": [
+       -11.5,
+       3.4
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 352,
+    "first_layer": {
+     "area_mm2": 1088.3,
+     "islands": 1,
+     "smallest_island_mm2": 1088.31,
+     "hull_min_width_mm": 31.5
+    },
+    "min_section_area_mm2": {
+     "area": 131.3,
+     "z": 69.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 10.3,
+     "max_span_mm": 6.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 53.0,
+       "area_mm2": 5.15,
+       "at_xy": [
+        -15.4,
+        -3.4
+       ],
+       "span_mm": 6.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 53.0,
+       "area_mm2": 5.15,
+       "at_xy": [
+        15.4,
+        -3.4
+       ],
+       "span_mm": 6.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 17.6,
+     "worst": [
+      {
+       "z": 53.0,
+       "area_mm2": 5.57,
+       "at_xy": [
+        -15.4,
+        -3.4
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 5.57
+      },
+      {
+       "z": 53.0,
+       "area_mm2": 5.57,
+       "at_xy": [
+        15.4,
+        -3.4
+       ],
+       "reach_mm": 1.7,
+       "grown_mm2": 5.57
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 3.25,
+       "at_xy": [
+        -11.6,
+        3.6
+       ],
+       "reach_mm": 0.7,
+       "grown_mm2": 3.25
+      },
+      {
+       "z": 30.0,
+       "area_mm2": 3.25,
+       "at_xy": [
+        11.7,
+        3.6
+       ],
+       "reach_mm": 0.7,
+       "grown_mm2": 3.25
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "64 mm arm with two ribs bends across layers during probe pick-up; adequate",
+    "cases": [
+     {
+      "case": "probe pick-up 20 N",
+      "force_n": 20.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 1.155,
+      "at_z": 29.8,
+      "section_mm2": 244.4,
+      "tau_mpa": 0.133,
+      "fos_peak": 6.9
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.7 mm reach, 5.57 mm2 at Z 53",
+    "cantilever 1.7 mm reach, 5.57 mm2 at Z 53"
+   ]
+  },
+  {
+   "stl": "klicky_probe_body.stl",
+   "signature": [
+    1.77,
+    17.1,
+    31.2,
+    11.4,
+    9.6
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 1.77,
+   "bed_fit": {
+    "extents_mm": [
+     31.2,
+     11.4,
+     9.6
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 112.4,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 215.3,
+    "footprint_mm2": 355.7,
+    "ratio": 0.605,
+    "slenderness": 0.85
+   },
+   "overhang": {
+    "total_mm2": 102.4,
+    "patches": 11,
+    "flat_90deg_mm2": 93.0,
+    "largest": [
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.1,
+      "z_max": 3.1,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -9.0,
+       -0.1
+      ]
+     },
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.1,
+      "z_max": 3.1,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       0.0,
+       -0.1
+      ]
+     },
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.1,
+      "z_max": 3.1,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       9.0,
+       -0.1
+      ]
+     },
+     {
+      "area_mm2": 2.95,
+      "z_min": 8.77,
+      "z_max": 9.05,
+      "flat_area_mm2": 0.59,
+      "size_xy": [
+       1.4,
+       1.9
+      ],
+      "centre_xy": [
+       -3.2,
+       3.9
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 48,
+    "first_layer": {
+     "area_mm2": 215.6,
+     "islands": 1,
+     "smallest_island_mm2": 215.56,
+     "hull_min_width_mm": 11.3
+    },
+    "min_section_area_mm2": {
+     "area": 69.4,
+     "z": 7.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 3,
+     "total_mm2": 74.4,
+     "max_span_mm": 5.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        -9.0,
+        -0.1
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        0.0,
+        -0.1
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        9.0,
+        -0.1
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Magnet pull only",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "klicky_toolhead_mount.stl",
+   "signature": [
+    2.1,
+    20.0,
+    33.0,
+    20.6,
+    3.8
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 2.1,
+   "bed_fit": {
+    "extents_mm": [
+     33.0,
+     20.6,
+     3.85
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 111.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 477.3,
+    "footprint_mm2": 679.8,
+    "ratio": 0.702,
+    "slenderness": 0.19
+   },
+   "overhang": {
+    "total_mm2": 125.1,
+    "patches": 5,
+    "flat_90deg_mm2": 125.1,
+    "largest": [
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -9.0,
+       4.5
+      ]
+     },
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       0.0,
+       4.5
+      ]
+     },
+     {
+      "area_mm2": 30.16,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 30.16,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       9.0,
+       4.5
+      ]
+     },
+     {
+      "area_mm2": 17.33,
+      "z_min": 1.7,
+      "z_max": 1.7,
+      "flat_area_mm2": 17.33,
+      "size_xy": [
+       5.8,
+       5.8
+      ],
+      "centre_xy": [
+       -4.2,
+       -5.3
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 19,
+    "first_layer": {
+     "area_mm2": 484.1,
+     "islands": 2,
+     "smallest_island_mm2": 35.26,
+     "hull_min_width_mm": 20.5
+    },
+    "min_section_area_mm2": {
+     "area": 522.7,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 98.9,
+     "max_span_mm": 5.7,
+     "awkward": {
+      "count": 2,
+      "total_mm2": 24.5
+     },
+     "worst": [
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        -9.0,
+        4.5
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        0.0,
+        4.5
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 24.8,
+       "at_xy": [
+        9.0,
+        4.5
+       ],
+       "span_mm": 5.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 1.6,
+       "area_mm2": 12.24,
+       "at_xy": [
+        -4.2,
+        -5.3
+       ],
+       "span_mm": 5.3,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.98,
+     "min_at_z": 0.4,
+     "min_at_xy": [
+      -9.0,
+      7.7
+     ],
+     "layers": 2,
+     "z_range": [
+      0.0,
+      0.4
+     ],
+     "longest_mm": 32.1,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Magnet pull only",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "2 bridges around a hole or needing two directions, 24.5 mm2"
+   ]
+  },
+  {
+   "stl": "mcu_fan_bracket.stl",
+   "signature": [
+    7.38,
+    68.0,
+    114.2,
+    13.5,
+    34.4
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 7.38,
+   "bed_fit": {
+    "extents_mm": [
+     114.2,
+     13.5,
+     34.4
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 70.9,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 397.2,
+    "footprint_mm2": 1541.7,
+    "ratio": 0.258,
+    "slenderness": 2.57
+   },
+   "overhang": {
+    "total_mm2": 97.4,
+    "patches": 10,
+    "flat_90deg_mm2": 57.9,
+    "largest": [
+     {
+      "area_mm2": 24.0,
+      "z_min": 33.2,
+      "z_max": 33.2,
+      "flat_area_mm2": 24.0,
+      "size_xy": [
+       8.0,
+       3.0
+      ],
+      "centre_xy": [
+       -25.0,
+       -0.2
+      ]
+     },
+     {
+      "area_mm2": 24.0,
+      "z_min": 33.2,
+      "z_max": 33.2,
+      "flat_area_mm2": 24.0,
+      "size_xy": [
+       8.0,
+       3.0
+      ],
+      "centre_xy": [
+       5.0,
+       -0.2
+      ]
+     },
+     {
+      "area_mm2": 7.63,
+      "z_min": 27.65,
+      "z_max": 28.1,
+      "flat_area_mm2": 1.53,
+      "size_xy": [
+       2.3,
+       3.0
+      ],
+      "centre_xy": [
+       -50.5,
+       -5.2
+      ]
+     },
+     {
+      "area_mm2": 7.63,
+      "z_min": 7.65,
+      "z_max": 8.1,
+      "flat_area_mm2": 1.53,
+      "size_xy": [
+       2.3,
+       3.0
+      ],
+      "centre_xy": [
+       -50.5,
+       -5.2
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 172,
+    "first_layer": {
+     "area_mm2": 397.2,
+     "islands": 1,
+     "smallest_island_mm2": 397.22,
+     "hull_min_width_mm": 13.4
+    },
+    "min_section_area_mm2": {
+     "area": 102.3,
+     "z": 16.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 45.6,
+     "max_span_mm": 7.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 33.2,
+       "area_mm2": 22.8,
+       "at_xy": [
+        -25.0,
+        -0.2
+       ],
+       "span_mm": 7.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 33.2,
+       "area_mm2": 22.8,
+       "at_xy": [
+        5.0,
+        -0.2
+       ],
+       "span_mm": 7.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Under 1 N, bridge bends in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "mgn12_2020_centering_jig.stl",
+   "signature": [
+    13.19,
+    81.3,
+    25.0,
+    26.4,
+    50.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 13.19,
+   "bed_fit": {
+    "extents_mm": [
+     25.0,
+     26.4,
+     50.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 114.8,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 269.6,
+    "footprint_mm2": 660.0,
+    "ratio": 0.408,
+    "slenderness": 2.01
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 250,
+    "first_layer": {
+     "area_mm2": 269.6,
+     "islands": 1,
+     "smallest_island_mm2": 269.56,
+     "hull_min_width_mm": 24.9
+    },
+    "min_section_area_mm2": {
+     "area": 242.4,
+     "z": 12.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Workshop aid: hand pressure only, ribs squeezed in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "mosfet_mount.stl",
+   "signature": [
+    30.33,
+    159.4,
+    108.0,
+    57.0,
+    11.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 30.33,
+   "bed_fit": {
+    "extents_mm": [
+     108.0,
+     57.0,
+     11.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 74.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 5734.1,
+    "footprint_mm2": 6156.0,
+    "ratio": 0.931,
+    "slenderness": 0.2
+   },
+   "overhang": {
+    "total_mm2": 121.0,
+    "patches": 6,
+    "flat_90deg_mm2": 121.0,
+    "largest": [
+     {
+      "area_mm2": 29.59,
+      "z_min": 3.4,
+      "z_max": 3.4,
+      "flat_area_mm2": 29.59,
+      "size_xy": [
+       10.2,
+       8.4
+      ],
+      "centre_xy": [
+       -29.2,
+       -17.2
+      ]
+     },
+     {
+      "area_mm2": 29.59,
+      "z_min": 3.4,
+      "z_max": 3.4,
+      "flat_area_mm2": 29.59,
+      "size_xy": [
+       10.2,
+       8.4
+      ],
+      "centre_xy": [
+       -29.2,
+       23.2
+      ]
+     },
+     {
+      "area_mm2": 29.59,
+      "z_min": 3.4,
+      "z_max": 3.4,
+      "flat_area_mm2": 29.59,
+      "size_xy": [
+       10.2,
+       8.4
+      ],
+      "centre_xy": [
+       29.2,
+       -17.2
+      ]
+     },
+     {
+      "area_mm2": 29.59,
+      "z_min": 3.4,
+      "z_max": 3.4,
+      "flat_area_mm2": 29.59,
+      "size_xy": [
+       10.2,
+       8.4
+      ],
+      "centre_xy": [
+       29.2,
+       23.2
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 55,
+    "first_layer": {
+     "area_mm2": 5734.3,
+     "islands": 1,
+     "smallest_island_mm2": 5734.32,
+     "hull_min_width_mm": 56.4
+    },
+    "min_section_area_mm2": {
+     "area": 258.6,
+     "z": 5.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 4,
+     "total_mm2": 81.9,
+     "max_span_mm": 9.0,
+     "awkward": {
+      "count": 4,
+      "total_mm2": 81.9
+     },
+     "worst": [
+      {
+       "z": 3.4,
+       "area_mm2": 20.48,
+       "at_xy": [
+        -29.2,
+        -17.2
+       ],
+       "span_mm": 9.0,
+       "around_hole": false,
+       "two_directions": true
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 20.48,
+       "at_xy": [
+        29.2,
+        -17.2
+       ],
+       "span_mm": 9.0,
+       "around_hole": false,
+       "two_directions": true
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 20.48,
+       "at_xy": [
+        -29.2,
+        23.2
+       ],
+       "span_mm": 9.0,
+       "around_hole": false,
+       "two_directions": true
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 20.48,
+       "at_xy": [
+        29.2,
+        23.2
+       ],
+       "span_mm": 9.0,
+       "around_hole": false,
+       "two_directions": true
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 5.0,
+     "worst": [
+      {
+       "z": 3.4,
+       "area_mm2": 1.24,
+       "at_xy": [
+        -29.2,
+        -17.2
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 1.24
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 1.24,
+       "at_xy": [
+        29.2,
+        -17.2
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 1.24
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 1.24,
+       "at_xy": [
+        -29.2,
+        23.2
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 1.24
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 1.24,
+       "at_xy": [
+        29.2,
+        23.2
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 1.24
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Module under 1 N; screws press the standoff layers together, wires are tied beside the terminals",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "4 bridges around a hole or needing two directions, 81.9 mm2"
+   ]
+  },
+  {
+   "stl": "nut_float_ring.stl",
+   "signature": [
+    0.57,
+    8.7,
+    23.0,
+    23.0,
+    2.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.57,
+   "bed_fit": {
+    "extents_mm": [
+     23.0,
+     23.0,
+     2.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 116.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 287.3,
+    "footprint_mm2": 529.0,
+    "ratio": 0.543,
+    "slenderness": 0.09
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 10,
+    "first_layer": {
+     "area_mm2": 287.6,
+     "islands": 1,
+     "smallest_island_mm2": 287.62,
+     "hull_min_width_mm": 22.9
+    },
+    "min_section_area_mm2": {
+     "area": 287.6,
+     "z": 0.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Compression between nut flange and yoke",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "psu_terminal_cover.stl",
+   "signature": [
+    54.89,
+    373.7,
+    33.0,
+    118.0,
+    51.2
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 54.89,
+   "bed_fit": {
+    "extents_mm": [
+     33.0,
+     118.0,
+     51.2
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 69.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3132.0,
+    "footprint_mm2": 3894.0,
+    "ratio": 0.804,
+    "slenderness": 1.89
+   },
+   "overhang": {
+    "total_mm2": 36.9,
+    "patches": 2,
+    "flat_90deg_mm2": 7.4,
+    "largest": [
+     {
+      "area_mm2": 18.43,
+      "z_min": 27.61,
+      "z_max": 28.2,
+      "flat_area_mm2": 3.69,
+      "size_xy": [
+       5.6,
+       3.0
+      ],
+      "centre_xy": [
+       13.7,
+       17.0
+      ]
+     },
+     {
+      "area_mm2": 18.43,
+      "z_min": 27.61,
+      "z_max": 28.2,
+      "flat_area_mm2": 3.69,
+      "size_xy": [
+       5.6,
+       3.0
+      ],
+      "centre_xy": [
+       13.7,
+       35.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 256,
+    "first_layer": {
+     "area_mm2": 3160.6,
+     "islands": 1,
+     "smallest_island_mm2": 3160.64,
+     "hull_min_width_mm": 27.1
+    },
+    "min_section_area_mm2": {
+     "area": 348.3,
+     "z": 33.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.3,
+     "min_at_z": 24.4,
+     "min_at_xy": [
+      10.2,
+      17.0
+     ],
+     "layers": 8,
+     "z_range": [
+      24.4,
+      27.2
+     ],
+     "longest_mm": 4.4,
+     "min_persistent_mm": 1.3
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Protective cover, unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "ptfe_guide_bracket.stl",
+   "signature": [
+    17.75,
+    87.2,
+    65.5,
+    90.0,
+    26.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 17.75,
+   "bed_fit": {
+    "extents_mm": [
+     65.5,
+     90.0,
+     26.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 83.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1262.3,
+    "footprint_mm2": 5895.0,
+    "ratio": 0.214,
+    "slenderness": 0.73
+   },
+   "overhang": {
+    "total_mm2": 59.8,
+    "patches": 4,
+    "flat_90deg_mm2": 12.0,
+    "largest": [
+     {
+      "area_mm2": 16.15,
+      "z_min": 10.98,
+      "z_max": 11.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       4.0,
+       3.7
+      ],
+      "centre_xy": [
+       -30.8,
+       -18.0
+      ]
+     },
+     {
+      "area_mm2": 16.15,
+      "z_min": 10.98,
+      "z_max": 11.7,
+      "flat_area_mm2": 3.23,
+      "size_xy": [
+       4.0,
+       3.7
+      ],
+      "centre_xy": [
+       -30.8,
+       -36.0
+      ]
+     },
+     {
+      "area_mm2": 13.76,
+      "z_min": 12.37,
+      "z_max": 13.6,
+      "flat_area_mm2": 2.75,
+      "size_xy": [
+       2.0,
+       6.3
+      ],
+      "centre_xy": [
+       -27.8,
+       -18.0
+      ]
+     },
+     {
+      "area_mm2": 13.76,
+      "z_min": 12.37,
+      "z_max": 13.6,
+      "flat_area_mm2": 2.75,
+      "size_xy": [
+       2.0,
+       6.3
+      ],
+      "centre_xy": [
+       -27.8,
+       -36.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 130,
+    "first_layer": {
+     "area_mm2": 1267.0,
+     "islands": 1,
+     "smallest_island_mm2": 1267.02,
+     "hull_min_width_mm": 35.5
+    },
+    "min_section_area_mm2": {
+     "area": 171.7,
+     "z": 25.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 11.2,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 11.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        -30.7,
+        -36.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 11.6,
+       "area_mm2": 5.6,
+       "at_xy": [
+        -30.7,
+        -18.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Bowden pull bends the arm in the layer plane",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "bed contact 1262.3 mm2 is only 21% of the footprint"
+   ]
+  },
+  {
+   "stl": "spool_holder_bambu.stl",
+   "signature": [
+    280.47,
+    685.7,
+    161.0,
+    226.5,
+    123.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 280.47,
+   "bed_fit": {
+    "extents_mm": [
+     161.0,
+     226.5,
+     123.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 14.75,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 11076.3,
+    "footprint_mm2": 36466.5,
+    "ratio": 0.304,
+    "slenderness": 1.0
+   },
+   "overhang": {
+    "total_mm2": 1313.2,
+    "patches": 92,
+    "flat_90deg_mm2": 169.8,
+    "largest": [
+     {
+      "area_mm2": 601.81,
+      "z_min": 12.31,
+      "z_max": 13.6,
+      "flat_area_mm2": 139.08,
+      "size_xy": [
+       92.5,
+       6.3
+      ],
+      "centre_xy": [
+       29.3,
+       -48.3
+      ]
+     },
+     {
+      "area_mm2": 34.4,
+      "z_min": 12.37,
+      "z_max": 13.6,
+      "flat_area_mm2": 6.88,
+      "size_xy": [
+       5.0,
+       6.3
+      ],
+      "centre_xy": [
+       73.0,
+       -104.2
+      ]
+     },
+     {
+      "area_mm2": 22.21,
+      "z_min": 10.98,
+      "z_max": 11.7,
+      "flat_area_mm2": 4.44,
+      "size_xy": [
+       3.7,
+       5.5
+      ],
+      "centre_xy": [
+       35.5,
+       109.0
+      ]
+     },
+     {
+      "area_mm2": 22.21,
+      "z_min": 10.98,
+      "z_max": 11.7,
+      "flat_area_mm2": 4.44,
+      "size_xy": [
+       3.7,
+       5.5
+      ],
+      "centre_xy": [
+       -72.5,
+       109.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 615,
+    "first_layer": {
+     "area_mm2": 11069.8,
+     "islands": 1,
+     "smallest_island_mm2": 11069.8,
+     "hull_min_width_mm": 123.0
+    },
+    "min_section_area_mm2": {
+     "area": 602.6,
+     "z": 38.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 6,
+     "total_mm2": 151.6,
+     "max_span_mm": 1.6,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 11.6,
+       "area_mm2": 7.42,
+       "at_xy": [
+        78.0,
+        -104.2
+       ],
+       "span_mm": 1.6,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 11.6,
+       "area_mm2": 6.68,
+       "at_xy": [
+        78.0,
+        -48.2
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 11.6,
+       "area_mm2": 7.49,
+       "at_xy": [
+        -72.5,
+        109.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 11.6,
+       "area_mm2": 7.49,
+       "at_xy": [
+        35.5,
+        109.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 3,
+     "total_mm2": 50.9,
+     "worst": [
+      {
+       "z": 13.4,
+       "area_mm2": 36.41,
+       "at_xy": [
+        34.5,
+        -49.4
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 36.41
+      },
+      {
+       "z": 13.2,
+       "area_mm2": 14.24,
+       "at_xy": [
+        28.9,
+        -50.0
+       ],
+       "reach_mm": 0.9,
+       "grown_mm2": 14.24
+      },
+      {
+       "z": 13.6,
+       "area_mm2": 0.27,
+       "at_xy": [
+        31.8,
+        -48.2
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 0.27
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Arm and leg carry the spool in the layer plane; the mandrel bends across layers, but the 38/26 mm tube keeps stress very low",
+    "cases": [
+     {
+      "case": "full spool 12.5 N at mid mandrel",
+      "force_n": 12.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.112,
+      "at_z": 38.8,
+      "section_mm2": 602.6,
+      "tau_mpa": 0.031,
+      "fos_peak": 71.7,
+      "fos_creep": 35.9
+     },
+     {
+      "case": "snag 25 N at mandrel end",
+      "force_n": 25.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.448,
+      "at_z": 38.8,
+      "section_mm2": 602.6,
+      "tau_mpa": 0.062,
+      "fos_peak": 17.9
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "curved roof 601.81 mm2 at Z 12.31-13.6"
+   ]
+  },
+  {
+   "stl": "toolhead_backplate.stl",
+   "signature": [
+    35.52,
+    187.7,
+    58.0,
+    46.2,
+    58.3
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 35.52,
+   "bed_fit": {
+    "extents_mm": [
+     58.0,
+     46.2,
+     58.3
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 99.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 885.1,
+    "footprint_mm2": 2679.6,
+    "ratio": 0.33,
+    "slenderness": 1.86
+   },
+   "overhang": {
+    "total_mm2": 457.2,
+    "patches": 26,
+    "flat_90deg_mm2": 266.4,
+    "largest": [
+     {
+      "area_mm2": 67.73,
+      "z_min": 56.51,
+      "z_max": 57.4,
+      "flat_area_mm2": 13.87,
+      "size_xy": [
+       4.3,
+       25.2
+      ],
+      "centre_xy": [
+       -10.0,
+       10.5
+      ]
+     },
+     {
+      "area_mm2": 67.71,
+      "z_min": 56.52,
+      "z_max": 57.4,
+      "flat_area_mm2": 14.19,
+      "size_xy": [
+       4.3,
+       25.2
+      ],
+      "centre_xy": [
+       10.0,
+       10.5
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 2.4,
+      "z_max": 2.4,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -7.5,
+       10.9
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 2.4,
+      "z_max": 2.4,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       7.5,
+       10.9
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 291,
+    "first_layer": {
+     "area_mm2": 885.1,
+     "islands": 1,
+     "smallest_island_mm2": 885.09,
+     "hull_min_width_mm": 31.3
+    },
+    "min_section_area_mm2": {
+     "area": 157.6,
+     "z": 27.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 11,
+     "total_mm2": 108.6,
+     "max_span_mm": 5.7,
+     "awkward": {
+      "count": 4,
+      "total_mm2": 43.5
+     },
+     "worst": [
+      {
+       "z": 2.4,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -7.5,
+        10.9
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 2.4,
+       "area_mm2": 15.68,
+       "at_xy": [
+        7.5,
+        10.9
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 4.6,
+       "area_mm2": 11.6,
+       "at_xy": [
+        -12.4,
+        18.9
+       ],
+       "span_mm": 3.9,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 4.6,
+       "area_mm2": 11.6,
+       "at_xy": [
+        12.4,
+        18.9
+       ],
+       "span_mm": 3.9,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 7,
+     "total_mm2": 41.3,
+     "worst": [
+      {
+       "z": 30.8,
+       "area_mm2": 12.19,
+       "at_xy": [
+        -17.2,
+        19.0
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 12.19
+      },
+      {
+       "z": 30.8,
+       "area_mm2": 12.11,
+       "at_xy": [
+        17.2,
+        19.0
+       ],
+       "reach_mm": 2.6,
+       "grown_mm2": 12.11
+      },
+      {
+       "z": 8.0,
+       "area_mm2": 8.14,
+       "at_xy": [
+        -12.9,
+        -14.5
+       ],
+       "reach_mm": 1.6,
+       "grown_mm2": 8.14
+      },
+      {
+       "z": 15.4,
+       "area_mm2": 7.94,
+       "at_xy": [
+        -12.9,
+        -21.9
+       ],
+       "reach_mm": 1.6,
+       "grown_mm2": 7.94
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.9,
+     "min_at_z": 13.6,
+     "min_at_xy": [
+      -3.2,
+      -3.7
+     ],
+     "layers": 57,
+     "z_range": [
+      5.2,
+      58.0
+     ],
+     "longest_mm": 8.1,
+     "min_persistent_mm": 1.16
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Belt clamps load in the layer plane, and so does the umbilical on its tie post; louvred waist carries extruder inertia across layers",
+    "cases": [
+     {
+      "case": "extruder inertia 9 N at Z 515",
+      "force_n": 9.1,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.654,
+      "at_z": 27.4,
+      "section_mm2": 165.7,
+      "tau_mpa": 0.082,
+      "fos_peak": 12.2
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 2.6 mm reach, 12.19 mm2 at Z 30.8",
+    "cantilever 2.6 mm reach, 12.11 mm2 at Z 30.8",
+    "cantilever 1.6 mm reach, 8.14 mm2 at Z 8",
+    "cantilever 1.6 mm reach, 7.94 mm2 at Z 15.4",
+    "4 bridges around a hole or needing two directions, 43.5 mm2"
+   ]
+  },
+  {
+   "stl": "toolhead_cowl_inlay.stl",
+   "signature": [
+    0.1,
+    3.4,
+    53.0,
+    5.8,
+    0.8
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.1,
+   "bed_fit": {
+    "extents_mm": [
+     53.0,
+     5.8,
+     0.8
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 101.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 123.8,
+    "footprint_mm2": 307.4,
+    "ratio": 0.403,
+    "slenderness": 0.14
+   },
+   "overhang": {
+    "total_mm2": 0,
+    "patches": 0,
+    "flat_90deg_mm2": 0,
+    "largest": []
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 4,
+    "first_layer": {
+     "area_mm2": 123.8,
+     "islands": 1,
+     "smallest_island_mm2": 123.8,
+     "hull_min_width_mm": 5.7
+    },
+    "min_section_area_mm2": {
+     "area": 1000000000.0,
+     "z": 0.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "toolhead_extruder_body.stl",
+   "signature": [
+    26.03,
+    126.0,
+    51.6,
+    34.3,
+    36.2
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 26.03,
+   "bed_fit": {
+    "extents_mm": [
+     51.6,
+     34.3,
+     36.2
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 102.2,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1132.9,
+    "footprint_mm2": 1769.8,
+    "ratio": 0.64,
+    "slenderness": 1.06
+   },
+   "overhang": {
+    "total_mm2": 501.6,
+    "patches": 32,
+    "flat_90deg_mm2": 181.2,
+    "largest": [
+     {
+      "area_mm2": 65.0,
+      "z_min": 27.8,
+      "z_max": 27.8,
+      "flat_area_mm2": 65.0,
+      "size_xy": [
+       10.0,
+       6.5
+      ],
+      "centre_xy": [
+       -10.1,
+       -7.0
+      ]
+     },
+     {
+      "area_mm2": 39.26,
+      "z_min": 20.74,
+      "z_max": 21.3,
+      "flat_area_mm2": 7.85,
+      "size_xy": [
+       12.5,
+       2.9
+      ],
+      "centre_xy": [
+       8.7,
+       1.7
+      ]
+     },
+     {
+      "area_mm2": 37.24,
+      "z_min": 22.24,
+      "z_max": 23.35,
+      "flat_area_mm2": 7.45,
+      "size_xy": [
+       6.0,
+       5.6
+      ],
+      "centre_xy": [
+       17.9,
+       1.7
+      ]
+     },
+     {
+      "area_mm2": 33.61,
+      "z_min": 20.74,
+      "z_max": 21.3,
+      "flat_area_mm2": 6.72,
+      "size_xy": [
+       10.7,
+       2.9
+      ],
+      "centre_xy": [
+       -20.4,
+       1.7
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 181,
+    "first_layer": {
+     "area_mm2": 1136.6,
+     "islands": 1,
+     "smallest_island_mm2": 1136.63,
+     "hull_min_width_mm": 34.2
+    },
+    "min_section_area_mm2": {
+     "area": 338.7,
+     "z": 31.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 9,
+     "total_mm2": 145.8,
+     "max_span_mm": 9.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 27.8,
+       "area_mm2": 62.4,
+       "at_xy": [
+        -10.1,
+        -7.0
+       ],
+       "span_mm": 9.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 33.2,
+       "area_mm2": 18.33,
+       "at_xy": [
+        3.9,
+        14.8
+       ],
+       "span_mm": 4.0,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 5.0,
+       "area_mm2": 11.6,
+       "at_xy": [
+        2.5,
+        -12.9
+       ],
+       "span_mm": 3.9,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 9.2,
+       "area_mm2": 9.92,
+       "at_xy": [
+        -20.4,
+        9.0
+       ],
+       "span_mm": 1.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 9.2,
+     "worst": [
+      {
+       "z": 24.8,
+       "area_mm2": 4.32,
+       "at_xy": [
+        7.0,
+        16.0
+       ],
+       "reach_mm": 1.8,
+       "grown_mm2": 4.32
+      },
+      {
+       "z": 34.6,
+       "area_mm2": 2.61,
+       "at_xy": [
+        18.6,
+        -6.6
+       ],
+       "reach_mm": 0.8,
+       "grown_mm2": 2.61
+      },
+      {
+       "z": 24.6,
+       "area_mm2": 1.44,
+       "at_xy": [
+        8.5,
+        16.0
+       ],
+       "reach_mm": 0.6,
+       "grown_mm2": 1.44
+      },
+      {
+       "z": 18.0,
+       "area_mm2": 0.83,
+       "at_xy": [
+        7.1,
+        6.2
+       ],
+       "reach_mm": 0.6,
+       "grown_mm2": 0.83
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.5,
+     "min_at_z": 5.6,
+     "min_at_xy": [
+      -21.9,
+      12.3
+     ],
+     "layers": 39,
+     "z_range": [
+      3.6,
+      33.2
+     ],
+     "longest_mm": 43.4,
+     "min_persistent_mm": 0.72
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Filament push acts in the layer plane. The body prints on its right side, so the pinch force between the lever and the drive-gear pin pulls across layers (60 N assumed, above any setting of the tension spring)",
+    "cases": [
+     {
+      "case": "pinch reaction 60 N at gear height",
+      "force_n": 60.0,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.31,
+      "at_z": 24.0,
+      "section_mm2": 640.5,
+      "tau_mpa": 0.0,
+      "fos_peak": 25.8,
+      "fos_creep": 12.9
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.8 mm reach, 4.32 mm2 at Z 24.8",
+    "wall 0.72 mm: under two perimeters"
+   ]
+  },
+  {
+   "stl": "toolhead_front_cowl.stl",
+   "signature": [
+    12.62,
+    161.6,
+    64.0,
+    90.3,
+    33.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 12.62,
+   "bed_fit": {
+    "extents_mm": [
+     64.0,
+     90.3,
+     33.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 82.85,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3756.2,
+    "footprint_mm2": 5779.2,
+    "ratio": 0.65,
+    "slenderness": 0.6
+   },
+   "overhang": {
+    "total_mm2": 133.1,
+    "patches": 1,
+    "flat_90deg_mm2": 133.1,
+    "largest": [
+     {
+      "area_mm2": 133.09,
+      "z_min": 0.8,
+      "z_max": 0.8,
+      "flat_area_mm2": 133.09,
+      "size_xy": [
+       53.2,
+       6.0
+      ],
+      "centre_xy": [
+       0.0,
+       -5.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 165,
+    "first_layer": {
+     "area_mm2": 3776.6,
+     "islands": 1,
+     "smallest_island_mm2": 3776.63,
+     "hull_min_width_mm": 55.1
+    },
+    "min_section_area_mm2": {
+     "area": 53.6,
+     "z": 12.8
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 100.8,
+     "max_span_mm": 2.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 0.8,
+       "area_mm2": 100.8,
+       "at_xy": [
+        0.0,
+        -4.3
+       ],
+       "span_mm": 2.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.18,
+     "min_at_z": 10.0,
+     "min_at_xy": [
+      -6.0,
+      -32.1
+     ],
+     "layers": 74,
+     "z_range": [
+      0.0,
+      32.8
+     ],
+     "longest_mm": 105.1,
+     "min_persistent_mm": 1.18
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "toolhead_motor_plate.stl",
+   "signature": [
+    6.77,
+    46.3,
+    43.1,
+    50.9,
+    11.1
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 6.77,
+   "bed_fit": {
+    "extents_mm": [
+     43.12,
+     50.9,
+     11.1
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 102.55,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1565.8,
+    "footprint_mm2": 2194.9,
+    "ratio": 0.713,
+    "slenderness": 0.26
+   },
+   "overhang": {
+    "total_mm2": 1.0,
+    "patches": 1,
+    "flat_90deg_mm2": 1.0,
+    "largest": [
+     {
+      "area_mm2": 0.97,
+      "z_min": 4.6,
+      "z_max": 4.6,
+      "flat_area_mm2": 0.97,
+      "size_xy": [
+       1.2,
+       1.8
+      ],
+      "centre_xy": [
+       2.3,
+       -5.4
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 56,
+    "first_layer": {
+     "area_mm2": 1565.3,
+     "islands": 1,
+     "smallest_island_mm2": 1565.28,
+     "hull_min_width_mm": 43.0
+    },
+    "min_section_area_mm2": {
+     "area": 203.2,
+     "z": 10.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 0.5,
+     "worst": [
+      {
+       "z": 4.6,
+       "area_mm2": 0.52,
+       "at_xy": [
+        2.2,
+        -5.1
+       ],
+       "reach_mm": 0.7,
+       "grown_mm2": 0.52
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.3,
+     "min_at_z": 2.4,
+     "min_at_xy": [
+      21.0,
+      5.7
+     ],
+     "layers": 3,
+     "z_range": [
+      2.4,
+      3.2
+     ],
+     "longest_mm": 5.9,
+     "min_persistent_mm": 1.3
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Motor torque acts in the layer plane. The post holds the rear end of the drive-gear pin and bends across layers under its share of the 60 N pinch force",
+    "cases": [
+     {
+      "case": "pin load 40 N on the post",
+      "force_n": 40.0,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.474,
+      "at_z": 3.8,
+      "section_mm2": 209.6,
+      "tau_mpa": 0.295,
+      "fos_peak": 16.9,
+      "fos_creep": 8.4
+     }
+    ]
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "toolhead_part_duct.stl",
+   "signature": [
+    8.27,
+    111.8,
+    63.9,
+    26.7,
+    48.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 8.27,
+   "bed_fit": {
+    "extents_mm": [
+     63.9,
+     26.7,
+     48.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 96.05,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 821.9,
+    "footprint_mm2": 1706.1,
+    "ratio": 0.482,
+    "slenderness": 2.11
+   },
+   "overhang": {
+    "total_mm2": 222.9,
+    "patches": 7,
+    "flat_90deg_mm2": 222.9,
+    "largest": [
+     {
+      "area_mm2": 86.8,
+      "z_min": 5.0,
+      "z_max": 5.78,
+      "flat_area_mm2": 86.8,
+      "size_xy": [
+       9.0,
+       15.0
+      ],
+      "centre_xy": [
+       12.8,
+       4.7
+      ]
+     },
+     {
+      "area_mm2": 86.8,
+      "z_min": 5.0,
+      "z_max": 5.78,
+      "flat_area_mm2": 86.8,
+      "size_xy": [
+       9.0,
+       15.0
+      ],
+      "centre_xy": [
+       -17.9,
+       4.7
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 3.6,
+      "z_max": 3.6,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       21.4,
+       4.2
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 3.6,
+      "z_max": 3.6,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -26.6,
+       4.2
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 240,
+    "first_layer": {
+     "area_mm2": 827.8,
+     "islands": 1,
+     "smallest_island_mm2": 827.79,
+     "hull_min_width_mm": 22.8
+    },
+    "min_section_area_mm2": {
+     "area": 53.0,
+     "z": 35.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 16,
+     "total_mm2": 130.3,
+     "max_span_mm": 6.3,
+     "awkward": {
+      "count": 2,
+      "total_mm2": 31.4
+     },
+     "worst": [
+      {
+       "z": 5.0,
+       "area_mm2": 6.8,
+       "at_xy": [
+        -14.5,
+        8.5
+       ],
+       "span_mm": 6.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 5.0,
+       "area_mm2": 6.8,
+       "at_xy": [
+        9.4,
+        8.5
+       ],
+       "span_mm": 6.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 11.11,
+       "at_xy": [
+        -16.2,
+        7.4
+       ],
+       "span_mm": 6.3,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 11.11,
+       "at_xy": [
+        11.2,
+        7.4
+       ],
+       "span_mm": 6.3,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 9,
+     "total_mm2": 27.6,
+     "worst": [
+      {
+       "z": 5.2,
+       "area_mm2": 5.17,
+       "at_xy": [
+        -16.2,
+        -0.1
+       ],
+       "reach_mm": 1.8,
+       "grown_mm2": 5.17
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 5.16,
+       "at_xy": [
+        11.1,
+        -0.1
+       ],
+       "reach_mm": 1.8,
+       "grown_mm2": 5.16
+      },
+      {
+       "z": 5.4,
+       "area_mm2": 3.49,
+       "at_xy": [
+        13.3,
+        -0.8
+       ],
+       "reach_mm": 1.9,
+       "grown_mm2": 3.49
+      },
+      {
+       "z": 5.4,
+       "area_mm2": 3.34,
+       "at_xy": [
+        -18.4,
+        -0.8
+       ],
+       "reach_mm": 1.9,
+       "grown_mm2": 3.34
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 0.9,
+     "min_at_z": 1.2,
+     "min_at_xy": [
+      -17.8,
+      2.5
+     ],
+     "layers": 117,
+     "z_range": [
+      1.2,
+      47.6
+     ],
+     "longest_mm": 77.0,
+     "min_persistent_mm": 0.9
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "cosmetic or unloaded",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.8 mm reach, 5.17 mm2 at Z 5.2",
+    "cantilever 1.8 mm reach, 5.16 mm2 at Z 5.2",
+    "cantilever 1.9 mm reach, 3.49 mm2 at Z 5.4",
+    "cantilever 1.9 mm reach, 3.34 mm2 at Z 5.4",
+    "2 bridges around a hole or needing two directions, 31.4 mm2"
+   ]
+  },
+  {
+   "stl": "toolhead_tension_lever.stl",
+   "signature": [
+    2.84,
+    24.9,
+    34.2,
+    15.4,
+    12.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 2.84,
+   "bed_fit": {
+    "extents_mm": [
+     34.2,
+     15.4,
+     12.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 110.9,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 300.7,
+    "footprint_mm2": 526.7,
+    "ratio": 0.571,
+    "slenderness": 0.83
+   },
+   "overhang": {
+    "total_mm2": 74.3,
+    "patches": 4,
+    "flat_90deg_mm2": 34.1,
+    "largest": [
+     {
+      "area_mm2": 36.85,
+      "z_min": 11.27,
+      "z_max": 11.7,
+      "flat_area_mm2": 7.37,
+      "size_xy": [
+       2.2,
+       15.4
+      ],
+      "centre_xy": [
+       13.5,
+       0.0
+      ]
+     },
+     {
+      "area_mm2": 24.01,
+      "z_min": 2.8,
+      "z_max": 2.8,
+      "flat_area_mm2": 24.01,
+      "size_xy": [
+       6.6,
+       6.6
+      ],
+      "centre_xy": [
+       -13.1,
+       -3.2
+      ]
+     },
+     {
+      "area_mm2": 8.11,
+      "z_min": 8.21,
+      "z_max": 8.62,
+      "flat_area_mm2": 1.62,
+      "size_xy": [
+       2.1,
+       3.5
+      ],
+      "centre_xy": [
+       1.4,
+       -5.9
+      ]
+     },
+     {
+      "area_mm2": 5.33,
+      "z_min": 8.21,
+      "z_max": 8.62,
+      "flat_area_mm2": 1.07,
+      "size_xy": [
+       2.1,
+       2.3
+      ],
+      "centre_xy": [
+       1.4,
+       6.5
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 63,
+    "first_layer": {
+     "area_mm2": 302.2,
+     "islands": 1,
+     "smallest_island_mm2": 302.2,
+     "hull_min_width_mm": 15.3
+    },
+    "min_section_area_mm2": {
+     "area": 120.0,
+     "z": 10.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 18.5,
+     "max_span_mm": 6.1,
+     "awkward": {
+      "count": 1,
+      "total_mm2": 18.5
+     },
+     "worst": [
+      {
+       "z": 2.8,
+       "area_mm2": 18.48,
+       "at_xy": [
+        -13.1,
+        -3.2
+       ],
+       "span_mm": 6.1,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.07,
+     "min_at_z": 0.4,
+     "min_at_xy": [
+      -16.6,
+      -3.2
+     ],
+     "layers": 13,
+     "z_range": [
+      0.4,
+      11.2
+     ],
+     "longest_mm": 7.0,
+     "min_persistent_mm": 1.1
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Pinch force bends the lever along its layers; the idler pin pushes against solid material behind its bore. The ears beside the gear, 2.3 and 3.5 mm, are the weak side",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "1 bridges around a hole or needing two directions, 18.5 mm2"
+   ]
+  },
+  {
+   "stl": "umbilical_mast_clamp.stl",
+   "signature": [
+    19.69,
+    84.9,
+    105.0,
+    22.0,
+    50.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 19.69,
+   "bed_fit": {
+    "extents_mm": [
+     105.0,
+     22.0,
+     50.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 75.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1188.0,
+    "footprint_mm2": 2310.0,
+    "ratio": 0.514,
+    "slenderness": 2.28
+   },
+   "overhang": {
+    "total_mm2": 102.3,
+    "patches": 3,
+    "flat_90deg_mm2": 8.1,
+    "largest": [
+     {
+      "area_mm2": 61.92,
+      "z_min": 9.93,
+      "z_max": 10.46,
+      "flat_area_mm2": 0.0,
+      "size_xy": [
+       69.0,
+       0.7
+      ],
+      "centre_xy": [
+       -18.0,
+       -3.6
+      ]
+     },
+     {
+      "area_mm2": 20.19,
+      "z_min": 24.98,
+      "z_max": 25.7,
+      "flat_area_mm2": 4.04,
+      "size_xy": [
+       5.0,
+       3.7
+      ],
+      "centre_xy": [
+       50.0,
+       1.0
+      ]
+     },
+     {
+      "area_mm2": 20.19,
+      "z_min": 42.98,
+      "z_max": 43.7,
+      "flat_area_mm2": 4.04,
+      "size_xy": [
+       5.0,
+       3.7
+      ],
+      "centre_xy": [
+       50.0,
+       1.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 250,
+    "first_layer": {
+     "area_mm2": 1187.7,
+     "islands": 1,
+     "smallest_island_mm2": 1187.7,
+     "hull_min_width_mm": 21.9
+    },
+    "min_section_area_mm2": {
+     "area": 83.0,
+     "z": 22.4
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 14.0,
+     "max_span_mm": 1.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 25.6,
+       "area_mm2": 7.0,
+       "at_xy": [
+        50.0,
+        1.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 43.6,
+       "area_mm2": 7.0,
+       "at_xy": [
+        50.0,
+        1.0
+       ],
+       "span_mm": 1.5,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "One profile along X: cable pull bends the mast in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "xy_joint_left.stl",
+   "signature": [
+    58.1,
+    192.4,
+    90.0,
+    76.0,
+    27.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 58.1,
+   "bed_fit": {
+    "extents_mm": [
+     90.0,
+     76.0,
+     27.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 83.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3277.8,
+    "footprint_mm2": 6840.0,
+    "ratio": 0.479,
+    "slenderness": 0.37
+   },
+   "overhang": {
+    "total_mm2": 221.5,
+    "patches": 10,
+    "flat_90deg_mm2": 221.5,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       37.0,
+       -16.0
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       22.0,
+       -16.0
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 10.0,
+      "z_max": 10.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -20.0,
+       -26.0
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 10.0,
+      "z_max": 10.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -40.0,
+       -26.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 135,
+    "first_layer": {
+     "area_mm2": 3311.1,
+     "islands": 1,
+     "smallest_island_mm2": 3311.07,
+     "hull_min_width_mm": 72.5
+    },
+    "min_section_area_mm2": {
+     "area": 1024.7,
+     "z": 15.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 7,
+     "total_mm2": 155.5,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 6,
+      "total_mm2": 150.6
+     },
+     "worst": [
+      {
+       "z": 3.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        22.0,
+        -16.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        37.0,
+        -16.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -40.0,
+        -26.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -20.0,
+        -26.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 20.2,
+     "worst": [
+      {
+       "z": 24.4,
+       "area_mm2": 7.37,
+       "at_xy": [
+        16.0,
+        -0.6
+       ],
+       "reach_mm": 2.2,
+       "grown_mm2": 7.37
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 7.92,
+       "at_xy": [
+        16.7,
+        1.6
+       ],
+       "reach_mm": 0.8,
+       "grown_mm2": 7.92
+      },
+      {
+       "z": 7.0,
+       "area_mm2": 3.51,
+       "at_xy": [
+        44.1,
+        -25.1
+       ],
+       "reach_mm": 1.8,
+       "grown_mm2": 3.51
+      },
+      {
+       "z": 7.0,
+       "area_mm2": 1.36,
+       "at_xy": [
+        44.5,
+        -6.5
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 1.36
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.03,
+     "min_at_z": 8.4,
+     "min_at_xy": [
+      9.3,
+      -15.7
+     ],
+     "layers": 23,
+     "z_range": [
+      0.0,
+      16.4
+     ],
+     "longest_mm": 20.8,
+     "min_persistent_mm": 1.03
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "xy_joint",
+     "fos_creep": 6.95,
+     "fos_peak": 8.86,
+     "status": "OK"
+    },
+    "reason": "Belt pull is in the layer plane; the columns down to the bolted plate see small interlayer bending. FEA factor is for the beam section of the joint body",
+    "cases": [
+     {
+      "case": "idler shafts, plate share through the columns",
+      "force_n": 50.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.144,
+      "at_z": 15.2,
+      "section_mm2": 1024.7,
+      "tau_mpa": 0.074,
+      "fos_peak": 55.4,
+      "fos_creep": 27.7
+     },
+     {
+      "case": "X bumper hit, 60 N",
+      "force_n": 60.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.093,
+      "at_z": 26.4,
+      "section_mm2": 1134.0,
+      "tau_mpa": 0.088,
+      "fos_peak": 86.1
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 2.2 mm reach, 7.37 mm2 at Z 24.4",
+    "cantilever 1.8 mm reach, 3.51 mm2 at Z 7",
+    "6 bridges around a hole or needing two directions, 150.6 mm2"
+   ]
+  },
+  {
+   "stl": "xy_joint_plate_left.stl",
+   "signature": [
+    19.7,
+    78.6,
+    64.0,
+    62.0,
+    10.6
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 19.7,
+   "bed_fit": {
+    "extents_mm": [
+     64.0,
+     62.0,
+     10.65
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 96.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1934.3,
+    "footprint_mm2": 3968.0,
+    "ratio": 0.487,
+    "slenderness": 0.2
+   },
+   "overhang": {
+    "total_mm2": 176.2,
+    "patches": 6,
+    "flat_90deg_mm2": 176.2,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 5.5,
+      "z_max": 5.5,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       24.5,
+       23.0
+      ]
+     },
+     {
+      "area_mm2": 35.35,
+      "z_min": 5.2,
+      "z_max": 5.2,
+      "flat_area_mm2": 35.35,
+      "size_xy": [
+       9.5,
+       8.2
+      ],
+      "centre_xy": [
+       0.9,
+       -9.5
+      ]
+     },
+     {
+      "area_mm2": 35.35,
+      "z_min": 5.2,
+      "z_max": 5.2,
+      "flat_area_mm2": 35.35,
+      "size_xy": [
+       9.5,
+       8.2
+      ],
+      "centre_xy": [
+       -12.0,
+       -22.4
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 3.5,
+      "z_max": 3.5,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       -12.0,
+       5.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 53,
+    "first_layer": {
+     "area_mm2": 1934.2,
+     "islands": 1,
+     "smallest_island_mm2": 1934.24,
+     "hull_min_width_mm": 52.9
+    },
+    "min_section_area_mm2": {
+     "area": 1653.6,
+     "z": 9.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 130.5,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 5,
+      "total_mm2": 130.5
+     },
+     "worst": [
+      {
+       "z": 5.4,
+       "area_mm2": 43.92,
+       "at_xy": [
+        24.5,
+        23.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 27.58,
+       "at_xy": [
+        -12.0,
+        -22.4
+       ],
+       "span_mm": 7.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 27.64,
+       "at_xy": [
+        0.9,
+        -9.5
+       ],
+       "span_mm": 7.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 15.68,
+       "at_xy": [
+        -27.0,
+        -7.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 7.9,
+     "worst": [
+      {
+       "z": 5.0,
+       "area_mm2": 7.92,
+       "at_xy": [
+        3.7,
+        5.5
+       ],
+       "reach_mm": 0.8,
+       "grown_mm2": 7.92
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.31,
+     "min_at_z": 10.0,
+     "min_at_xy": [
+      -12.0,
+      -22.4
+     ],
+     "layers": 2,
+     "z_range": [
+      10.0,
+      10.4
+     ],
+     "longest_mm": 20.8,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Flat plate, belt pull in the layer plane; its screws clamp the layers together",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "5 bridges around a hole or needing two directions, 130.5 mm2"
+   ]
+  },
+  {
+   "stl": "xy_joint_plate_right.stl",
+   "signature": [
+    19.7,
+    78.6,
+    64.0,
+    62.0,
+    10.6
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 19.7,
+   "bed_fit": {
+    "extents_mm": [
+     64.0,
+     62.0,
+     10.65
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 96.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 1934.3,
+    "footprint_mm2": 3968.0,
+    "ratio": 0.487,
+    "slenderness": 0.2
+   },
+   "overhang": {
+    "total_mm2": 176.2,
+    "patches": 6,
+    "flat_90deg_mm2": 176.2,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 5.5,
+      "z_max": 5.5,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -24.5,
+       23.0
+      ]
+     },
+     {
+      "area_mm2": 35.35,
+      "z_min": 5.2,
+      "z_max": 5.2,
+      "flat_area_mm2": 35.35,
+      "size_xy": [
+       9.5,
+       8.2
+      ],
+      "centre_xy": [
+       -0.9,
+       -9.5
+      ]
+     },
+     {
+      "area_mm2": 35.35,
+      "z_min": 5.2,
+      "z_max": 5.2,
+      "flat_area_mm2": 35.35,
+      "size_xy": [
+       9.5,
+       8.2
+      ],
+      "centre_xy": [
+       12.0,
+       -22.4
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 3.5,
+      "z_max": 3.5,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       12.0,
+       5.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 53,
+    "first_layer": {
+     "area_mm2": 1934.7,
+     "islands": 1,
+     "smallest_island_mm2": 1934.65,
+     "hull_min_width_mm": 52.9
+    },
+    "min_section_area_mm2": {
+     "area": 1654.9,
+     "z": 9.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 5,
+     "total_mm2": 130.5,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 5,
+      "total_mm2": 130.5
+     },
+     "worst": [
+      {
+       "z": 5.4,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -24.5,
+        23.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 27.58,
+       "at_xy": [
+        12.0,
+        -22.4
+       ],
+       "span_mm": 7.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 5.2,
+       "area_mm2": 27.64,
+       "at_xy": [
+        -0.9,
+        -9.5
+       ],
+       "span_mm": 7.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 3.4,
+       "area_mm2": 15.68,
+       "at_xy": [
+        27.0,
+        -7.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 7.9,
+     "worst": [
+      {
+       "z": 5.0,
+       "area_mm2": 7.92,
+       "at_xy": [
+        -3.7,
+        5.5
+       ],
+       "reach_mm": 0.8,
+       "grown_mm2": 7.92
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.31,
+     "min_at_z": 10.0,
+     "min_at_xy": [
+      12.0,
+      -22.4
+     ],
+     "layers": 2,
+     "z_range": [
+      10.0,
+      10.4
+     ],
+     "longest_mm": 20.8,
+     "min_persistent_mm": null
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Flat plate, belt pull in the layer plane; its screws clamp the layers together",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "5 bridges around a hole or needing two directions, 130.5 mm2"
+   ]
+  },
+  {
+   "stl": "xy_joint_right.stl",
+   "signature": [
+    58.05,
+    189.7,
+    90.0,
+    76.0,
+    27.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 58.05,
+   "bed_fit": {
+    "extents_mm": [
+     90.0,
+     76.0,
+     27.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 83.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 3277.8,
+    "footprint_mm2": 6840.0,
+    "ratio": 0.479,
+    "slenderness": 0.37
+   },
+   "overhang": {
+    "total_mm2": 221.5,
+    "patches": 10,
+    "flat_90deg_mm2": 221.5,
+    "largest": [
+     {
+      "area_mm2": 52.48,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -37.0,
+       -16.0
+      ]
+     },
+     {
+      "area_mm2": 52.48,
+      "z_min": 3.0,
+      "z_max": 3.0,
+      "flat_area_mm2": 52.48,
+      "size_xy": [
+       9.8,
+       9.8
+      ],
+      "centre_xy": [
+       -22.0,
+       -16.0
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 10.0,
+      "z_max": 10.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       20.0,
+       -26.0
+      ]
+     },
+     {
+      "area_mm2": 21.09,
+      "z_min": 10.0,
+      "z_max": 10.0,
+      "flat_area_mm2": 21.09,
+      "size_xy": [
+       6.2,
+       6.2
+      ],
+      "centre_xy": [
+       40.0,
+       -26.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 135,
+    "first_layer": {
+     "area_mm2": 3311.1,
+     "islands": 1,
+     "smallest_island_mm2": 3311.07,
+     "hull_min_width_mm": 72.5
+    },
+    "min_section_area_mm2": {
+     "area": 970.0,
+     "z": 21.6
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 7,
+     "total_mm2": 155.5,
+     "max_span_mm": 9.3,
+     "awkward": {
+      "count": 6,
+      "total_mm2": 150.6
+     },
+     "worst": [
+      {
+       "z": 3.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -37.0,
+        -16.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 3.0,
+       "area_mm2": 43.92,
+       "at_xy": [
+        -22.0,
+        -16.0
+       ],
+       "span_mm": 9.3,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        20.0,
+        -26.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      },
+      {
+       "z": 10.0,
+       "area_mm2": 15.68,
+       "at_xy": [
+        40.0,
+        -26.0
+       ],
+       "span_mm": 5.7,
+       "around_hole": true,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 19.7,
+     "worst": [
+      {
+       "z": 24.4,
+       "area_mm2": 7.37,
+       "at_xy": [
+        -16.0,
+        -0.6
+       ],
+       "reach_mm": 2.2,
+       "grown_mm2": 7.37
+      },
+      {
+       "z": 4.0,
+       "area_mm2": 7.92,
+       "at_xy": [
+        -16.7,
+        1.6
+       ],
+       "reach_mm": 0.8,
+       "grown_mm2": 7.92
+      },
+      {
+       "z": 7.0,
+       "area_mm2": 3.25,
+       "at_xy": [
+        -44.1,
+        -25.1
+       ],
+       "reach_mm": 1.8,
+       "grown_mm2": 3.25
+      },
+      {
+       "z": 7.0,
+       "area_mm2": 1.2,
+       "at_xy": [
+        -44.5,
+        -6.5
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 1.2
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": {
+     "min_mm": 1.1,
+     "min_at_z": 0.0,
+     "min_at_xy": [
+      43.4,
+      -26.0
+     ],
+     "layers": 24,
+     "z_range": [
+      0.0,
+      26.8
+     ],
+     "longest_mm": 20.8,
+     "min_persistent_mm": 1.1
+    }
+   },
+   "load_review": {
+    "status": "OK",
+    "fea": {
+     "key": "xy_joint",
+     "fos_creep": 6.95,
+     "fos_peak": 8.86,
+     "status": "OK"
+    },
+    "reason": "Belt pull is in the layer plane; the columns down to the bolted plate see small interlayer bending. FEA factor is for the beam section of the joint body",
+    "cases": [
+     {
+      "case": "idler shafts, plate share through the columns",
+      "force_n": 50.5,
+      "sustained": true,
+      "sigma_z_nominal_mpa": 0.135,
+      "at_z": 15.2,
+      "section_mm2": 1177.9,
+      "tau_mpa": 0.078,
+      "fos_peak": 59.1,
+      "fos_creep": 29.6
+     },
+     {
+      "case": "X bumper hit, 60 N",
+      "force_n": 60.0,
+      "sustained": false,
+      "sigma_z_nominal_mpa": 0.096,
+      "at_z": 26.4,
+      "section_mm2": 984.8,
+      "tau_mpa": 0.093,
+      "fos_peak": 83.3
+     }
+    ]
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 2.2 mm reach, 7.37 mm2 at Z 24.4",
+    "cantilever 1.8 mm reach, 3.25 mm2 at Z 7",
+    "6 bridges around a hole or needing two directions, 150.6 mm2"
+   ]
+  },
+  {
+   "stl": "z_lower_mount_fl.stl",
+   "signature": [
+    54.8,
+    172.9,
+    65.0,
+    74.0,
+    30.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 54.8,
+   "bed_fit": {
+    "extents_mm": [
+     65.0,
+     74.0,
+     30.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 91.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 4303.6,
+    "footprint_mm2": 4810.0,
+    "ratio": 0.895,
+    "slenderness": 0.47
+   },
+   "overhang": {
+    "total_mm2": 137.9,
+    "patches": 5,
+    "flat_90deg_mm2": 64.0,
+    "largest": [
+     {
+      "area_mm2": 45.6,
+      "z_min": 2.6,
+      "z_max": 2.6,
+      "flat_area_mm2": 45.6,
+      "size_xy": [
+       9.4,
+       5.0
+      ],
+      "centre_xy": [
+       27.8,
+       -19.0
+      ]
+     },
+     {
+      "area_mm2": 37.09,
+      "z_min": 8.27,
+      "z_max": 9.1,
+      "flat_area_mm2": 7.42,
+      "size_xy": [
+       4.2,
+       8.0
+      ],
+      "centre_xy": [
+       24.5,
+       33.0
+      ]
+     },
+     {
+      "area_mm2": 31.02,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 6.2,
+      "size_xy": [
+       2.3,
+       12.2
+      ],
+      "centre_xy": [
+       24.5,
+       22.9
+      ]
+     },
+     {
+      "area_mm2": 15.76,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 3.15,
+      "size_xy": [
+       2.3,
+       6.2
+      ],
+      "centre_xy": [
+       24.5,
+       12.1
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 154,
+    "first_layer": {
+     "area_mm2": 4302.9,
+     "islands": 1,
+     "smallest_island_mm2": 4302.91,
+     "hull_min_width_mm": 64.9
+    },
+    "min_section_area_mm2": {
+     "area": 223.7,
+     "z": 30.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 52.1,
+     "max_span_mm": 4.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 2.6,
+       "area_mm2": 39.8,
+       "at_xy": [
+        28.0,
+        -19.0
+       ],
+       "span_mm": 4.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 9.0,
+       "area_mm2": 12.32,
+       "at_xy": [
+        24.5,
+        33.2
+       ],
+       "span_mm": 1.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 0.2,
+     "worst": [
+      {
+       "z": 2.6,
+       "area_mm2": 0.2,
+       "at_xy": [
+        28.0,
+        -19.0
+       ],
+       "reach_mm": 1.3,
+       "grown_mm2": 0.2
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Bed load presses the layers together; rod clamp hoop load is in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "z_lower_mount_fr.stl",
+   "signature": [
+    54.8,
+    172.9,
+    65.0,
+    74.0,
+    30.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 54.8,
+   "bed_fit": {
+    "extents_mm": [
+     65.0,
+     74.0,
+     30.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 91.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 4303.6,
+    "footprint_mm2": 4810.0,
+    "ratio": 0.895,
+    "slenderness": 0.47
+   },
+   "overhang": {
+    "total_mm2": 137.9,
+    "patches": 5,
+    "flat_90deg_mm2": 64.0,
+    "largest": [
+     {
+      "area_mm2": 45.6,
+      "z_min": 2.6,
+      "z_max": 2.6,
+      "flat_area_mm2": 45.6,
+      "size_xy": [
+       9.4,
+       5.0
+      ],
+      "centre_xy": [
+       -27.8,
+       -19.0
+      ]
+     },
+     {
+      "area_mm2": 37.09,
+      "z_min": 8.27,
+      "z_max": 9.1,
+      "flat_area_mm2": 7.42,
+      "size_xy": [
+       4.2,
+       8.0
+      ],
+      "centre_xy": [
+       -24.5,
+       33.0
+      ]
+     },
+     {
+      "area_mm2": 31.02,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 6.2,
+      "size_xy": [
+       2.3,
+       12.2
+      ],
+      "centre_xy": [
+       -24.5,
+       22.9
+      ]
+     },
+     {
+      "area_mm2": 15.76,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 3.15,
+      "size_xy": [
+       2.3,
+       6.2
+      ],
+      "centre_xy": [
+       -24.5,
+       12.1
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 154,
+    "first_layer": {
+     "area_mm2": 4303.6,
+     "islands": 1,
+     "smallest_island_mm2": 4303.63,
+     "hull_min_width_mm": 64.9
+    },
+    "min_section_area_mm2": {
+     "area": 223.7,
+     "z": 30.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 52.1,
+     "max_span_mm": 4.5,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 2.6,
+       "area_mm2": 39.8,
+       "at_xy": [
+        -28.0,
+        -19.0
+       ],
+       "span_mm": 4.5,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 9.0,
+       "area_mm2": 12.32,
+       "at_xy": [
+        -24.5,
+        33.2
+       ],
+       "span_mm": 1.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 1,
+     "total_mm2": 0.2,
+     "worst": [
+      {
+       "z": 2.6,
+       "area_mm2": 0.2,
+       "at_xy": [
+        -28.0,
+        -19.0
+       ],
+       "reach_mm": 1.3,
+       "grown_mm2": 0.2
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Bed load presses the layers together; rod clamp hoop load is in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "z_lower_mount_rear.stl",
+   "signature": [
+    68.03,
+    224.0,
+    73.0,
+    96.0,
+    30.7
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 68.03,
+   "bed_fit": {
+    "extents_mm": [
+     73.0,
+     96.0,
+     30.7
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 80.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 5007.0,
+    "footprint_mm2": 7008.0,
+    "ratio": 0.714,
+    "slenderness": 0.42
+   },
+   "overhang": {
+    "total_mm2": 106.8,
+    "patches": 5,
+    "flat_90deg_mm2": 49.8,
+    "largest": [
+     {
+      "area_mm2": 35.6,
+      "z_min": 2.6,
+      "z_max": 2.6,
+      "flat_area_mm2": 35.6,
+      "size_xy": [
+       5.0,
+       7.4
+      ],
+      "centre_xy": [
+       17.5,
+       -44.3
+      ]
+     },
+     {
+      "area_mm2": 28.48,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 5.7,
+      "size_xy": [
+       2.3,
+       11.2
+      ],
+      "centre_xy": [
+       -27.5,
+       -38.4
+      ]
+     },
+     {
+      "area_mm2": 18.55,
+      "z_min": 8.27,
+      "z_max": 9.1,
+      "flat_area_mm2": 3.71,
+      "size_xy": [
+       4.2,
+       4.0
+      ],
+      "centre_xy": [
+       -27.5,
+       -46.0
+      ]
+     },
+     {
+      "area_mm2": 15.76,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 3.15,
+      "size_xy": [
+       2.3,
+       6.2
+      ],
+      "centre_xy": [
+       -27.5,
+       -28.1
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 154,
+    "first_layer": {
+     "area_mm2": 5008.9,
+     "islands": 1,
+     "smallest_island_mm2": 5008.86,
+     "hull_min_width_mm": 72.9
+    },
+    "min_section_area_mm2": {
+     "area": 257.7,
+     "z": 30.0
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 2,
+     "total_mm2": 37.4,
+     "max_span_mm": 4.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 2.6,
+       "area_mm2": 31.81,
+       "at_xy": [
+        17.5,
+        -44.4
+       ],
+       "span_mm": 4.7,
+       "around_hole": false,
+       "two_directions": false
+      },
+      {
+       "z": 9.0,
+       "area_mm2": 5.62,
+       "at_xy": [
+        -27.5,
+        -46.1
+       ],
+       "span_mm": 1.6,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Bed load presses the layers together; rod clamp hoop load is in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "z_motor_mount.stl",
+   "signature": [
+    31.66,
+    153.1,
+    100.0,
+    102.0,
+    15.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 31.66,
+   "bed_fit": {
+    "extents_mm": [
+     100.0,
+     102.0,
+     15.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 77.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 4743.0,
+    "footprint_mm2": 10200.0,
+    "ratio": 0.465,
+    "slenderness": 0.19
+   },
+   "overhang": {
+    "total_mm2": 196.4,
+    "patches": 4,
+    "flat_90deg_mm2": 196.4,
+    "largest": [
+     {
+      "area_mm2": 49.09,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 49.09,
+      "size_xy": [
+       6.2,
+       16.2
+      ],
+      "centre_xy": [
+       -11.5,
+       -15.4
+      ]
+     },
+     {
+      "area_mm2": 49.09,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 49.09,
+      "size_xy": [
+       6.2,
+       16.2
+      ],
+      "centre_xy": [
+       19.5,
+       -15.4
+      ]
+     },
+     {
+      "area_mm2": 49.09,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 49.09,
+      "size_xy": [
+       6.2,
+       16.2
+      ],
+      "centre_xy": [
+       -11.5,
+       15.6
+      ]
+     },
+     {
+      "area_mm2": 49.09,
+      "z_min": 2.0,
+      "z_max": 2.0,
+      "flat_area_mm2": 49.09,
+      "size_xy": [
+       6.2,
+       16.2
+      ],
+      "centre_xy": [
+       19.5,
+       15.6
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.15,
+    "layers": 75,
+    "first_layer": {
+     "area_mm2": 4749.7,
+     "islands": 1,
+     "smallest_island_mm2": 4749.7,
+     "hull_min_width_mm": 77.0
+    },
+    "min_section_area_mm2": {
+     "area": 275.8,
+     "z": 14.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 0,
+     "total_mm2": 0,
+     "max_span_mm": 0.0,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": []
+    },
+    "cantilevers": {
+     "count": 4,
+     "total_mm2": 144.4,
+     "worst": [
+      {
+       "z": 2.0,
+       "area_mm2": 36.16,
+       "at_xy": [
+        -11.5,
+        -15.4
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 36.16
+      },
+      {
+       "z": 2.0,
+       "area_mm2": 36.16,
+       "at_xy": [
+        19.5,
+        -15.4
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 36.16
+      },
+      {
+       "z": 2.0,
+       "area_mm2": 36.07,
+       "at_xy": [
+        -11.5,
+        15.6
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 36.07
+      },
+      {
+       "z": 2.0,
+       "area_mm2": 36.05,
+       "at_xy": [
+        19.5,
+        15.6
+       ],
+       "reach_mm": 1.1,
+       "grown_mm2": 36.05
+      }
+     ]
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Z belt pull is in the layer plane",
+    "cases": []
+   },
+   "verdict": "WARN",
+   "fail": [],
+   "warn": [
+    "cantilever 1.1 mm reach, 36.16 mm2 at Z 2",
+    "cantilever 1.1 mm reach, 36.16 mm2 at Z 2",
+    "cantilever 1.1 mm reach, 36.07 mm2 at Z 2",
+    "cantilever 1.1 mm reach, 36.05 mm2 at Z 2"
+   ]
+  },
+  {
+   "stl": "z_upper_clamp_front.stl",
+   "signature": [
+    25.98,
+    86.3,
+    65.0,
+    50.0,
+    12.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 25.98,
+   "bed_fit": {
+    "extents_mm": [
+     65.0,
+     50.0,
+     12.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 95.5,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 2276.4,
+    "footprint_mm2": 3250.0,
+    "ratio": 0.7,
+    "slenderness": 0.24
+   },
+   "overhang": {
+    "total_mm2": 66.5,
+    "patches": 4,
+    "flat_90deg_mm2": 13.3,
+    "largest": [
+     {
+      "area_mm2": 25.93,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 5.19,
+      "size_xy": [
+       2.3,
+       10.2
+      ],
+      "centre_xy": [
+       24.5,
+       -5.9
+      ]
+     },
+     {
+      "area_mm2": 14.49,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 2.9,
+      "size_xy": [
+       2.3,
+       5.7
+      ],
+      "centre_xy": [
+       24.5,
+       3.7
+      ]
+     },
+     {
+      "area_mm2": 13.91,
+      "z_min": 8.27,
+      "z_max": 9.1,
+      "flat_area_mm2": 2.78,
+      "size_xy": [
+       4.2,
+       3.0
+      ],
+      "centre_xy": [
+       24.5,
+       -12.5
+      ]
+     },
+     {
+      "area_mm2": 12.2,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 2.44,
+      "size_xy": [
+       2.3,
+       4.8
+      ],
+      "centre_xy": [
+       24.5,
+       11.6
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 60,
+    "first_layer": {
+     "area_mm2": 2275.1,
+     "islands": 1,
+     "smallest_island_mm2": 2275.12,
+     "hull_min_width_mm": 49.9
+    },
+    "min_section_area_mm2": {
+     "area": 2045.7,
+     "z": 11.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 4.3,
+     "max_span_mm": 1.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 9.0,
+       "area_mm2": 4.32,
+       "at_xy": [
+        24.5,
+        -12.6
+       ],
+       "span_mm": 1.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Rod clamp hoop load is in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  },
+  {
+   "stl": "z_upper_clamp_rear.stl",
+   "signature": [
+    32.76,
+    120.1,
+    52.0,
+    98.0,
+    12.0
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 32.76,
+   "bed_fit": {
+    "extents_mm": [
+     52.0,
+     98.0,
+     12.0
+    ],
+    "height_ok": true,
+    "fit": "square",
+    "best_angle_deg": 0.0,
+    "margin_per_side_mm": 79.0,
+    "brim_fits": true
+   },
+   "contact": {
+    "area_mm2": 2848.4,
+    "footprint_mm2": 5096.0,
+    "ratio": 0.559,
+    "slenderness": 0.23
+   },
+   "overhang": {
+    "total_mm2": 73.7,
+    "patches": 4,
+    "flat_90deg_mm2": 14.8,
+    "largest": [
+     {
+      "area_mm2": 25.93,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 5.19,
+      "size_xy": [
+       10.2,
+       2.3
+      ],
+      "centre_xy": [
+       5.9,
+       41.0
+      ]
+     },
+     {
+      "area_mm2": 18.55,
+      "z_min": 8.27,
+      "z_max": 9.1,
+      "flat_area_mm2": 3.71,
+      "size_xy": [
+       4.0,
+       4.2
+      ],
+      "centre_xy": [
+       13.0,
+       41.0
+      ]
+     },
+     {
+      "area_mm2": 15.76,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 3.15,
+      "size_xy": [
+       6.2,
+       2.3
+      ],
+      "centre_xy": [
+       -3.9,
+       41.0
+      ]
+     },
+     {
+      "area_mm2": 13.48,
+      "z_min": 7.25,
+      "z_max": 7.7,
+      "flat_area_mm2": 2.7,
+      "size_xy": [
+       5.3,
+       2.3
+      ],
+      "centre_xy": [
+       -12.3,
+       41.0
+      ]
+     }
+    ]
+   },
+   "slices": {
+    "pixel_mm": 0.1,
+    "layers": 60,
+    "first_layer": {
+     "area_mm2": 2848.2,
+     "islands": 1,
+     "smallest_island_mm2": 2848.22,
+     "hull_min_width_mm": 51.9
+    },
+    "min_section_area_mm2": {
+     "area": 2585.3,
+     "z": 11.2
+    },
+    "islands": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "bridges": {
+     "count": 1,
+     "total_mm2": 5.9,
+     "max_span_mm": 1.7,
+     "awkward": {
+      "count": 0,
+      "total_mm2": 0
+     },
+     "worst": [
+      {
+       "z": 9.0,
+       "area_mm2": 5.92,
+       "at_xy": [
+        13.2,
+        41.0
+       ],
+       "span_mm": 1.7,
+       "around_hole": false,
+       "two_directions": false
+      }
+     ]
+    },
+    "cantilevers": {
+     "count": 0,
+     "total_mm2": 0,
+     "worst": []
+    },
+    "thin_skin": {
+     "area_mm2": 0.0,
+     "z": []
+    },
+    "thin_walls": null
+   },
+   "load_review": {
+    "status": "OK",
+    "reason": "Rod clamp hoop load is in the layer plane",
+    "cases": []
+   },
+   "verdict": "PASS",
+   "fail": [],
+   "warn": []
+  }
+ ]
+}

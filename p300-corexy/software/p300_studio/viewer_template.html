@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P300 toolpath viewer</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f4f4f2; --surface: #ffffff; --line: #dededa; --grid: #ececea;
+  --text: #191919; --muted: #666666; --accent: #257de0; --bad: #c22f30; --good: #00750f;
+  --outer: #257de0; --inner: #f47230; --sparse: #00b894; --solid: #f2a600;
+  --skin: #ee7fac; --skirt: #008a17; --travel: #9a9a96;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111111; --surface: #191919; --line: #333333; --grid: #262626;
+    --text: #efefef; --muted: #9c9c9c; --accent: #338ced; --bad: #eb6263; --good: #0aac23;
+    --outer: #338ced; --inner: #e76624; --sparse: #00a888; --solid: #d28e05;
+    --skin: #e24d8b; --skirt: #0aac23; --travel: #6f6f6b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text);
+  font: 14px/1.45 system-ui, "Segoe UI", sans-serif; font-variant-numeric: tabular-nums; }
+header { padding: 14px 16px 10px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+h1 { font-size: 18px; margin: 0; overflow-wrap: anywhere; }
+h2 { font-size: 13px; margin: 0 0 8px; }
+header span { color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; padding: 0 16px 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.column { display: grid; gap: 12px; align-content: start; min-width: 0; }
+#view { width: 100%; height: min(62vh, 720px); min-height: 320px; display: block; cursor: grab;
+  touch-action: none; border-radius: 4px; }
+#view:active { cursor: grabbing; }
+#profile { width: 100%; height: 190px; display: block; cursor: crosshair; }
+.control { display: grid; grid-template-columns: 52px minmax(0, 1fr) 190px; gap: 10px; align-items: center;
+  margin-top: 10px; }
+.control output { color: var(--muted); text-align: right; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 12px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.buttons { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+#readout { color: var(--muted); min-height: 1.45em; }
+.legend label { display: grid; grid-template-columns: 18px 22px 1fr auto; gap: 6px; align-items: center;
+  padding: 2px 0; cursor: pointer; }
+.legend i { height: 4px; border-radius: 2px; }
+.legend small { color: var(--muted); font-size: 12px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.verdict { font-weight: 600; margin: 0 0 8px; }
+.issues { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+.scroll { max-height: 300px; overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--grid); }
+th { position: sticky; top: 0; background: var(--surface); color: var(--muted); font-weight: 500; }
+tbody tr { cursor: pointer; }
+tbody tr[aria-selected=true] { background: var(--grid); }
+summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .control { grid-template-columns: 44px minmax(0, 1fr); }
+  .control output { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<header><h1 id="name"></h1><span id="machine"></span></header>
+<main>
+  <div class="column">
+    <section class="card">
+      <canvas id="view" role="img" aria-label="Toolpath of the selected layer"></canvas>
+      <div class="control"><label for="layer">Layer</label>
+        <input id="layer" type="range" min="0" value="0"><output id="layerText"></output></div>
+      <div class="control"><label for="move">Move</label>
+        <input id="move" type="range" min="0" value="0"><output id="moveText"></output></div>
+      <div class="buttons">
+        <button id="play" type="button">Play</button>
+        <button id="fitPart" type="button">Fit part</button>
+        <button id="fitBed" type="button">Whole bed</button>
+        <span id="readout" aria-live="off"></span>
+      </div>
+    </section>
+    <section class="card">
+      <h2>CoreXY motor speed in this layer (rpm)</h2>
+      <canvas id="profile" role="img" aria-label="Speed of motors A and B over the time of the layer"></canvas>
+    </section>
+  </div>
+  <div class="column">
+    <section class="card"><p class="verdict" id="verdict"></p><dl id="stats"></dl><ul class="issues" id="issues"></ul></section>
+    <section class="card legend" id="legend"><h2>Move types</h2></section>
+    <section class="card"><details><summary>Layer table</summary><div class="scroll">
+      <table><thead><tr><th>Layer</th><th>Z mm</th><th>Time s</th><th>Filament mm</th><th>Peak rpm</th></tr></thead>
+      <tbody id="rows"></tbody></table></div></details></section>
+  </div>
+</main>
+<script id="data" type="application/json">__P300_DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const decode = (text, Type) => {
+  const bytes = Uint8Array.from(atob(text), c => c.charCodeAt(0));
+  return new Type(bytes.buffer);
+};
+// One record per planned move; a record starts where the previous one ended.
+const X = decode(D.x, Float32Array), Y = decode(D.y, Float32Array), T = decode(D.t, Float32Array);
+const VS = decode(D.vs, Float32Array), VC = decode(D.vc, Float32Array), VE = decode(D.ve, Float32Array);
+const UP = decode(D.up, Float32Array), DOWN = decode(D.down, Float32Array), K = decode(D.kind, Uint8Array);
+const JUMP = 255, TRAVEL = D.kinds.length - 1;
+const shown = D.kinds.map((_, i) => i !== TRAVEL);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const view = $("view"), profile = $("profile");
+let layer = 0, shownMoves = 0, scale = 1, panX = 0, panY = 0, playing = 0, hover = null, colors = {};
+
+const first = () => D.layers[layer].start, last = () => D.layers[layer].end;
+const time = s => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m`
+  : s >= 60 ? `${Math.floor(s / 60)}m ${Math.round(s % 60)}s` : `${s.toFixed(1)} s`;
+
+function readColors() {
+  colors = { bed: css("--line"), grid: css("--grid"), text: css("--text"), muted: css("--muted"),
+    accent: css("--accent"), surface: css("--surface"), kinds: D.kinds.map(k => css(k.color)) };
+}
+function prepare(canvas) {
+  const ratio = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) {
+    canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio);
+  }
+  const g = canvas.getContext("2d");
+  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+const toX = x => view.clientWidth / 2 + (x - panX) * scale;
+const toY = y => view.clientHeight / 2 - (y - panY) * scale;
+
+function fit(x0, y0, x1, y1) {
+  panX = (x0 + x1) / 2; panY = (y0 + y1) / 2;
+  scale = 0.92 * Math.min(view.clientWidth / Math.max(x1 - x0, 1), view.clientHeight / Math.max(y1 - y0, 1));
+}
+function fitPart() {
+  const b = D.part;
+  fit(b[0], b[1], b[2], b[3]);
+}
+
+function strokeMoves(g, from, to, kind) {
+  g.beginPath();
+  let pen = false;
+  for (let i = from; i < to; i++) {
+    if (K[i] !== kind || i === 0) { pen = false; continue; }
+    if (!pen) g.moveTo(toX(X[i - 1]), toY(Y[i - 1]));
+    g.lineTo(toX(X[i]), toY(Y[i]));
+    pen = true;
+  }
+  g.stroke();
+}
+function drawView() {
+  const [g, w, h] = prepare(view);
+  g.lineWidth = 1;
+  g.strokeStyle = colors.grid;
+  g.beginPath();
+  const step = scale > 12 ? 1 : scale > 3 ? 10 : 50;
+  for (let x = 0; x <= D.bed[0]; x += step) { g.moveTo(toX(x), toY(0)); g.lineTo(toX(x), toY(D.bed[1])); }
+  for (let y = 0; y <= D.bed[1]; y += step) { g.moveTo(toX(0), toY(y)); g.lineTo(toX(D.bed[0]), toY(y)); }
+  g.stroke();
+  g.strokeStyle = colors.muted;
+  g.strokeRect(toX(0), toY(D.bed[1]), D.bed[0] * scale, D.bed[1] * scale);
+  g.lineCap = g.lineJoin = "round";
+  const end = first() + shownMoves;
+  if (shown[TRAVEL]) { g.lineWidth = 1; g.strokeStyle = colors.kinds[TRAVEL]; strokeMoves(g, first(), end, TRAVEL); }
+  g.lineWidth = Math.max(1.2, D.lineWidth * scale * 0.82);
+  for (let k = 0; k < TRAVEL; k++) {
+    if (!shown[k]) continue;
+    g.strokeStyle = colors.kinds[k];
+    strokeMoves(g, first(), end, k);
+  }
+  let mark = hover;
+  if (!mark && end > first()) mark = [X[end - 1], Y[end - 1]];
+  if (mark) {
+    g.beginPath(); g.arc(toX(mark[0]), toY(mark[1]), 5, 0, 2 * Math.PI);
+    g.fillStyle = colors.text; g.fill(); g.lineWidth = 2; g.strokeStyle = colors.surface; g.stroke();
+  }
+}
+
+// Motor speeds (A = X + Y, B = X - Y) of move i for a toolhead speed v in mm/s
+function motors(i, v) {
+  const dx = X[i] - X[i - 1], dy = Y[i] - Y[i - 1], d = Math.hypot(dx, dy);
+  const rpm = d > 0 ? v / d * 60 / D.rotationDistance : 0;
+  return [(dx + dy) * rpm, (dx - dy) * rpm];
+}
+const LEFT = 48;
+function niceMax(v) {
+  const p = 10 ** Math.floor(Math.log10(v || 1));
+  return [1, 1.5, 2, 3, 4, 5, 6, 8, 10].map(m => m * p).find(m => m >= v);
+}
+function drawProfile() {
+  const [g, w, h] = prepare(profile), a = first(), b = last(), total = D.layers[layer].time || 1;
+  const width = w - LEFT - 8, half = (h - 34) / 2, limit = niceMax(D.layers[layer].rpm);
+  g.font = "11px system-ui, sans-serif";
+  for (const m of [0, 1]) {
+    const mid = 6 + half * (m + 0.5) + m * 8, y = v => mid - v / limit * (half / 2 - 4);
+    g.lineWidth = 1; g.strokeStyle = colors.grid;
+    g.beginPath();
+    for (const v of [-limit, 0, limit]) { g.moveTo(LEFT, y(v)); g.lineTo(w - 8, y(v)); }
+    g.stroke();
+    g.fillStyle = colors.muted; g.textAlign = "right"; g.textBaseline = "middle";
+    for (const v of [-limit, 0, limit]) g.fillText(v, LEFT - 6, y(v));
+    g.fillStyle = colors.text; g.textAlign = "left"; g.font = "600 12px system-ui, sans-serif";
+    g.fillText("AB"[m], 2, mid - half / 2 + 14); g.font = "11px system-ui, sans-serif";
+    g.strokeStyle = colors.accent; g.beginPath(); g.moveTo(LEFT, y(0));
+    let t = 0;
+    for (let i = Math.max(a, 1); i < b; i++) {
+      if (K[i] === JUMP) continue;
+      const px = s => LEFT + s / total * width;
+      g.lineTo(px(t), y(motors(i, VS[i])[m]));
+      g.lineTo(px(t + UP[i]), y(motors(i, VC[i])[m]));
+      g.lineTo(px(t + T[i] - DOWN[i]), y(motors(i, VC[i])[m]));
+      g.lineTo(px(t + T[i]), y(motors(i, VE[i])[m]));
+      t += T[i];
+    }
+    g.stroke();
+  }
+  g.fillStyle = colors.muted; g.textBaseline = "alphabetic";
+  g.textAlign = "left"; g.fillText("0 s", LEFT, h - 4);
+  g.textAlign = "right"; g.fillText(time(total), w - 8, h - 4);
+  if (hover && hover[2] !== undefined) {
+    g.strokeStyle = colors.muted; g.beginPath(); g.moveTo(hover[2], 4); g.lineTo(hover[2], h - 18); g.stroke();
+  }
+}
+const kindName = i => K[i] === JUMP ? "Homing" : D.kinds[K[i]].name;
+function describe(i, v = VC[i]) {
+  const [a, b] = motors(i, v);
+  return `${kindName(i)} · X ${X[i].toFixed(2)} Y ${Y[i].toFixed(2)} · ${v.toFixed(0)} mm/s · A ${a.toFixed(0)} B ${b.toFixed(0)} rpm`;
+}
+function speedAt(i, s) {
+  if (s < UP[i]) return VS[i] + (VC[i] - VS[i]) * s / UP[i];
+  const left = T[i] - s;
+  return left < DOWN[i] ? VE[i] + (VC[i] - VE[i]) * left / DOWN[i] : VC[i];
+}
+
+function refresh() {
+  const info = D.layers[layer], n = last() - first();
+  $("layer").value = layer; $("move").max = n; $("move").value = shownMoves;
+  $("layerText").textContent = `${layer + 1} / ${D.layers.length} · Z ${info.z.toFixed(2)} mm · ${time(info.time)}`;
+  $("moveText").textContent = `${shownMoves} / ${n}`;
+  $("readout").textContent = shownMoves ? describe(Math.max(first() + shownMoves - 1, 1)) : "";
+  document.querySelectorAll("#rows tr").forEach((r, i) => r.setAttribute("aria-selected", i === layer));
+  drawView(); drawProfile();
+}
+function setLayer(value) {
+  layer = Math.min(Math.max(value, 0), D.layers.length - 1);
+  shownMoves = last() - first(); hover = null; refresh();
+}
+function play() {
+  if (playing) { cancelAnimationFrame(playing); playing = 0; $("play").textContent = "Play"; return; }
+  if (shownMoves >= last() - first()) shownMoves = 0;
+  $("play").textContent = "Pause";
+  let previous = performance.now(), budget = 0;
+  const tick = now => {
+    budget += (now - previous) / 1000; previous = now;  // real print speed
+    while (shownMoves < last() - first() && budget >= T[first() + shownMoves]) budget -= T[first() + shownMoves++];
+    refresh();
+    if (shownMoves >= last() - first()) { playing = 0; $("play").textContent = "Play"; return; }
+    playing = requestAnimationFrame(tick);
+  };
+  playing = requestAnimationFrame(tick);
+}
+
+$("name").textContent = D.name;
+$("machine").textContent = D.machine;
+$("verdict").textContent = D.ok ? "✓ Passed safety checks" : "✕ Failed safety checks";
+$("verdict").style.color = `var(${D.ok ? "--good" : "--bad"})`;
+for (const [key, value] of D.stats) {
+  const dt = document.createElement("dt"), dd = document.createElement("dd");
+  dt.textContent = key; dd.textContent = value; $("stats").append(dt, dd);
+}
+for (const text of D.issues) { const li = document.createElement("li"); li.textContent = text; $("issues").append(li); }
+D.kinds.forEach((kind, i) => {
+  const label = document.createElement("label"), box = document.createElement("input"), swatch = document.createElement("i");
+  const name = document.createElement("span"), share = document.createElement("small");
+  box.type = "checkbox"; box.checked = shown[i]; box.onchange = () => { shown[i] = box.checked; drawView(); };
+  swatch.style.background = `var(${kind.color})`; name.textContent = kind.name; share.textContent = time(kind.time);
+  label.append(box, swatch, name, share); $("legend").append(label);
+});
+D.layers.forEach((info, i) => {
+  const row = document.createElement("tr");
+  for (const v of [i + 1, info.z.toFixed(2), info.time.toFixed(1), info.filament.toFixed(1), info.rpm.toFixed(0)]) {
+    const cell = document.createElement("td"); cell.textContent = v; row.append(cell);
+  }
+  row.onclick = () => setLayer(i); $("rows").append(row);
+});
+$("layer").max = D.layers.length - 1;
+$("layer").oninput = e => setLayer(+e.target.value);
+$("move").oninput = e => { shownMoves = +e.target.value; hover = null; refresh(); };
+$("play").onclick = play;
+$("fitPart").onclick = () => { fitPart(); drawView(); };
+$("fitBed").onclick = () => { fit(0, 0, D.bed[0], D.bed[1]); drawView(); };
+
+const pointers = new Map();
+view.addEventListener("pointerdown", e => { view.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.offsetX, e.offsetY]); });
+view.addEventListener("pointerup", e => pointers.delete(e.pointerId));
+view.addEventListener("pointercancel", e => pointers.delete(e.pointerId));
+view.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return pick(e.offsetX, e.offsetY);
+  const before = [...pointers.values()], old = pointers.get(e.pointerId);
+  pointers.set(e.pointerId, [e.offsetX, e.offsetY]);
+  if (pointers.size === 1) { panX -= (e.offsetX - old[0]) / scale; panY += (e.offsetY - old[1]) / scale; drawView(); }
+  else if (pointers.size === 2) {
+    const now = [...pointers.values()], gap = p => Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
+    zoom(gap(now) / Math.max(gap(before), 1), (now[0][0] + now[1][0]) / 2, (now[0][1] + now[1][1]) / 2);
+  }
+});
+view.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * 0.0015), e.offsetX, e.offsetY); }, { passive: false });
+function zoom(factor, px, py) {
+  const x = panX + (px - view.clientWidth / 2) / scale, y = panY - (py - view.clientHeight / 2) / scale;
+  scale = Math.min(Math.max(scale * factor, 0.5), 400);
+  panX = x - (px - view.clientWidth / 2) / scale; panY = y + (py - view.clientHeight / 2) / scale;
+  drawView();
+}
+// Name the move under the pointer
+function pick(px, py) {
+  const x = panX + (px - view.clientWidth / 2) / scale, y = panY - (py - view.clientHeight / 2) / scale;
+  let best = 8 / scale, found = 0;
+  for (let i = Math.max(first(), 1); i < first() + shownMoves; i++) {
+    if (K[i] === JUMP || !shown[K[i]]) continue;
+    const ax = X[i - 1], ay = Y[i - 1], dx = X[i] - ax, dy = Y[i] - ay, d2 = dx * dx + dy * dy;
+    if (!d2) continue;
+    const u = Math.min(Math.max(((x - ax) * dx + (y - ay) * dy) / d2, 0), 1);
+    const gap = Math.hypot(x - ax - u * dx, y - ay - u * dy);
+    if (gap < best) { best = gap; found = i; }
+  }
+  $("readout").textContent = describe(found || Math.max(first() + shownMoves - 1, 1));
+}
+profile.addEventListener("pointermove", e => {
+  const total = D.layers[layer].time, width = profile.clientWidth - LEFT - 8;
+  let t = Math.min(Math.max((e.offsetX - LEFT) / width, 0), 1) * total, i = Math.max(first(), 1);
+  while (i < last() - 1 && t > T[i]) t -= T[i++];
+  t = Math.min(t, T[i]);
+  const f = T[i] > 0 ? t / T[i] : 1;
+  hover = [X[i - 1] + (X[i] - X[i - 1]) * f, Y[i - 1] + (Y[i] - Y[i - 1]) * f, Math.min(Math.max(e.offsetX, LEFT), LEFT + width)];
+  if (K[i] !== JUMP) $("readout").textContent = describe(i, speedAt(i, t));
+  drawView(); drawProfile();
+});
+profile.addEventListener("pointerleave", () => { hover = null; refresh(); });
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); setLayer(layer + (e.key === "ArrowUp" ? 1 : -1)); }
+});
+addEventListener("resize", () => { drawView(); drawProfile(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColors(); refresh(); });
+readColors(); fitPart(); setLayer(Math.min(Math.floor(D.layers.length / 2), D.layers.length - 1));
+</script>
+</body>
+</html>

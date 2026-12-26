@@ -1,0 +1,168 @@
+1. BREP validity
+  [PASS] 344 parts are each one valid solid 
+  [PASS] part names are unique
+  M5 screws modelled: 106
+2. Pairwise boolean interference
+  [PASS] Z=0: 713 candidate pairs, 0 interfering
+  [PASS] Z=60: 177 candidate pairs, 0 interfering
+  [PASS] Z=150: 173 candidate pairs, 0 interfering
+  [PASS] Z=300: 184 candidate pairs, 0 interfering
+  [PASS] Z=301: 184 candidate pairs, 0 interfering
+3. Full-travel sweep (bounding boxes, moving part swept Z=0..300, vs static)
+  73 moving x 265 static boxes: 25 box overlaps need an exact check
+  [PASS] bed_yoke_rear x psu_lrs350_24: closest approach over full travel 7.20 (need > 2.5)
+  [PASS] pei_spring_steel_sheet x corner_bracket_upper_FL: closest approach over full travel 55.55 (need > 2.5)
+  [PASS] pei_spring_steel_sheet x corner_bracket_upper_FR: closest approach over full travel 55.55 (need > 2.5)
+  [PASS] M3_nut_float_front_left_4 x corner_bracket_lower_FL: closest approach over full travel 56.15 (need > 2.5)
+  [PASS] M3_nut_float_front_left_4 x corner_bracket_upper_FL: closest approach over full travel 48.61 (need > 2.5)
+  [PASS] bed_yoke_front_left x corner_bracket_lower_FL: closest approach over full travel 35.99 (need > 2.5)
+  [PASS] bed_yoke_front_left x corner_bracket_upper_FL: closest approach over full travel 28.59 (need > 2.5)
+  [PASS] M3_nut_float_front_right_3 x corner_bracket_lower_FR: closest approach over full travel 56.15 (need > 2.5)
+  [PASS] M3_nut_float_front_right_3 x corner_bracket_upper_FR: closest approach over full travel 48.61 (need > 2.5)
+  [PASS] bed_yoke_front_right x corner_bracket_lower_FR: closest approach over full travel 35.99 (need > 2.5)
+  [PASS] bed_yoke_front_right x corner_bracket_upper_FR: closest approach over full travel 28.59 (need > 2.5)
+  [PASS] nut_float_ring_front_right x corner_bracket_lower_FR: closest approach over full travel 47.45 (need > 2.5)
+  [PASS] nut_float_ring_front_right x corner_bracket_upper_FR: closest approach over full travel 46.84 (need > 2.5)
+  [PASS] brass_nut_front_right x corner_bracket_lower_FR: closest approach over full travel 53.01 (need > 2.5)
+  [PASS] brass_nut_front_right x corner_bracket_upper_FR: closest approach over full travel 42.30 (need > 2.5)
+  [PASS] M3_nut_float_front_right_4 x corner_bracket_lower_FR: closest approach over full travel 46.49 (need > 2.5)
+  [PASS] M3_nut_float_front_right_4 x corner_bracket_upper_FR: closest approach over full travel 42.05 (need > 2.5)
+  [PASS] M3_nut_float_front_left_3 x corner_bracket_lower_FL: closest approach over full travel 46.49 (need > 2.5)
+  [PASS] M3_nut_float_front_left_3 x corner_bracket_upper_FL: closest approach over full travel 42.05 (need > 2.5)
+  [PASS] nut_float_ring_front_left x corner_bracket_lower_FL: closest approach over full travel 47.45 (need > 2.5)
+  [PASS] nut_float_ring_front_left x corner_bracket_upper_FL: closest approach over full travel 46.84 (need > 2.5)
+  [PASS] heated_bed_plate x corner_bracket_upper_FL: closest approach over full travel 55.57 (need > 2.5)
+  [PASS] heated_bed_plate x corner_bracket_upper_FR: closest approach over full travel 55.57 (need > 2.5)
+  [PASS] brass_nut_front_left x corner_bracket_lower_FL: closest approach over full travel 53.01 (need > 2.5)
+  [PASS] brass_nut_front_left x corner_bracket_upper_FL: closest approach over full travel 42.30 (need > 2.5)
+4. Named clearances (minimum solid-to-solid distance, mm)
+  [PASS] Z belt to base crossmember: 5.00 (need 3)
+  [PASS] Z belt to PSU: 25.00 (need 10)
+  [PASS] Z belt to bottom beams: 19.26 (need 5)
+  [PASS] Z belt to corner brackets: 34.16 (need 3)
+  [PASS] Z belt to lower Z mounts: 5.00 (need 3)
+  [PASS] Z belt to motor mount: 5.00 (need 3)
+  [PASS] Z belt to electronics trays: 5.50 (need 3)
+  [PASS] Z belt to rods: 5.74 (need 3)
+  [PASS] PSU to rear rod: 13.50 (need 5)
+  [PASS] PSU to rear leadscrew: 13.50 (need 5)
+  [PASS] PSU to rear yoke, Z=300: 7.20 (need 4)
+  [PASS] PSU to rear LM8LUU, Z=300: 10.00 (need 4)
+  [PASS] PSU to bed H-frame, Z=300: 16.20 (need 10)
+  [PASS] SKR Pico fans to rear bar, Z=300: 23.20 (need 10)
+  [PASS] Z motor to carriage, Z=300: 70.98 (need 10)
+  [PASS] Front leadscrew to front bar end: 4.54 (need 3.99)
+  [PASS] front_left carriage bottom (Z=51.70) to bumper top (Z=50.70) at Z=300: 1.000 (bumper is the highest point of the mount)
+  [PASS] front_left bearing top (Z=398.7) below upper clamp (Z=408) at Z=0: 9.30 (need 5)
+  [PASS] front_left nut top to screw end at Z=0: 18.40 (need 5)
+  [PASS] front_right carriage bottom (Z=51.70) to bumper top (Z=50.70) at Z=300: 1.000 (bumper is the highest point of the mount)
+  [PASS] front_right bearing top (Z=398.7) below upper clamp (Z=408) at Z=0: 9.30 (need 5)
+  [PASS] front_right nut top to screw end at Z=0: 18.40 (need 5)
+  [PASS] rear carriage bottom (Z=51.70) to bumper top (Z=50.70) at Z=300: 1.000 (bumper is the highest point of the mount)
+  [PASS] rear bearing top (Z=398.7) below upper clamp (Z=408) at Z=0: 9.30 (need 5)
+  [PASS] rear nut top to screw end at Z=0: 12.80 (need 5)
+  [PASS] Yokes to upper clamps, Z=0: 8.45 (need 5)
+  [PASS] Upper clamps and rods to nozzle plane: 7.00 (need 7)
+  [PASS] Frame, brackets, fascia and bezel top Z=440.000, nothing above Y-rail base Z=440
+4b. Lower bumper stops, nut float, clamp slots, bed holes
+  [PASS] front_left bumper: gap 0.0000 at Z=301; contact area 206 mm2
+  [PASS] front_right bumper: gap 0.0000 at Z=301; contact area 206 mm2
+  [PASS] rear bumper: gap 0.0000 at Z=301; contact area 149 mm2
+  [PASS] nearest other obstacle when the bed is on the bumpers: bed_yoke_cap_rear x psu_lrs350_24 = 4.20 (need 3.5)
+  [PASS] PSU to anything on the carriage, bed on bumpers: 4.20 (need 4)
+  [PASS] front_left nut floats +/-1.1 in 16 directions, its screws +/-0.9 in 8: overlap 0.0000 mm3
+  [PASS] front_left T8 lock collar 8x14x7 sits on the shim over the 608ZZ pair: Z=38.5..45.5
+  [PASS] front_right nut floats +/-1.1 in 16 directions, its screws +/-0.9 in 8: overlap 0.0000 mm3
+  [PASS] front_right T8 lock collar 8x14x7 sits on the shim over the 608ZZ pair: Z=38.5..45.5
+  [PASS] rear nut floats +/-1.1 in 16 directions, its screws +/-0.9 in 8: overlap 0.0000 mm3
+  [PASS] rear T8 lock collar 8x14x7 sits on the shim over the 608ZZ pair: Z=38.5..45.5
+  [PASS] front_left upper clamp slides +/-1.5 across its beam past both M5 bolts
+  [PASS] front_right upper clamp slides +/-1.5 across its beam past both M5 bolts
+  [PASS] rear upper clamp slides +/-1.5 across its beam past both M5 bolts
+  [PASS] heated plate: 4 straight 4.0 mm through-holes, 0 countersinks
+  [PASS] plate growth at a hole, 15 to 100 C: 0.34 mm (hole allows 0.50)
+  [PASS] bed screw heads top at Z=426.10, 0.10 mm below the steel sheet (head 0.9 mm, no spot-face)
+4b2. Bearing caps, earth points, PSU screws
+  [PASS] front_left cap touches the LM8LUU (0.000) with the split still open 0.40 (need 0.3)
+  [PASS] front_right cap touches the LM8LUU (0.000) with the split still open 0.40 (need 0.3)
+  [PASS] rear cap touches the LM8LUU (0.000) with the split still open 0.40 (need 0.3)
+  [PASS] 22 earth points: M5x6 - 0.8 ring - 0.6 washer = 4.60..4.60 mm into the 6 mm slot
+  [PASS] PSU M4x8 with 0.8 mm washers enter the case 2.20 mm (Mean Well limit 3.0)
+4b3. PSU terminal barrier, inlet cover, bed relay
+  [PASS] PSU terminals: 9 screws, pitch 9.50 mm, screw 1 at Y 38.1, screw 9 at Y 114.1
+  [PASS] mains barrier wall Y 60.35..63.35, centred between FG (Y 57.1) and -V (Y 66.6), +0.000 mm off
+  [PASS] IEC inlet: 5 tabs (L, N, PE, 2 x switch), 9.3 mm to the closed cover behind them (need 8)
+  [PASS] bed_relay_40a to the Z belt: 28.00 (need 5)
+  [PASS] bed_relay_40a to the bed on its bumpers: 46.5 (bed_frame_rear_bar, need 10)
+  [PASS] bed_relay_socket to the Z belt: 34.66 (need 5)
+  [PASS] bed_relay_socket to the bed on its bumpers: 32.0 (bed_frame_rear_bar, need 10)
+  [PASS] bed_relay_mount to the Z belt: 5.50 (need 5)
+  [PASS] bed_relay_mount to the bed on its bumpers: 26.1 (bed_frame_rear_bar, need 10)
+  [PASS] Bed relay to MOSFET module and mount: 3.81 (need 2)
+  [PASS] Bed relay to spool holder: 2.00 (need 1.5)
+  [PASS] bed relay lies on its plate (0.000) and its rails stop it from turning on the tab screw (3 deg bites 180 mm3)
+4b4. Yoke cap screws (M3x20 into M3x5x4 inserts)
+  [PASS] cap screw 1: insert at c 3.00..7.00 (shoulder 3.00), M3x20 tip at 7.00: 4.00 mm engaged of 4.0
+  [PASS] cap screw 1: 13.0 mm of solid plastic under the head (need 4.0), head seat at c -13.00
+  [PASS] cap screw 2: insert at c 3.00..7.00 (shoulder 3.00), M3x20 tip at 7.00: 4.00 mm engaged of 4.0
+  [PASS] cap screw 2: 13.0 mm of solid plastic under the head (need 4.0), head seat at c -13.00
+  [PASS] cap screw 3: insert at c 3.00..7.00 (shoulder 3.00), M3x20 tip at 7.00: 4.00 mm engaged of 4.0
+  [PASS] cap screw 3: 13.0 mm of solid plastic under the head (need 4.0), head seat at c -13.00
+  [PASS] cap screw 4: insert at c 3.00..7.00 (shoulder 3.00), M3x20 tip at 7.00: 4.00 mm engaged of 4.0
+  [PASS] cap screw 4: 13.0 mm of solid plastic under the head (need 4.0), head seat at c -13.00
+4c. Spool holder
+  [PASS] spool pushed against the shoulder: 12.50 from the fascia plane, 16.08 to the nearest frame part (need 12)
+  [PASS] end lip 50 mm passes the 55 mm bore and stands 6 mm above the mandrel
+  [PASS] lifted 8.5 mm, the spool slides off over the lip: worst overlap 0.0000 mm3
+  [PASS] Spool to PTFE guide: 217.62 (need 20)
+5. Alignment with params
+  [PASS] Belt pitch length 1309.995 vs 1310
+  [PASS] M3_bed_screw_* on BED_HOLES_REL, max error 0.0000
+  [PASS] bed_corner_tab_* on BED_HOLES_REL, max error 0.0000
+  [PASS] bed_spacer_silicone_* on BED_HOLES_REL, max error 0.0000
+  [PASS] Bed surface at Z=427.000 for z_print=0; H-frame underside 386.2
+  [PASS] Bed surface at Z=367.000 for z_print=60; H-frame underside 326.2
+  [PASS] Bed surface at Z=277.000 for z_print=150; H-frame underside 236.2
+  [PASS] Bed surface at Z=127.000 for z_print=300; H-frame underside 86.2
+  [PASS] Bed surface at Z=126.000 for z_print=301; H-frame underside 85.2
+6. Exports
+  [PASS] P300_CoreXY_Frame.step: 210 solids re-imported, 210 expected
+  [PASS] P300_CoreXY_Z_Stage.step: 134 solids re-imported, 134 expected
+  [PASS] corner_bracket_lower.stl x4: watertight=True, 87.0 x 87.0 x 95.0 mm, 76.6 cm3
+  [PASS] corner_bracket_upper.stl x4: watertight=True, 87.0 x 87.0 x 95.0 mm, 84.1 cm3
+  [PASS] corner_fascia.stl x4: watertight=True, 27.0 x 27.0 x 249.4 mm, 66.3 cm3
+  [PASS] corner_fascia_accent.stl x4: watertight=True, 225.0 x 4.7 x 1.7 mm, 1.8 cm3
+  [PASS] foot_tpu.stl x4: watertight=True, 50.0 x 50.0 x 15.0 mm, 23.9 cm3
+  [PASS] front_top_bezel.stl x1: watertight=True, 299.0 x 56.0 x 16.0 mm, 67.7 cm3 (diagonal on a 256 mm bed)
+  [PASS] front_bezel_accent.stl x1: watertight=True, 283.6 x 2.9 x 1.7 mm, 1.4 cm3 (diagonal on a 256 mm bed)
+  [PASS] front_logo_badge.stl x1: watertight=True, 52.0 x 15.9 x 1.6 mm, 0.7 cm3
+  [PASS] crossmember_cleat_right.stl x1: watertight=True, 23.5 x 32.0 x 19.5 mm, 6.6 cm3
+  [PASS] crossmember_cleat_left.stl x1: watertight=True, 23.5 x 32.0 x 19.5 mm, 6.6 cm3
+  [PASS] electronics_tray.stl x1: watertight=True, 211.5 x 145.0 x 20.0 mm, 99.7 cm3
+  [PASS] electronics_tray_mcu.stl x1: watertight=True, 115.0 x 75.0 x 5.0 mm, 16.0 cm3
+  [PASS] mcu_fan_bracket.stl x1: watertight=True, 114.2 x 13.5 x 34.4 mm, 7.4 cm3
+  [PASS] iec_inlet_mount.stl x1: watertight=True, 74.0 x 57.0 x 36.0 mm, 40.5 cm3
+  [PASS] iec_inlet_cover.stl x1: watertight=True, 74.0 x 56.7 x 23.0 mm, 25.5 cm3
+  [PASS] psu_terminal_cover.stl x1: watertight=True, 33.0 x 118.0 x 51.2 mm, 54.9 cm3
+  [PASS] umbilical_mast_clamp.stl x1: watertight=True, 105.0 x 22.0 x 50.0 mm, 19.7 cm3
+  [PASS] mosfet_mount.stl x1: watertight=True, 108.0 x 57.0 x 11.0 mm, 30.3 cm3
+  [PASS] bed_relay_mount.stl x1: watertight=True, 58.0 x 55.9 x 19.0 mm, 18.6 cm3
+  [PASS] spool_holder_bambu.stl x1: watertight=True, 161.0 x 226.5 x 123.0 mm, 280.5 cm3
+  [PASS] ptfe_guide_bracket.stl x1: watertight=True, 65.5 x 90.0 x 26.0 mm, 17.8 cm3
+  [PASS] z_lower_mount_fl.stl x1: watertight=True, 65.0 x 74.0 x 30.7 mm, 54.8 cm3
+  [PASS] z_lower_mount_fr.stl x1: watertight=True, 65.0 x 74.0 x 30.7 mm, 54.8 cm3
+  [PASS] z_lower_mount_rear.stl x1: watertight=True, 73.0 x 96.0 x 30.7 mm, 68.0 cm3
+  [PASS] z_upper_clamp_front.stl x2: watertight=True, 65.0 x 50.0 x 12.0 mm, 26.0 cm3
+  [PASS] z_upper_clamp_rear.stl x1: watertight=True, 52.0 x 98.0 x 12.0 mm, 32.8 cm3
+  [PASS] z_motor_mount.stl x1: watertight=True, 100.0 x 102.0 x 15.0 mm, 31.7 cm3
+  [PASS] bed_yoke_front.stl x1: watertight=True, 47.0 x 65.2 x 67.0 mm, 54.1 cm3
+  [PASS] bed_yoke_front_mirrored.stl x1: watertight=True, 47.0 x 65.2 x 67.0 mm, 54.1 cm3
+  [PASS] bed_yoke_rear.stl x1: watertight=True, 77.9 x 54.0 x 122.0 mm, 121.2 cm3
+  [PASS] bed_yoke_cap.stl x3: watertight=True, 45.0 x 30.4 x 12.9 mm, 10.6 cm3
+  [PASS] bed_spine_gusset.stl x1: watertight=True, 66.0 x 59.5 x 6.0 mm, 14.8 cm3
+  [PASS] bed_cable_clamp.stl x2: watertight=True, 34.0 x 18.0 x 9.0 mm, 3.5 cm3
+  [PASS] bed_cutoff_clamp.stl x1: watertight=True, 42.5 x 10.0 x 20.0 mm, 4.9 cm3
+  [PASS] bed_corner_tab.stl x4: watertight=True, 26.0 x 10.4 x 4.7 mm, 0.9 cm3
+  [PASS] nut_float_ring.stl x3: watertight=True, 23.0 x 23.0 x 2.0 mm, 0.6 cm3
+
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,1285 @@
+{
+ "checks": [
+  {
+   "name": "self-test: 1 mm overlap of two 10 mm cubes",
+   "pass": true,
+   "detail": "100.000 mm3"
+  },
+  {
+   "name": "parts",
+   "pass": true,
+   "detail": "Frame 198, Spool 13, Z_Stage 134, XY_Gantry 101, Toolhead 71; 517 valid single solids, names unique"
+  },
+  {
+   "name": "interference [nominal print centre]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1305 with overlapping boxes (0 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed top, front left]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1385 with overlapping boxes (687 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed top, front right]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1373 with overlapping boxes (988 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed top, rear left]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1374 with overlapping boxes (874 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed top, rear right]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1359 with overlapping boxes (986 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed bottom, centre]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1312 with overlapping boxes (980 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [Y max home, X min]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1392 with overlapping boxes (687 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [Y max home, X max]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1376 with overlapping boxes (998 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [X min on bumper]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1349 with overlapping boxes (964 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [X max on bumper]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1338 with overlapping boxes (964 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [bed on Z bumpers]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1312 with overlapping boxes (980 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "interference [probe pick-up at dock]",
+   "pass": true,
+   "detail": "517 parts, 133386 pairs, 1351 with overlapping boxes (863 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+  },
+  {
+   "name": "spool, holder and guide to anything that moves, all poses",
+   "pass": true,
+   "detail": "5.25 mm: ptfe_guide_bracket x y_rail_right [nominal print centre] (need 5)"
+  },
+  {
+   "name": "nothing floats",
+   "pass": true,
+   "detail": "517 parts joined through contacts under 0.3 mm; rotors running clear inside their housings: ['blower_5015_impeller', 'fan_3010_rotor']; loose groups: []"
+  },
+  {
+   "name": "PTFE tube bend radius",
+   "pass": true,
+   "detail": "tightest 53 mm [bed top, front left], one 670 mm free length in all poses (need 40)"
+  },
+  {
+   "name": "P300_CoreXY_Full_Assembly.step re-import",
+   "pass": true,
+   "detail": "517 solids (expected 517), all valid=True, volume 7852.3 vs 7852.3 cm3, size 573.0 x 498.0 x 746.9 mm (model 573.0 x 498.0 x 746.9)"
+  },
+  {
+   "name": "STL files",
+   "pass": true,
+   "detail": "58 files watertight, single body, flat on Z=0; failing: []"
+  }
+ ],
+ "poses": {
+  "nominal print centre": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1305,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed top, front left": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1385,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed top, front right": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1373,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed top, rear left": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1374,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed top, rear right": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1359,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed bottom, centre": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1312,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "Y max home, X min": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1392,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "Y max home, X max": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1376,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "X min on bumper": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1349,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "X max on bumper": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1338,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "bed on Z bumpers": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1312,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  },
+  "probe pick-up at dock": {
+   "parts": 517,
+   "pairs": 133386,
+   "candidates": 1351,
+   "clashes": [],
+   "intended_mesh_contacts": [
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_1_2",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_1",
+     4.34
+    ],
+    [
+     "mcu_fan_bracket",
+     "M2p5_mcu_fan_2_2",
+     4.34
+    ],
+    [
+     "drive_pulley_a",
+     "belt_a_upper",
+     41.42
+    ],
+    [
+     "drive_pulley_b",
+     "belt_b_lower",
+     41.42
+    ],
+    [
+     "front_idler_left_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "front_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "front_idler_right_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_left_lower",
+     "belt_b_lower",
+     24.13
+    ],
+    [
+     "xy_idler_right_upper",
+     "belt_a_upper",
+     24.13
+    ],
+    [
+     "belt_a_upper",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "belt_b_lower",
+     "toolhead_backplate",
+     17.47
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_0",
+     8.67
+    ],
+    [
+     "toolhead_backplate",
+     "m2p5_fan_1",
+     8.67
+    ],
+    [
+     "gear_drive_37t",
+     "gear_compound",
+     3.93
+    ],
+    [
+     "gear_compound",
+     "gear_motor_pinion",
+     0.94
+    ]
+   ]
+  }
+ },
+ "ptfe_tube_cut_length_mm": 717,
+ "size_mm": [
+  573.0,
+  498.0,
+  746.9
+ ],
+ "passed": 19,
+ "total": 19
+}

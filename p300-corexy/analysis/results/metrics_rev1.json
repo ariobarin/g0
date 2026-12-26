@@ -1,0 +1,1668 @@
+{
+  "fea_structural": {
+    "verification": {
+      "cantilever_error_pct": 1.9695e-11,
+      "ss_mode_error_pct": 0.0033782
+    },
+    "joint_stiffness_nmm_per_rad": {
+      "bare": 1177000.0,
+      "gusset": 6747700.0
+    },
+    "x_beam": {
+      "EI_vertical_nmm2": 685990000.0,
+      "EI_lateral_nmm2": 1220300000.0,
+      "rail_slip_gamma": 0.27642,
+      "GJ_nmm2": 100260000.0,
+      "GJ_extrusion_only": 18200000.0
+    },
+    "mesh": {
+      "nodes": 347,
+      "beam_elements": 350,
+      "free_dof": 2048,
+      "belt_segment_lengths_mm": [
+        396.0,
+        1152.0,
+        396.0,
+        1152.0
+      ],
+      "model_mass_kg": 12.011
+    },
+    "lc1": {
+      "preload": {
+        "max_frame_disp_mm": 0.087262,
+        "corner_sway_mm": 0.019975,
+        "tool_disp_mm": 0.04194,
+        "extrusion_vm_mpa": 7.0957,
+        "ab_mount_vm_mpa": 4.3581,
+        "idler_mount_vm_mpa": 2.8312,
+        "xy_joint_vm_mpa": 0.55349,
+        "z_clamp_vm_mpa": 0.23983,
+        "bed_bracket_vm_mpa": 0.024168
+      },
+      "accel": {
+        "max_frame_disp_mm": 0.047391,
+        "corner_sway_mm": 0.04691,
+        "tool_disp_mm": 0.16033,
+        "extrusion_vm_mpa": 0.96349,
+        "ab_mount_vm_mpa": 0.13554,
+        "idler_mount_vm_mpa": 0.067167,
+        "xy_joint_vm_mpa": 0.058356,
+        "z_clamp_vm_mpa": 0.042025,
+        "bed_bracket_vm_mpa": 0.012396
+      },
+      "combined": {
+        "max_frame_disp_mm": 0.12221,
+        "corner_sway_mm": 0.062917,
+        "tool_disp_mm": 0.13877,
+        "extrusion_vm_mpa": 7.1569,
+        "ab_mount_vm_mpa": 4.493,
+        "idler_mount_vm_mpa": 2.7642,
+        "xy_joint_vm_mpa": 0.56241,
+        "z_clamp_vm_mpa": 0.23969,
+        "bed_bracket_vm_mpa": 0.032885
+      },
+      "combined_daf2": {
+        "max_frame_disp_mm": 0.16192,
+        "corner_sway_mm": 0.1063,
+        "tool_disp_mm": 0.29693,
+        "extrusion_vm_mpa": 7.2204,
+        "ab_mount_vm_mpa": 4.6279,
+        "idler_mount_vm_mpa": 2.6972,
+        "xy_joint_vm_mpa": 0.58949,
+        "z_clamp_vm_mpa": 0.24858,
+        "bed_bracket_vm_mpa": 0.042888
+      },
+      "tool_force_n": [
+        2.8341,
+        8.1621
+      ]
+    },
+    "lc2": {
+      "beam_gravity": -0.017342,
+      "beam_15N": -0.036234,
+      "beam_total": -0.053576,
+      "beam_total_abs": -0.068756,
+      "nozzle_gravity": -0.035042,
+      "nozzle_15N": -0.10392,
+      "extrusion_vm_mpa": 2.2865,
+      "xy_joint_vm_mpa": 0.30378,
+      "traverse_sag_gravity": -0.010235,
+      "traverse_sag_total": -0.036541,
+      "no_rail_beam_total": -0.066343,
+      "no_rail_nozzle_total": -0.2586,
+      "beam_net_print": 0.018893,
+      "nozzle_net_print": 0.068882,
+      "limit_mm": 0.05,
+      "beam_total_pass": false,
+      "beam_net_pass": true
+    },
+    "lc3": {
+      "bare angle brackets": {
+        "sway_x_mm": 0.40883,
+        "stiffness_x_n_per_mm": 122.3,
+        "vm_x_mpa": 5.4292,
+        "sway_y_mm": 0.39611,
+        "stiffness_y_n_per_mm": 126.23,
+        "vm_y_mpa": 5.4042
+      },
+      "printed gussets": {
+        "sway_x_mm": 0.29381,
+        "stiffness_x_n_per_mm": 170.18,
+        "vm_x_mpa": 4.7917,
+        "sway_y_mm": 0.26892,
+        "stiffness_y_n_per_mm": 185.93,
+        "vm_y_mpa": 4.4664
+      },
+      "gussets + 3 panels": {
+        "sway_x_mm": 0.13537,
+        "stiffness_x_n_per_mm": 369.35,
+        "vm_x_mpa": 2.8038,
+        "sway_y_mm": 0.028934,
+        "stiffness_y_n_per_mm": 1728.1,
+        "vm_y_mpa": 2.496
+      }
+    },
+    "lc4": {
+      "frame_sag_mm": -0.14503,
+      "station_settle_mm": -0.10692,
+      "hframe_relative_sag_mm": -0.08939,
+      "plate_centre_mm": -0.30967,
+      "plate_flatness_pv_mm": 0.16313,
+      "gravity_tilt_mm_per_m": 0.3413,
+      "extrusion_vm_mpa": 1.474,
+      "bed_bracket_vm_mpa": 0.16477,
+      "probe_centre_deflection_mm": 0.18752,
+      "probe_centre_tilt_mm_per_m": 0.10799,
+      "probe_centre_hframe_mm": 0.044962,
+      "probe_corner_deflection_mm": 0.76704,
+      "probe_corner_tilt_mm_per_m": 1.7394,
+      "probe_corner_hframe_mm": 0.29452,
+      "spacer_axial_stiffness_n_per_mm": 47.124
+    },
+    "modal": {
+      "base": {
+        "beam_elements": 350,
+        "freq_hz": [
+          24.086,
+          24.381,
+          31.541,
+          37.017,
+          38.416,
+          40.897
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Gantry + bed sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.28,
+            "gantry": 0.17,
+            "bed": 0.42,
+            "tool": 0.1
+          },
+          {
+            "frame": 0.33,
+            "gantry": 0.09,
+            "bed": 0.49,
+            "tool": 0.06
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.45,
+            "bed": 0.47
+          },
+          {
+            "frame": 0.15,
+            "bed": 0.81
+          },
+          {
+            "gantry": 0.37,
+            "bed": 0.32,
+            "tool": 0.27
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 56.5,
+          "y": 40.8
+        },
+        "peak_gain": {
+          "x": 5.1257,
+          "y": 5.8737
+        }
+      },
+      "panels": {
+        "beam_elements": 350,
+        "freq_hz": [
+          31.355,
+          32.499,
+          37.893,
+          38.381,
+          43.064,
+          50.784
+        ],
+        "mode": [
+          "Bed bounce, Z",
+          "Bed on rods, X",
+          "Gantry + toolhead sway, Y",
+          "Bed bounce, Z",
+          "Bed on rods, Y",
+          "Bed on rods, Y"
+        ],
+        "ke_share": [
+          {
+            "bed": 0.94
+          },
+          {
+            "frame": 0.22,
+            "bed": 0.67
+          },
+          {
+            "gantry": 0.52,
+            "bed": 0.09,
+            "tool": 0.37
+          },
+          {
+            "bed": 0.9
+          },
+          {
+            "bed": 0.9
+          },
+          {
+            "bed": 0.94
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 61.7,
+          "y": 37.8
+        },
+        "peak_gain": {
+          "x": 7.3451,
+          "y": 8.6355
+        }
+      },
+      "bare": {
+        "beam_elements": 350,
+        "freq_hz": [
+          20.658,
+          21.12,
+          31.111,
+          31.845,
+          38.084,
+          40.646
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Frame + bed sway, X",
+          "Bed bounce, Z",
+          "Gantry + bed sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.32,
+            "gantry": 0.15,
+            "bed": 0.42,
+            "tool": 0.09
+          },
+          {
+            "frame": 0.36,
+            "gantry": 0.09,
+            "bed": 0.45,
+            "tool": 0.06
+          },
+          {
+            "frame": 0.14,
+            "bed": 0.83
+          },
+          {
+            "frame": 0.48,
+            "bed": 0.44
+          },
+          {
+            "bed": 0.96
+          },
+          {
+            "gantry": 0.39,
+            "bed": 0.3,
+            "tool": 0.29
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 55.7,
+          "y": 40.5
+        },
+        "peak_gain": {
+          "x": 4.8076,
+          "y": 6.1779
+        }
+      },
+      "pinned_feet": {
+        "beam_elements": 350,
+        "freq_hz": [
+          19.823,
+          19.985,
+          29.729,
+          31.593,
+          38.069,
+          40.758
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Frame sway, X",
+          "Bed bounce, Z",
+          "Bed bounce, Z",
+          "Gantry + toolhead sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.34,
+            "gantry": 0.14,
+            "bed": 0.42,
+            "tool": 0.08
+          },
+          {
+            "frame": 0.37,
+            "gantry": 0.1,
+            "bed": 0.43,
+            "tool": 0.07
+          },
+          {
+            "frame": 0.62,
+            "gantry": 0.06,
+            "bed": 0.29
+          },
+          {
+            "bed": 0.96
+          },
+          {
+            "bed": 0.97
+          },
+          {
+            "gantry": 0.39,
+            "bed": 0.29,
+            "tool": 0.29
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 56.0,
+          "y": 40.6
+        },
+        "peak_gain": {
+          "x": 4.8069,
+          "y": 6.279
+        }
+      },
+      "rubber_feet": {
+        "beam_elements": 350,
+        "freq_hz": [
+          12.104,
+          12.275,
+          21.312,
+          26.214,
+          35.389,
+          37.234
+        ],
+        "mode": [
+          "Frame + bed sway, X",
+          "Frame + bed sway, Y",
+          "Frame sway, X",
+          "Bed bounce, Z",
+          "Bed on rods, X",
+          "Frame sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.44,
+            "gantry": 0.09,
+            "bed": 0.38,
+            "tool": 0.06
+          },
+          {
+            "frame": 0.43,
+            "gantry": 0.11,
+            "bed": 0.37,
+            "tool": 0.06
+          },
+          {
+            "frame": 0.71,
+            "bed": 0.21
+          },
+          {
+            "frame": 0.2,
+            "bed": 0.75
+          },
+          {
+            "frame": 0.35,
+            "bed": 0.61
+          },
+          {
+            "frame": 0.64,
+            "gantry": 0.15,
+            "bed": 0.07,
+            "tool": 0.11
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 69.6,
+          "y": 40.9
+        },
+        "peak_gain": {
+          "x": 4.612,
+          "y": 4.6348
+        }
+      },
+      "joint_x0.5": {
+        "beam_elements": 350,
+        "freq_hz": [
+          22.838,
+          23.241,
+          31.435,
+          35.212,
+          38.199,
+          40.806
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Frame + bed sway, X",
+          "Bed bounce, Z",
+          "Gantry + bed sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.29,
+            "gantry": 0.16,
+            "bed": 0.42,
+            "tool": 0.1
+          },
+          {
+            "frame": 0.34,
+            "gantry": 0.09,
+            "bed": 0.47,
+            "tool": 0.06
+          },
+          {
+            "bed": 0.98
+          },
+          {
+            "frame": 0.57,
+            "gantry": 0.06,
+            "bed": 0.34
+          },
+          {
+            "bed": 0.94
+          },
+          {
+            "gantry": 0.38,
+            "bed": 0.31,
+            "tool": 0.28
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 56.2,
+          "y": 40.7
+        },
+        "peak_gain": {
+          "x": 5.0016,
+          "y": 5.9985
+        }
+      },
+      "joint_x2": {
+        "beam_elements": 350,
+        "freq_hz": [
+          24.996,
+          25.191,
+          31.614,
+          37.805,
+          39.093,
+          40.969
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed bounce, Z",
+          "Bed + frame sway, Z",
+          "Gantry + bed sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.27,
+            "gantry": 0.17,
+            "bed": 0.43,
+            "tool": 0.11
+          },
+          {
+            "frame": 0.32,
+            "gantry": 0.09,
+            "bed": 0.49,
+            "tool": 0.07
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.15,
+            "bed": 0.81
+          },
+          {
+            "frame": 0.43,
+            "gantry": 0.05,
+            "bed": 0.48
+          },
+          {
+            "gantry": 0.36,
+            "bed": 0.33,
+            "tool": 0.27
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 56.7,
+          "y": 40.8
+        },
+        "peak_gain": {
+          "x": 5.2221,
+          "y": 5.7658
+        }
+      },
+      "belt_low": {
+        "beam_elements": 350,
+        "freq_hz": [
+          23.358,
+          24.318,
+          31.539,
+          35.436,
+          36.996,
+          38.398
+        ],
+        "mode": [
+          "Bed + gantry sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed + gantry sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.23,
+            "gantry": 0.26,
+            "bed": 0.34,
+            "tool": 0.15
+          },
+          {
+            "frame": 0.33,
+            "gantry": 0.09,
+            "bed": 0.48,
+            "tool": 0.07
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.08,
+            "gantry": 0.34,
+            "bed": 0.34,
+            "tool": 0.23
+          },
+          {
+            "frame": 0.45,
+            "gantry": 0.05,
+            "bed": 0.47
+          },
+          {
+            "frame": 0.15,
+            "bed": 0.81
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 50.9,
+          "y": 35.4
+        },
+        "peak_gain": {
+          "x": 7.5248,
+          "y": 5.3842
+        }
+      },
+      "belt_high": {
+        "beam_elements": 350,
+        "freq_hz": [
+          24.328,
+          24.436,
+          31.542,
+          37.031,
+          38.427,
+          44.355
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed + gantry sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.3,
+            "gantry": 0.12,
+            "bed": 0.47,
+            "tool": 0.08
+          },
+          {
+            "frame": 0.32,
+            "gantry": 0.11,
+            "bed": 0.47,
+            "tool": 0.07
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.45,
+            "bed": 0.47
+          },
+          {
+            "frame": 0.15,
+            "bed": 0.81
+          },
+          {
+            "gantry": 0.28,
+            "bed": 0.48,
+            "tool": 0.22
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 74.8,
+          "y": 44.0
+        },
+        "peak_gain": {
+          "x": 5.1257,
+          "y": 4.9661
+        }
+      },
+      "fine_mesh": {
+        "beam_elements": 544,
+        "freq_hz": [
+          24.086,
+          24.381,
+          31.541,
+          37.017,
+          38.416,
+          40.897
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Gantry + bed sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.28,
+            "gantry": 0.17,
+            "bed": 0.42,
+            "tool": 0.1
+          },
+          {
+            "frame": 0.33,
+            "gantry": 0.09,
+            "bed": 0.49,
+            "tool": 0.06
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.45,
+            "bed": 0.47
+          },
+          {
+            "frame": 0.15,
+            "bed": 0.81
+          },
+          {
+            "gantry": 0.37,
+            "bed": 0.32,
+            "tool": 0.27
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 56.5,
+          "y": 40.8
+        },
+        "peak_gain": {
+          "x": 5.1257,
+          "y": 5.8737
+        }
+      },
+      "nozzle_front": {
+        "beam_elements": 354,
+        "freq_hz": [
+          23.871,
+          24.413,
+          31.528,
+          35.787,
+          38.488,
+          38.757
+        ],
+        "mode": [
+          "Bed + frame sway, Y",
+          "Bed + frame sway, X",
+          "Bed bounce, Z",
+          "Frame + bed sway, X",
+          "Bed on rods, Y",
+          "Bed + gantry sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.26,
+            "gantry": 0.2,
+            "bed": 0.4,
+            "tool": 0.12
+          },
+          {
+            "frame": 0.32,
+            "gantry": 0.09,
+            "bed": 0.49,
+            "tool": 0.07
+          },
+          {
+            "bed": 0.98
+          },
+          {
+            "frame": 0.47,
+            "gantry": 0.07,
+            "bed": 0.39
+          },
+          {
+            "frame": 0.08,
+            "gantry": 0.06,
+            "bed": 0.79
+          },
+          {
+            "frame": 0.06,
+            "gantry": 0.31,
+            "bed": 0.39,
+            "tool": 0.23
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 58.5,
+          "y": 38.6
+        },
+        "peak_gain": {
+          "x": 6.4024,
+          "y": 5.8236
+        }
+      },
+      "nozzle_rear": {
+        "beam_elements": 350,
+        "freq_hz": [
+          24.27,
+          24.365,
+          31.555,
+          36.363,
+          38.11,
+          44.58
+        ],
+        "mode": [
+          "Bed + frame sway, X",
+          "Bed + frame sway, Y",
+          "Bed bounce, Z",
+          "Frame + bed sway, X",
+          "Bed bounce, Z",
+          "Bed + gantry sway, Y"
+        ],
+        "ke_share": [
+          {
+            "frame": 0.33,
+            "gantry": 0.1,
+            "bed": 0.47,
+            "tool": 0.07
+          },
+          {
+            "frame": 0.3,
+            "gantry": 0.14,
+            "bed": 0.45,
+            "tool": 0.09
+          },
+          {
+            "bed": 0.99
+          },
+          {
+            "frame": 0.53,
+            "gantry": 0.09,
+            "bed": 0.33
+          },
+          {
+            "bed": 0.96
+          },
+          {
+            "gantry": 0.26,
+            "bed": 0.51,
+            "tool": 0.21
+          }
+        ],
+        "shaper_peak_hz": {
+          "x": 72.6,
+          "y": 44.2
+        },
+        "peak_gain": {
+          "x": 4.018,
+          "y": 4.7396
+        }
+      }
+    },
+    "shaper_max_accel_mm_s2": {
+      "base": {
+        "x": {
+          "zv": 12441.0,
+          "mzv": 9404.1,
+          "ei": 5813.0
+        },
+        "y": {
+          "zv": 6487.3,
+          "mzv": 4903.9,
+          "ei": 3031.3
+        }
+      },
+      "panels": {
+        "x": {
+          "zv": 14836.0,
+          "mzv": 11215.0,
+          "ei": 6932.3
+        },
+        "y": {
+          "zv": 5508.1,
+          "mzv": 4209.3,
+          "ei": 2601.9
+        }
+      }
+    },
+    "safety": {
+      "extrusion_peak_vm_mpa": 7.2204,
+      "extrusion_fos_yield": 20.082,
+      "ab_mount": {
+        "sustained_vm_mpa": 4.3581,
+        "peak_vm_mpa": 4.6279,
+        "Kt": 2.5,
+        "fos_creep": 0.91783,
+        "fos_peak_in_layer": 3.4573,
+        "fos_peak_across_layers": 1.7287
+      },
+      "xy_joint": {
+        "sustained_vm_mpa": 0.55349,
+        "peak_vm_mpa": 0.89327,
+        "Kt": 2.5,
+        "fos_creep": 7.2268,
+        "fos_peak_in_layer": 17.912,
+        "fos_peak_across_layers": 8.9559
+      },
+      "idler_mount": {
+        "sustained_vm_mpa": 2.8312,
+        "peak_vm_mpa": 2.6972,
+        "Kt": 2.5,
+        "fos_creep": 1.4128,
+        "fos_peak_in_layer": 5.9321,
+        "fos_peak_across_layers": 2.9661
+      },
+      "ab_mount_8mm_plate": {
+        "sustained_vm_mpa": 2.8991,
+        "fos_creep": 1.3797
+      }
+    },
+    "masses_kg": {
+      "toolhead": 0.4008,
+      "gantry_excl_toolhead": 0.7535,
+      "moving_y": 1.1543
+    }
+  },
+  "motion_dynamics": {
+    "corexy": {
+      "moving_x_kg": 0.4008,
+      "moving_y_kg": 1.1543,
+      "brief_moving_y_kg": 0.85,
+      "gantry_parts_g": {
+        "2020 X beam": 196.0,
+        "MGN12 X rail (350 mm)": 227.5,
+        "2x Y carriages": 108.0,
+        "2x XY joints": 190.0,
+        "4x idlers": 32
+      },
+      "rotor_equiv_mass_kg_each": 0.13625,
+      "run_current_a_peak": 1.5,
+      "low_speed_pullout_nm": 0.28198,
+      "table": {
+        "200": {
+          "motor_rpm_x": 300.01,
+          "torque_nm": 0.27884,
+          "torque_diag_nm": 0.27754,
+          "a_x": 80800.0,
+          "a_y": 38129.0,
+          "a_diag": 35336.0,
+          "a_y_at_850g": 48466.0
+        },
+        "300": {
+          "motor_rpm_x": 450.01,
+          "torque_nm": 0.27727,
+          "torque_diag_nm": 0.27341,
+          "a_x": 80312.0,
+          "a_y": 37899.0,
+          "a_diag": 34753.0,
+          "a_y_at_850g": 48173.0
+        },
+        "500": {
+          "motor_rpm_x": 750.02,
+          "torque_nm": 0.25045,
+          "torque_diag_nm": 0.17656,
+          "a_x": 71967.0,
+          "a_y": 33961.0,
+          "a_diag": 21093.0,
+          "a_y_at_850g": 43167.0
+        }
+      },
+      "max_diag_speed_at_8000": 862.0
+    },
+    "belt_stretch": {
+      "accel": 8000.0,
+      "segment_mm": [
+        396.0,
+        1152.0
+      ],
+      "nominal": {
+        "k_belt_n_per_mm": 41.001,
+        "x": {
+          "force_n": 3.2064,
+          "belt_stretch_um": 39.102,
+          "with_motor_lag_um": 43.477,
+          "ringing_first_peak_um": 86.954,
+          "short_run_alone_FL_over_EA_um": 52.543
+        },
+        "y": {
+          "force_n": 9.2344,
+          "belt_stretch_um": 112.61,
+          "with_motor_lag_um": 125.21,
+          "ringing_first_peak_um": 250.43,
+          "short_run_alone_FL_over_EA_um": 151.32
+        }
+      },
+      "soft": {
+        "k_belt_n_per_mm": 25.789,
+        "x": {
+          "force_n": 3.2064,
+          "belt_stretch_um": 62.166,
+          "with_motor_lag_um": 66.541,
+          "ringing_first_peak_um": 133.08,
+          "short_run_alone_FL_over_EA_um": 83.535
+        },
+        "y": {
+          "force_n": 9.2344,
+          "belt_stretch_um": 179.04,
+          "with_motor_lag_um": 191.64,
+          "ringing_first_peak_um": 383.28,
+          "short_run_alone_FL_over_EA_um": 240.58
+        }
+      },
+      "stiff": {
+        "k_belt_n_per_mm": 56.668,
+        "x": {
+          "force_n": 3.2064,
+          "belt_stretch_um": 28.291,
+          "with_motor_lag_um": 32.666,
+          "ringing_first_peak_um": 65.333,
+          "short_run_alone_FL_over_EA_um": 38.016
+        },
+        "y": {
+          "force_n": 9.2344,
+          "belt_stretch_um": 81.478,
+          "with_motor_lag_um": 94.079,
+          "ringing_first_peak_um": 188.16,
+          "short_run_alone_FL_over_EA_um": 109.49
+        }
+      },
+      "span_tension_min_max_n": [
+        41.564,
+        48.436
+      ],
+      "accel_at_slack_mm_s2": 104770.0
+    },
+    "z_axis": {
+      "load_n": 34.323,
+      "screws": {
+        "2.0": {
+          "lead": 2.0,
+          "pitch_diameter": 7.0,
+          "lead_angle_deg": 5.1965,
+          "lead_angle_on_major_dia_deg": 4.5499,
+          "mu_crit_square_thread": 0.090946,
+          "mu_crit": 0.087847,
+          "mu_crit_on_major_dia": 0.079577
+        },
+        "4.0": {
+          "lead": 4.0,
+          "pitch_diameter": 7.0,
+          "lead_angle_deg": 10.309,
+          "lead_angle_on_major_dia_deg": 9.0431,
+          "mu_crit_square_thread": 0.18189,
+          "mu_crit": 0.17569,
+          "mu_crit_on_major_dia": 0.15915
+        },
+        "8.0": {
+          "lead": 8.0,
+          "pitch_diameter": 7.0,
+          "lead_angle_deg": 19.991,
+          "lead_angle_on_major_dia_deg": 17.657,
+          "mu_crit_square_thread": 0.36378,
+          "mu_crit": 0.35139,
+          "mu_crit_on_major_dia": 0.31831
+        }
+      },
+      "buckling": {
+        "fixed-free (worst)": {
+          "P_cr_n": 142.0,
+          "fos_shared": 12.412,
+          "fos_one_screw": 4.1372
+        },
+        "fixed-guided nut (real)": {
+          "P_cr_n": 1159.2,
+          "fos_shared": 101.32,
+          "fos_one_screw": 33.773
+        }
+      },
+      "power_off": {
+        "TR8x2": {
+          "mu=0.08, full 3.5 kg": {
+            "drive_torque_nmm": 0.9686,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.08, no print 2.5 kg": {
+            "drive_torque_nmm": 0.69186,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.10, full 3.5 kg": {
+            "drive_torque_nmm": -1.4974,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.10, no print 2.5 kg": {
+            "drive_torque_nmm": -1.0696,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.15, full 3.5 kg": {
+            "drive_torque_nmm": -7.6223,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.15, no print 2.5 kg": {
+            "drive_torque_nmm": -5.4445,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.20, full 3.5 kg": {
+            "drive_torque_nmm": -13.691,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.20, no print 2.5 kg": {
+            "drive_torque_nmm": -9.779,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          }
+        },
+        "TR8x4": {
+          "mu=0.08, full 3.5 kg": {
+            "drive_torque_nmm": 11.725,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.08, no print 2.5 kg": {
+            "drive_torque_nmm": 8.3748,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.10, full 3.5 kg": {
+            "drive_torque_nmm": 9.24,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.10, no print 2.5 kg": {
+            "drive_torque_nmm": 6.6,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.15, full 3.5 kg": {
+            "drive_torque_nmm": 3.1077,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.15, no print 2.5 kg": {
+            "drive_torque_nmm": 2.2198,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.20, full 3.5 kg": {
+            "drive_torque_nmm": -2.9133,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          },
+          "mu=0.20, no print 2.5 kg": {
+            "drive_torque_nmm": -2.0809,
+            "detent_nmm": 22.0,
+            "verdict": "self-locking"
+          }
+        },
+        "TR8x8": {
+          "mu=0.08, full 3.5 kg": {
+            "drive_torque_nmm": 32.765,
+            "detent_nmm": 22.0,
+            "verdict": "DROPS"
+          },
+          "mu=0.08, no print 2.5 kg": {
+            "drive_torque_nmm": 23.404,
+            "detent_nmm": 22.0,
+            "verdict": "DROPS"
+          },
+          "mu=0.10, full 3.5 kg": {
+            "drive_torque_nmm": 30.13,
+            "detent_nmm": 22.0,
+            "verdict": "DROPS"
+          },
+          "mu=0.10, no print 2.5 kg": {
+            "drive_torque_nmm": 21.521,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.15, full 3.5 kg": {
+            "drive_torque_nmm": 23.707,
+            "detent_nmm": 22.0,
+            "verdict": "DROPS"
+          },
+          "mu=0.15, no print 2.5 kg": {
+            "drive_torque_nmm": 16.934,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.20, full 3.5 kg": {
+            "drive_torque_nmm": 17.509,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          },
+          "mu=0.20, no print 2.5 kg": {
+            "drive_torque_nmm": 12.506,
+            "detent_nmm": 22.0,
+            "verdict": "held by detent only"
+          }
+        }
+      },
+      "mu_needed_with_detent_3p5kg": 0.1636,
+      "z_belt": {
+        "teeth_engaged": 5.5081,
+        "lift_force_n": 35.023,
+        "torque_eta30_nmm": 149.96,
+        "torque_mu015_nmm": 68.76,
+        "motor_available_nmm": 280.81,
+        "motor_fos_eta30": 1.8725,
+        "belt_force_eta30_n": 23.557,
+        "per_tooth_eta30_n": 4.2769,
+        "tooth_fos_eta30": 1.1691,
+        "tooth_fos_mu015": 2.5498,
+        "per_tooth_at_motor_stall_n": 8.4697,
+        "stall_tooth_fos": 0.59034,
+        "current_limit_for_tooth_limit_a_peak": 0.88551
+      },
+      "tr8x2_option": {
+        "lift_torque_mu015_nmm": 30.617,
+        "motor_rps_at_15_mm_s": 7.5,
+        "full_steps_per_mm": 100.0,
+        "motor_available_at_15_mm_s_nmm": 277.27,
+        "lock_margin_mu015": 1.7075,
+        "lock_margin_mu010": 1.1383
+      }
+    },
+    "extruder": {
+      "gear_ratio": 9.5765,
+      "rotation_distance_mm": 53.5,
+      "filament_speed_mm_s": 8.315,
+      "motor_rpm": 89.303,
+      "push_force_n": 57.459,
+      "push_force_60pct_current_n": 34.475,
+      "fos_vs_40n": 1.4365,
+      "fos_vs_40n_60pct_current": 0.86188,
+      "filament_stress_at_40n_mpa": 16.63,
+      "software_config_mm_per_motor_rev": 4.5358,
+      "hgx_mm_per_motor_rev": 5.5866,
+      "software_overextrusion_pct": 23.167
+    }
+  },
+  "thermal_power": {
+    "bed_heating": {
+      "bare": {
+        "max_plate_c": 107.0,
+        "PLA 60 \u00b0C": {
+          "plate_time_min": 3.6167,
+          "surface_within_3c_min": 3.6417,
+          "hold_power_w": 80.642
+        },
+        "PETG 80 \u00b0C": {
+          "plate_time_min": 6.7417,
+          "surface_within_3c_min": 6.8917,
+          "hold_power_w": 135.17
+        },
+        "ABS 100 \u00b0C": {
+          "plate_time_min": 13.908,
+          "surface_within_3c_min": 14.917,
+          "hold_power_w": 196.76
+        }
+      },
+      "foam": {
+        "max_plate_c": 123.78,
+        "PLA 60 \u00b0C": {
+          "plate_time_min": 3.55,
+          "surface_within_3c_min": 3.5833,
+          "hold_power_w": 66.801
+        },
+        "PETG 80 \u00b0C": {
+          "plate_time_min": 6.25,
+          "surface_within_3c_min": 6.4083,
+          "hold_power_w": 110.14
+        },
+        "ABS 100 \u00b0C": {
+          "plate_time_min": 10.425,
+          "surface_within_3c_min": 10.917,
+          "hold_power_w": 157.83
+        }
+      },
+      "bare_copper_ptc": {
+        "max_plate_c": 92.423,
+        "PLA 60 \u00b0C": {
+          "plate_time_min": 4.0333,
+          "surface_within_3c_min": 4.0167,
+          "hold_power_w": 80.642
+        },
+        "PETG 80 \u00b0C": {
+          "plate_time_min": 8.7833,
+          "surface_within_3c_min": 8.8667,
+          "hold_power_w": 135.17
+        },
+        "ABS 100 \u00b0C": {
+          "plate_time_min": null,
+          "surface_within_3c_min": null,
+          "hold_power_w": 196.76
+        }
+      },
+      "foam_copper_ptc": {
+        "max_plate_c": 103.61,
+        "PLA 60 \u00b0C": {
+          "plate_time_min": 3.9333,
+          "surface_within_3c_min": 3.9333,
+          "hold_power_w": 66.801
+        },
+        "PETG 80 \u00b0C": {
+          "plate_time_min": 7.6667,
+          "surface_within_3c_min": 7.8,
+          "hold_power_w": 110.14
+        },
+        "ABS 100 \u00b0C": {
+          "plate_time_min": 18.742,
+          "surface_within_3c_min": 20.858,
+          "hold_power_w": 157.83
+        }
+      }
+    },
+    "expansion": {
+      "countersunk_screw_side_force_n": 88.033,
+      "countersunk_screw_bending_mpa": 918.22,
+      "dT_k": 78.0,
+      "growth_310mm": 0.55856,
+      "growth_240mm": 0.43243,
+      "radial_per_hole_mm": 0.30578,
+      "opposite_hole_if_one_fixed_mm": 0.61155,
+      "locked_stress_mpa": 185.29,
+      "buckling_dT_k": 8.3658,
+      "buckled_bow_mm": 6.1279,
+      "spacer_shear_stiffness_n_per_mm": 15.708,
+      "spacer_shear_force_n": 4.8031,
+      "spacer_shear_strain": 0.019111,
+      "plate_stress_from_spacers_mpa": 0.0094342,
+      "clearance_per_side_with_3p4_hole_mm": 0.2,
+      "margin_3p4_hole_mm": -0.10578,
+      "margin_4p0_hole_mm": 0.19422,
+      "min_hole_d_mm": 3.9116,
+      "through_thickness_dT_k": 0.049767,
+      "through_thickness_bow_mm": 0.0092065
+    },
+    "electrical": {
+      "psu_w": 350.4,
+      "peak_w": 318,
+      "peak_a": 13.25,
+      "peak_pct": 90.753,
+      "margin_w": 32.4,
+      "max_psu_ambient_at_peak_c": 54.623,
+      "low_line_90vac_capacity_w": 280.32,
+      "stages_w": {
+        "Everything at once": {
+          "bed": 220,
+          "hotend": 60,
+          "motors": 30,
+          "fans_logic": 8
+        },
+        "Stage 1: bed heating": {
+          "bed": 220,
+          "hotend": 0,
+          "motors": 0,
+          "fans_logic": 8
+        },
+        "Stage 2: hotend heating": {
+          "bed": 66.801,
+          "hotend": 60,
+          "motors": 0,
+          "fans_logic": 8
+        },
+        "Printing PLA, average": {
+          "bed": 66.801,
+          "hotend": 30,
+          "motors": 30,
+          "fans_logic": 8
+        },
+        "Printing ABS, average": {
+          "bed": 157.83,
+          "hotend": 40,
+          "motors": 30,
+          "fans_logic": 8
+        }
+      },
+      "stage_pct": {
+        "Everything at once": 90.753,
+        "Stage 1: bed heating": 65.068,
+        "Stage 2: hotend heating": 38.471,
+        "Printing PLA, average": 38.471,
+        "Printing ABS, average": 67.303
+      },
+      "bed_a": 9.1667,
+      "mosfet_pct": 91.667,
+      "mosfet_margin_a": 0.83333,
+      "bed_r_ohm": 2.6182,
+      "cold_current_if_220w_is_hot_rating_a": 11.955,
+      "power_at_100c_if_220w_is_cold_rating_w": 168.69,
+      "wires": [
+        {
+          "name": "PSU to board",
+          "awg": 14,
+          "parallel": 1,
+          "one_way_m": 0.3,
+          "amps": 13.25,
+          "v_drop": 0.072296,
+          "v_drop_pct": 0.30123,
+          "heat_w": 0.95793,
+          "temp_rise_k": 10.267
+        },
+        {
+          "name": "Bed",
+          "awg": 14,
+          "parallel": 1,
+          "one_way_m": 0.9,
+          "amps": 9.1667,
+          "v_drop": 0.15005,
+          "v_drop_pct": 0.6252,
+          "heat_w": 1.3755,
+          "temp_rise_k": 4.9138
+        },
+        {
+          "name": "Hotend, doubled 22 AWG",
+          "awg": 22,
+          "parallel": 2,
+          "one_way_m": 1.5,
+          "amps": 2.5,
+          "v_drop": 0.21796,
+          "v_drop_pct": 0.90818,
+          "heat_w": 0.54491,
+          "temp_rise_k": 1.1337
+        },
+        {
+          "name": "Hotend, single 22 AWG",
+          "awg": 22,
+          "parallel": 1,
+          "one_way_m": 1.5,
+          "amps": 2.5,
+          "v_drop": 0.43593,
+          "v_drop_pct": 1.8164,
+          "heat_w": 1.0898,
+          "temp_rise_k": 4.5346
+        }
+      ]
+    },
+    "area_m2": 0.0961,
+    "heat_capacity_j_per_k": 1065.9
+  },
+  "tolerance_stackup": {
+    "nozzle_to_upper_clamp": {
+      "nominal_mm": 7.0,
+      "contributors": {
+        "Top 2020 beam height (reference to rail seat)": 0.2,
+        "Y rail + carriage assembly height": 0.04,
+        "XY joint, printed height": 0.2,
+        "X beam 2020 height": 0.2,
+        "Toolhead plate hole position (printed)": 0.2,
+        "Carriage bolt clearance, M3 in 3.4 mm": 0.2,
+        "Hotend length 62.3 mm (clone spread)": 0.5,
+        "Hotend seat in printed clamp": 0.2,
+        "Nozzle swap / seating": 0.3,
+        "Upper clamp height setting on the beam": 0.3,
+        "Upper clamp printed thickness": 0.2,
+        "Gantry sag at the nozzle (FEA LC2)": 0.035042
+      },
+      "worst_case_pm_mm": 2.575,
+      "rss_pm_mm": 0.84429,
+      "min_worst_case_mm": 4.425,
+      "min_rss_mm": 6.1557,
+      "max_worst_case_mm": 9.575,
+      "required_min_mm": 3.0,
+      "worst_case_pass": true,
+      "rss_pass": true
+    },
+    "x_beam_to_pulley_at_y_home": {
+      "nominal_mm": 7.0,
+      "contributors": {
+        "Motor mount hole position (printed)": 0.2,
+        "Motor mount bolt clearance on the frame, M5 in 5.4 mm": 0.2,
+        "Motor M3 bolt clearance": 0.2,
+        "Mount deflection under 90 N belt load (FEA LC1)": 0.087262,
+        "Pulley flange diameter and runout": 0.15,
+        "Y beam cut length (half reaches this end)": 0.25,
+        "X beam 2020 half width": 0.1,
+        "XY joint printed offset": 0.2,
+        "Toolhead nozzle offset (printed)": 0.2,
+        "Sensorless homing repeatability": 0.5,
+        "Gantry racking at one end": 0.5,
+        "Belt and frame lag at 8,000 mm/s^2": 0.2
+      },
+      "worst_case_pm_mm": 2.7873,
+      "rss_pm_mm": 0.91794,
+      "min_worst_case_mm": 4.2127,
+      "min_rss_mm": 6.0821,
+      "max_worst_case_mm": 9.7873,
+      "required_min_mm": 3.5,
+      "worst_case_pass": true,
+      "rss_pass": true,
+      "printed_mount_gap_mm": {
+        "at_10mm_overtravel": 1.2,
+        "at_print_limit": 11.2,
+        "worst_case_at_print_limit": 8.4127
+      }
+    },
+    "gantry_fit": {
+      "carriage_inner_span": {
+        "nominal_mm": 413.0,
+        "contributors": {
+          "X cross-extrusion cut length": 0.5,
+          "Left Y beam slot centre": 0.1,
+          "Right Y beam slot centre": 0.1,
+          "Left rail seating in slot": 0.2,
+          "Right rail seating in slot": 0.2,
+          "Carriage widths (2 x 0.05)": 0.1
+        },
+        "worst_case_pm_mm": 1.2,
+        "rss_pm_mm": 0.6,
+        "min_worst_case_mm": 411.8,
+        "min_rss_mm": 412.4,
+        "max_worst_case_mm": 414.2
+      },
+      "gap_per_side_beam_to_carriage": {
+        "nominal_mm": 6.5,
+        "contributors": {
+          "X cross-extrusion cut length": 0.25,
+          "Left Y beam slot centre": 0.05,
+          "Right Y beam slot centre": 0.05,
+          "Left rail seating in slot": 0.1,
+          "Right rail seating in slot": 0.1,
+          "Carriage widths (2 x 0.05)": 0.05,
+          "X beam cut length": 0.25
+        },
+        "worst_case_pm_mm": 0.85,
+        "rss_pm_mm": 0.39051,
+        "min_worst_case_mm": 5.65,
+        "min_rss_mm": 6.1095,
+        "max_worst_case_mm": 7.35
+      },
+      "rail_parallelism_as_assembled": {
+        "nominal_mm": 0.0,
+        "contributors": {
+          "Front/rear cross-extrusion length mismatch": 0.5,
+          "Rail seating, left (end to end)": 0.2,
+          "Rail seating, right (end to end)": 0.2,
+          "Extrusion straightness over 440 mm": 0.15
+        },
+        "worst_case_pm_mm": 1.05,
+        "rss_pm_mm": 0.59372,
+        "min_worst_case_mm": -1.05,
+        "min_rss_mm": -0.59372,
+        "max_worst_case_mm": 1.05
+      },
+      "hiwin_parallelism_limit_mm": 0.009,
+      "hiwin_height_mismatch_limit_mm": 0.0176,
+      "side_force_per_0p1mm_rail_error_n": 77.309,
+      "slot_travel_needed_pm_mm": 1.7,
+      "cad_joint_inward_slide_mm": 0.2,
+      "beam_trim_needed_mm": 0.8
+    },
+    "z_coaxiality": {
+      "rod_top_vs_bottom": {
+        "nominal_mm": 0.0,
+        "contributors": {
+          "Lower mount rod bore position (printed)": 0.2,
+          "Lower mount placement on frame": 0.3,
+          "Upper clamp bore position (printed)": 0.2,
+          "Upper clamp placement on frame": 0.3,
+          "Frame squareness, bottom to top": 0.3,
+          "Rod straightness": 0.05
+        },
+        "worst_case_pm_mm": 1.35,
+        "rss_pm_mm": 0.59372,
+        "min_worst_case_mm": -1.35,
+        "min_rss_mm": -0.59372,
+        "max_worst_case_mm": 1.35
+      },
+      "rod_tilt_worst_mm_per_m": 3.5904,
+      "lm8luu_tilt_over_45mm_worst_um": 161.57,
+      "screw_vs_nut": {
+        "nominal_mm": 0.0,
+        "contributors": {
+          "Screw bore to rod bore, lower mount": 0.2,
+          "608ZZ pocket fit and tilt": 0.15,
+          "Nut to bearing, bed bracket": 0.2,
+          "Leadscrew straightness over 400 mm": 0.3,
+          "Rod tilt share at the nut": 0.59372
+        },
+        "worst_case_pm_mm": 1.4437,
+        "rss_pm_mm": 0.73824,
+        "min_worst_case_mm": -1.4437,
+        "min_rss_mm": -0.73824,
+        "max_worst_case_mm": 1.4437
+      },
+      "bearing_z_range": [
+        76.2,
+        376.2
+      ],
+      "rod_side_stiffness_n_per_mm": {
+        "bed top": 388.08,
+        "mid travel": 37.219,
+        "bed bottom": 216.17
+      },
+      "rod_side_force_rss_n": {
+        "bed top": 230.41,
+        "bed bottom": 128.34
+      },
+      "rigid_nut_side_force_rss_n": 114.89,
+      "rigid_nut_side_force_worst_n": 224.68,
+      "nut_float_radial_needed_mm": 1.5,
+      "nut_float_rss_mm": 0.73824,
+      "cad_nut_float_mm": 0.2,
+      "recommended_mount_slot_pm_mm": 1.5
+    },
+    "printed_fit_guidelines": [
+      {
+        "feature": "M3x5x4 heat-set insert boss",
+        "cad_mm": "\u00d84.4",
+        "accept_mm": "4.3-4.5",
+        "note": "Boss OD >= 8.0 mm, hole 5.5 mm deep, 4+ walls"
+      },
+      {
+        "feature": "M3 through hole",
+        "cad_mm": "\u00d83.4",
+        "accept_mm": "3.2-3.5",
+        "note": "Horizontal holes: teardrop or 3.6"
+      },
+      {
+        "feature": "M5 through hole",
+        "cad_mm": "\u00d85.4",
+        "accept_mm": "5.2-5.5",
+        "note": "Use washers: seat pressure limits preload"
+      },
+      {
+        "feature": "608ZZ pocket (22 mm OD)",
+        "cad_mm": "\u00d822.16",
+        "accept_mm": "21.95-22.10",
+        "note": "7.2 mm deep; add a lip, do not rely on press for thrust"
+      },
+      {
+        "feature": "LM8LUU pocket (15 mm OD)",
+        "cad_mm": "\u00d815.16",
+        "accept_mm": "15.00-15.15",
+        "note": "Split clamp with M3; over-clamping pinches the balls"
+      },
+      {
+        "feature": "8 mm rod clamp bore",
+        "cad_mm": "\u00d88.10",
+        "accept_mm": "8.00-8.20",
+        "note": "Split clamp, 1 mm slit"
+      },
+      {
+        "feature": "TR8 nut body bore (10.2 mm)",
+        "cad_mm": "\u00d811.8",
+        "accept_mm": "11.7-12.0",
+        "note": "Clearance for a nut that floats 0.75 mm; CAD now has \u00d810.8"
+      },
+      {
+        "feature": "20 mm extrusion slot/pocket",
+        "cad_mm": "20.30",
+        "accept_mm": "20.1-20.4",
+        "note": "Profile width varies +/-0.2"
+      },
+      {
+        "feature": "NEMA17 pilot (22 mm)",
+        "cad_mm": "\u00d822.6",
+        "accept_mm": "22.3-22.8",
+        "note": "Slot the four M3 holes for belt tension"
+      }
+    ],
+    "shrinkage": {
+      "asa_shrink_pct": [
+        0.3,
+        0.6
+      ],
+      "asa_slicer_scale_pct": [
+        100.3,
+        100.6
+      ],
+      "petg_shrink_pct": [
+        0.1,
+        0.3
+      ],
+      "uncompensated_error": {
+        "NEMA17 hole spacing 31 mm": {
+          "error_at_0.3pct_mm": 0.093,
+          "error_at_0.6pct_mm": 0.186
+        },
+        "Rod-to-screw spacing 35 mm": {
+          "error_at_0.3pct_mm": 0.105,
+          "error_at_0.6pct_mm": 0.21
+        },
+        "Gusset leg 60 mm": {
+          "error_at_0.3pct_mm": 0.18,
+          "error_at_0.6pct_mm": 0.36
+        },
+        "Bed yoke 100 mm": {
+          "error_at_0.3pct_mm": 0.3,
+          "error_at_0.6pct_mm": 0.6
+        }
+      },
+      "rule": "Print a 100 mm bar per spool, set XY scale = 100 / measured, then tune hole offset"
+    }
+  }
+}

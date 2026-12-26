@@ -1,0 +1,143 @@
+{
+    "type": "machine",
+    "name": "P300 CoreXY 0.4 nozzle",
+    "from": "User",
+    "version": "2.0.0.0",
+    "instantiation": "true",
+    "inherits": "",
+    "printer_settings_id": "P300 CoreXY 0.4 nozzle",
+    "printer_model": "P300 CoreXY",
+    "printer_variant": "0.4",
+    "printer_technology": "FFF",
+    "printer_structure": "corexy",
+    "gcode_flavor": "klipper",
+    "nozzle_diameter": [
+        "0.4"
+    ],
+    "nozzle_type": [
+        "undefine"
+    ],
+    "printable_area": [
+        "0x0",
+        "300x0",
+        "300x300",
+        "0x300"
+    ],
+    "printable_height": "300",
+    "bed_exclude_area": [
+        "0x0"
+    ],
+    "machine_max_speed_x": [
+        "300",
+        "300"
+    ],
+    "machine_max_speed_y": [
+        "300",
+        "300"
+    ],
+    "machine_max_speed_z": [
+        "10",
+        "10"
+    ],
+    "machine_max_speed_e": [
+        "60",
+        "60"
+    ],
+    "machine_max_acceleration_x": [
+        "4300",
+        "4300"
+    ],
+    "machine_max_acceleration_y": [
+        "4300",
+        "4300"
+    ],
+    "machine_max_acceleration_z": [
+        "100",
+        "100"
+    ],
+    "machine_max_acceleration_e": [
+        "5000",
+        "5000"
+    ],
+    "machine_max_acceleration_extruding": [
+        "4300",
+        "4300"
+    ],
+    "machine_max_acceleration_retracting": [
+        "5000",
+        "5000"
+    ],
+    "machine_max_acceleration_travel": [
+        "4300",
+        "4300"
+    ],
+    "machine_max_jerk_x": [
+        "5",
+        "5"
+    ],
+    "machine_max_jerk_y": [
+        "5",
+        "5"
+    ],
+    "machine_max_jerk_z": [
+        "0.4",
+        "0.4"
+    ],
+    "machine_max_jerk_e": [
+        "2.5",
+        "2.5"
+    ],
+    "max_layer_height": [
+        "0.32"
+    ],
+    "min_layer_height": [
+        "0.08"
+    ],
+    "extruder_offset": [
+        "0x0"
+    ],
+    "extruder_colour": [
+        "#257DE0"
+    ],
+    "extruder_clearance_radius": "65",
+    "extruder_clearance_height_to_rod": "13",
+    "extruder_clearance_height_to_lid": "140",
+    "retraction_length": [
+        "0.8"
+    ],
+    "retraction_speed": [
+        "45"
+    ],
+    "deretraction_speed": [
+        "45"
+    ],
+    "retraction_minimum_travel": [
+        "1.5"
+    ],
+    "retract_when_changing_layer": [
+        "1"
+    ],
+    "wipe": [
+        "1"
+    ],
+    "retract_before_wipe": [
+        "70%"
+    ],
+    "z_hop": [
+        "0.2"
+    ],
+    "z_hop_types": [
+        "Normal Lift"
+    ],
+    "use_relative_e_distances": "1",
+    "auxiliary_fan": "0",
+    "support_chamber_temp_control": "0",
+    "thumbnails": "32x32/PNG,400x300/PNG",
+    "machine_start_gcode": "PRINT_START BED=[bed_temperature_initial_layer_single] EXTRUDER=[nozzle_temperature_initial_layer]\nG90\nM83",
+    "machine_end_gcode": "PRINT_END",
+    "machine_pause_gcode": "PAUSE",
+    "change_filament_gcode": "",
+    "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0",
+    "layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]\nSET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}",
+    "printer_notes": "P300 CoreXY, SKR Pico V1.0, Klipper. Temperatures: nozzle up to 290 C, bed up to 105 C."
+}

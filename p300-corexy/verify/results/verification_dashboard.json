@@ -1,0 +1,1057 @@
+{
+ "generated_utc": "2026-12-26T13:29:28+00:00",
+ "verdict": "PENDING",
+ "requirements": {
+  "REQ-01": {
+   "title": "300 x 300 x 300 mm print volume, no interference in 12 machine poses",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-01.volume",
+     "status": "PASS",
+     "what": "Print volume in the CAD, reachable by the firmware",
+     "measured": "CAD 300 x 300 x 300 mm, firmware travel 300 x 311 x 300 mm",
+     "limit": "300 x 300 x 300 mm",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-01.poses",
+     "status": "PENDING",
+     "what": "Exact solid overlap of every pair of parts",
+     "measured": "12 poses, 4 of them bed corners, 0 clashes, 517 parts",
+     "limit": "0 clashes in 12 poses, all pairs",
+     "evidence": [
+      "cad/exports/full_assembly_verification.json"
+     ],
+     "why_pending": [
+      "cad/exports/full_assembly_verification.json: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/assembly.py --verify"
+     ]
+    },
+    {
+     "id": "REQ-01.assembly",
+     "status": "PENDING",
+     "what": "All other full-assembly checks",
+     "measured": "19/19 pass",
+     "limit": "all",
+     "evidence": [
+      "cad/exports/full_assembly_verification.json"
+     ],
+     "why_pending": [
+      "cad/exports/full_assembly_verification.json: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/assembly.py --verify"
+     ]
+    },
+    {
+     "id": "REQ-01.frame_z",
+     "status": "PENDING",
+     "what": "Frame and Z stage over the full Z travel",
+     "measured": "RESULT: ALL CHECKS PASSED",
+     "limit": "no FAIL line",
+     "evidence": [
+      "cad/exports/frame_z_verification.txt"
+     ],
+     "why_pending": [
+      "cad/exports/frame_z_verification.txt: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/verify_frame_z.py"
+     ]
+    },
+    {
+     "id": "REQ-01.xy_toolhead",
+     "status": "PENDING",
+     "what": "Gantry and toolhead clearances",
+     "measured": "112/112 pass",
+     "limit": "all",
+     "evidence": [
+      "cad/exports/xy_toolhead_verification.json"
+     ],
+     "why_pending": [
+      "cad/exports/xy_toolhead_verification.json: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/verify_xy_toolhead.py"
+     ]
+    },
+    {
+     "id": "REQ-01.corners",
+     "status": "PASS",
+     "what": "Simulated tool path through all 8 corners",
+     "measured": "2/2 gates pass",
+     "limit": "reached without G-code errors",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-02": {
+   "title": "Bambu Lab reusable spool, 200 x 68 mm, first sway mode at 20 Hz or more",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-02.size",
+     "status": "PASS",
+     "what": "Spool size and mandrel fit",
+     "measured": "spool 200 x 68 mm, bore 55 on a 38 x 76 mm mandrel",
+     "limit": "200 x 68 mm, mandrel smaller than bore",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-02.mode",
+     "status": "PENDING",
+     "what": "First frame mode with a full 1.25 kg spool",
+     "measured": "24.4 Hz",
+     "limit": ">= 20 Hz",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-02.mode_lint",
+     "status": "PASS",
+     "what": "Linter agrees on the sway mode",
+     "measured": "1/1 pass",
+     "limit": "pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-02.clearance",
+     "status": "PENDING",
+     "what": "Spool and holder to everything that moves",
+     "measured": "5.25 mm: ptfe_guide_bracket x y_rail_right [nominal print centre] (need 5)",
+     "limit": ">= 5 mm",
+     "evidence": [
+      "cad/exports/full_assembly_verification.json"
+     ],
+     "why_pending": [
+      "cad/exports/full_assembly_verification.json: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/assembly.py --verify"
+     ]
+    }
+   ]
+  },
+  "REQ-03": {
+   "title": "Z axis locks itself when power is lost",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-03.thread",
+     "status": "PASS",
+     "what": "Critical friction of TR8x2, computed here from the thread",
+     "measured": "lead 2 mm in CAD, BOM data and firmware, critical friction 0.0878",
+     "limit": "lead 2 mm everywhere, below 0.10 (greased brass on steel)",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-03.backdrive",
+     "status": "PENDING",
+     "what": "Torque of the 3.5 kg bed on the dead motor at friction 0.10",
+     "measured": "-1.50 N.mm, margin 1.14",
+     "limit": "<= 0 N.mm",
+     "evidence": [
+      "analysis/results/metrics.json#motion_dynamics"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#motion_dynamics: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/motion_dynamics.py"
+     ]
+    },
+    {
+     "id": "REQ-03.lint",
+     "status": "PASS",
+     "what": "Linter agrees on both",
+     "measured": "2/2 pass",
+     "limit": "pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-03.dry_lube",
+     "status": "PENDING",
+     "what": "Slippery grease (friction 0.08) lets the screw move",
+     "measured": "0.97 N.mm drives the motor, held by detent only (22 N.mm). Keep PTFE dry-lube off the screws",
+     "limit": "<= 0 N.mm",
+     "evidence": [
+      "analysis/results/metrics.json#motion_dynamics"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#motion_dynamics: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": false,
+     "rerun": [
+      "analysis/motion_dynamics.py"
+     ]
+    }
+   ]
+  },
+  "REQ-04": {
+   "title": "Mains touch safety, bare-metal earth, 115 C bed cut-off, external 25 A MOSFET",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-04.touch",
+     "status": "PASS",
+     "what": "Mains terminals and inlet tabs covered, barrier to 24 V",
+     "measured": "6/6 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-04.earth",
+     "status": "PASS",
+     "what": "Protective earth on bare metal with its own screws",
+     "measured": "1/1 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-04.parts",
+     "status": "PASS",
+     "what": "115 C cut-off and 25 A MOSFET specified and bought",
+     "measured": "115 C (ELE-08), 25 A module (ELE-07) for 9.2 A",
+     "limit": "115 C, >= 25 A, both in the BOM",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-04.cutoff",
+     "status": "PASS",
+     "what": "Cut-off opens below the stuck-on bed temperature",
+     "measured": "3/3 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-04.thermal",
+     "status": "PENDING",
+     "what": "Bed, fuse, supply and wire loads",
+     "measured": "11/11 pass",
+     "limit": "all",
+     "evidence": [
+      "analysis/results/metrics.json#thermal_power"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#thermal_power: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/thermal_power.py"
+     ]
+    },
+    {
+     "id": "REQ-04.other",
+     "status": "PASS",
+     "what": "Strain relief, board keep-outs and bed wire",
+     "measured": "7/7 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-05": {
+   "title": "No milling and no abrasive cutting",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-05.stock",
+     "status": "PASS",
+     "what": "X beam and X rail lengths",
+     "measured": "X beam 359 mm, X rail 350 mm, bought at length",
+     "limit": "359 mm square cut, 350 mm stock rail",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-05.beam",
+     "status": "PASS",
+     "what": "X beam in the STEP file has plain ends, and rail as sold",
+     "measured": "3/3 pass",
+     "limit": "pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-05.bed",
+     "status": "PASS",
+     "what": "Screw holes in the heated bed",
+     "measured": "4 holes of 4 mm, straight through",
+     "limit": "straight, no spot-face",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-06": {
+   "title": "Every printed part prints without FAIL findings",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-06.strict",
+     "status": "PASS",
+     "what": "Slice-level check of every part (dfm_check.py --strict)",
+     "measured": "58 parts: 24 PASS, 34 WARN, 0 FAIL",
+     "limit": "0 FAIL",
+     "evidence": [
+      "docs/dfm_metrics.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-06.complete",
+     "status": "PASS",
+     "what": "Every exported STL was measured",
+     "measured": "58 parts measured, 58 STL files",
+     "limit": "same files",
+     "evidence": [
+      "docs/dfm_metrics.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-06.solid",
+     "status": "PASS",
+     "what": "Watertight single bodies that fit the 256 mm plate",
+     "measured": "58/58 watertight, fits: diagonal, square",
+     "limit": "all",
+     "evidence": [
+      "docs/dfm_metrics.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-06.reviews",
+     "status": "PASS",
+     "what": "Manual load reviews match the current geometry",
+     "measured": "0 out of date",
+     "limit": "0 out of date",
+     "evidence": [
+      "docs/dfm_metrics.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-06.lint",
+     "status": "PASS",
+     "what": "Second method: linter printability rules",
+     "measured": "252/252 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-07": {
+   "title": "Printed parts hold their loads along and across layers, also over time",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-07.creep",
+     "status": "PENDING",
+     "what": "Sustained belt load, creep factor",
+     "measured": "lowest 1.41 (idler_mount) of 7 parts",
+     "limit": ">= 1.35",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-07.as_printed",
+     "status": "PENDING",
+     "what": "Creep factor at the infill the assembly manual specifies",
+     "measured": "tensioner_block 1.51 (solid), idler_ear 1.79 (solid)",
+     "limit": ">= 1.35",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-07.peak",
+     "status": "PENDING",
+     "what": "Peak load, 3D solid models",
+     "measured": "lowest 3.40 (tensioner_block) of 6 parts, along and across layers",
+     "limit": ">= 3",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-07.yoke",
+     "status": "PENDING",
+     "what": "Bolted bearing cap of the bed yoke, 3D solid model",
+     "measured": "bolt 6.8, insert 4.7, clamp, half relaxed 8.9, cap across layers 3.7",
+     "limit": ">= 3",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-07.fea_all",
+     "status": "PENDING",
+     "what": "All structural checks, recomputed from value and limit",
+     "measured": "27/27 pass",
+     "limit": "all",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    },
+    {
+     "id": "REQ-07.fits",
+     "status": "PENDING",
+     "what": "Tolerance stack-ups",
+     "measured": "6/6 pass",
+     "limit": "all",
+     "evidence": [
+      "analysis/results/metrics.json#tolerance_stackup"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#tolerance_stackup: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "analysis/tolerance_stackup.py"
+     ]
+    },
+    {
+     "id": "REQ-07.ortho",
+     "status": "PASS",
+     "what": "Linter: load direction against the real print direction",
+     "measured": "28/28 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-07.sensitive",
+     "status": "PENDING",
+     "what": "Cases below the creep limit that the gates do not use",
+     "measured": "tensioner with a loose shaft nut 0.77; yoke cap at full bolt preload, which relaxes 0.94",
+     "limit": ">= 1.35",
+     "evidence": [
+      "analysis/results/metrics.json#fea_structural"
+     ],
+     "why_pending": [
+      "analysis/results/metrics.json#fea_structural: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": false,
+     "rerun": [
+      "analysis/fea_structural.py"
+     ]
+    }
+   ]
+  },
+  "REQ-08": {
+   "title": "Screws never bottom out, and the BOM matches the model",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-08.depth",
+     "status": "PASS",
+     "what": "Screw depth in PSU, carriages and motors",
+     "measured": "8/8 pass",
+     "limit": "PSU 3.0, MGN12H 3.5, NEMA 17 4.5 mm",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-08.slots",
+     "status": "PASS",
+     "what": "T-slot screws do not reach the slot floor",
+     "measured": "53/53 pass",
+     "limit": "<= 5.8 mm in, >= 3.5 mm held",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-08.heads",
+     "status": "PASS",
+     "what": "Real head, nut and pocket sizes in the model",
+     "measured": "8/8 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-08.parity",
+     "status": "PASS",
+     "what": "Every modelled screw length and count is on the BOM",
+     "measured": "25/25 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-08.bom",
+     "status": "PASS",
+     "what": "BOM self-check (verify_bom.py)",
+     "measured": "46/46 checks passed",
+     "limit": "exit 0",
+     "evidence": [
+      "verify/results/live/suite_bom.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-09": {
+   "title": "CoreXY belts keep their length and the filament tube never kinks",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-09.belts",
+     "status": "PASS",
+     "what": "Length change of belts A and B over the bed",
+     "measured": "4.5e-13 mm",
+     "limit": "< 1e-4 mm",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-09.motors",
+     "status": "PASS",
+     "what": "Klipper steppers, wiring and belts agree",
+     "measured": "matched",
+     "limit": "X+Y and X-Y on the right motors",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-09.tube",
+     "status": "PASS",
+     "what": "Tightest bend of the PTFE tube, CAD curve and elastic rod",
+     "measured": "50.5 mm at X, Y [-150.0, -177.0]",
+     "limit": ">= 40 mm",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-09.all",
+     "status": "PASS",
+     "what": "Whole kinematic report",
+     "measured": "24/24 gates pass",
+     "limit": "all",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-10": {
+   "title": "Software works from STL to Klipper",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-10.pytest",
+     "status": "PASS",
+     "what": "Test suite with warnings as errors",
+     "measured": "214/214 tests passed",
+     "limit": "every collected test passes",
+     "evidence": [
+      "verify/results/live/suite_pytest.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-10.cube",
+     "status": "PASS",
+     "what": "Sliced cube replayed against motors, hotend and board",
+     "measured": "6/6 gates pass",
+     "limit": "all gates",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-10.stress",
+     "status": "PASS",
+     "what": "8-corner stress run",
+     "measured": "8/8 gates pass",
+     "limit": "all gates",
+     "evidence": [
+      "verify/results/kinematic_sim.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-10.firmware",
+     "status": "PASS",
+     "what": "Firmware, slicer and CAD use the same numbers",
+     "measured": "8/8 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-11": {
+   "title": "Honest budget: P300-Eco within $300, P300-Pro without estimated prices",
+   "status": "PASS",
+   "checks": [
+    {
+     "id": "REQ-11.eco",
+     "status": "PASS",
+     "what": "P300-Eco total, added up here",
+     "measured": "$297.78 without shipping and tax",
+     "limit": "<= $300",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-11.eco_check",
+     "status": "PASS",
+     "what": "P300-Eco self-check (verify_budget_300.py)",
+     "measured": "26/26 checks passed",
+     "limit": "exit 0",
+     "evidence": [
+      "verify/results/live/suite_budget.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-11.pro",
+     "status": "PASS",
+     "what": "P300-Pro price evidence",
+     "measured": "0 of 84 prices are estimates",
+     "limit": "0 estimates",
+     "evidence": [
+      "design files"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-11.pro_check",
+     "status": "PASS",
+     "what": "P300-Pro self-check (verify_bom.py)",
+     "measured": "46/46 checks passed",
+     "limit": "exit 0",
+     "evidence": [
+      "verify/results/live/suite_bom.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    }
+   ]
+  },
+  "REQ-12": {
+   "title": "STEP files re-import cleanly, and web and video show the current design",
+   "status": "PENDING",
+   "checks": [
+    {
+     "id": "REQ-12.reimport",
+     "status": "PENDING",
+     "what": "STEP re-import: solids, validity, volume",
+     "measured": "517 solids (expected 517), all valid=True, volume 7852.3 vs 7852.3 cm3, size 573.0 x 498.0 x 746.9 mm (model 573.0 x 498.0 x 746.9)",
+     "limit": "all valid, volume within 0.01 %",
+     "evidence": [
+      "cad/exports/full_assembly_verification.json"
+     ],
+     "why_pending": [
+      "cad/exports/full_assembly_verification.json: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/assembly.py --verify"
+     ]
+    },
+    {
+     "id": "REQ-12.integrity",
+     "status": "PASS",
+     "what": "STEP and STL files describe the same machine",
+     "measured": "5/5 pass",
+     "limit": "all P0 pass",
+     "evidence": [
+      "verify/results/live/lint_report.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-12.subsystems",
+     "status": "PENDING",
+     "what": "STEP files are exports of the current CAD source",
+     "measured": "5/5 files",
+     "limit": "5 files",
+     "evidence": [
+      "cad/exports/P300_CoreXY_Full_Assembly.step"
+     ],
+     "why_pending": [
+      "cad/exports/P300_CoreXY_Full_Assembly.step: older than bom/component_specs.json"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "cad/assembly.py --export"
+     ]
+    },
+    {
+     "id": "REQ-12.web",
+     "status": "PASS",
+     "what": "Web viewer built from the current STEP",
+     "measured": "8/8 files",
+     "limit": "files present, newer than the STEP",
+     "evidence": [
+      "web/data/site_data.json"
+     ],
+     "why_pending": [],
+     "last_value_met_limit": null,
+     "rerun": []
+    },
+    {
+     "id": "REQ-12.video_en",
+     "status": "PENDING",
+     "what": "Demo video, EN",
+     "measured": "46 MB MP4",
+     "limit": "valid file, newer than the STEP",
+     "evidence": [
+      "media/P300_CoreXY_Demo_EN.mp4"
+     ],
+     "why_pending": [
+      "media/P300_CoreXY_Demo_EN.mp4: older than cad/exports/P300_CoreXY_Full_Assembly.step"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "media/compose.py"
+     ]
+    },
+    {
+     "id": "REQ-12.video_fa",
+     "status": "PENDING",
+     "what": "Demo video, FA",
+     "measured": "46 MB MP4",
+     "limit": "valid file, newer than the STEP",
+     "evidence": [
+      "media/P300_CoreXY_Demo_FA.mp4"
+     ],
+     "why_pending": [
+      "media/P300_CoreXY_Demo_FA.mp4: older than cad/exports/P300_CoreXY_Full_Assembly.step"
+     ],
+     "last_value_met_limit": true,
+     "rerun": [
+      "media/compose.py"
+     ]
+    }
+   ]
+  }
+ },
+ "requirement_counts": {
+  "PASS": 6,
+  "PENDING": 6,
+  "FAIL": 0
+ },
+ "check_counts": {
+  "PASS": 39,
+  "PENDING": 20,
+  "FAIL": 0,
+  "NOTE": 0
+ },
+ "evidence": {
+  "assembly": {
+   "path": "cad/exports/full_assembly_verification.json",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "cad/assembly.py --verify"
+  },
+  "bom": {
+   "path": "verify/results/live/suite_bom.json",
+   "fresh": true,
+   "proved_by": "hash",
+   "reason": "",
+   "rerun": "verify/verify_all.py"
+  },
+  "budget": {
+   "path": "verify/results/live/suite_budget.json",
+   "fresh": true,
+   "proved_by": "hash",
+   "reason": "",
+   "rerun": "verify/verify_all.py"
+  },
+  "dfm": {
+   "path": "docs/dfm_metrics.json",
+   "fresh": true,
+   "proved_by": "mtime",
+   "reason": "",
+   "rerun": "docs/dfm_check.py --strict"
+  },
+  "fea": {
+   "path": "analysis/results/metrics.json#fea_structural",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "analysis/fea_structural.py"
+  },
+  "frame_z": {
+   "path": "cad/exports/frame_z_verification.txt",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "cad/verify_frame_z.py"
+  },
+  "kinematic": {
+   "path": "verify/results/kinematic_sim.json",
+   "fresh": true,
+   "proved_by": "hash",
+   "reason": "",
+   "rerun": "verify/kinematic_envelope_sim.py"
+  },
+  "lint": {
+   "path": "verify/results/live/lint_report.json",
+   "fresh": true,
+   "proved_by": "hash",
+   "reason": "",
+   "rerun": "verify/verify_all.py"
+  },
+  "motion": {
+   "path": "analysis/results/metrics.json#motion_dynamics",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "analysis/motion_dynamics.py"
+  },
+  "pytest": {
+   "path": "verify/results/live/suite_pytest.json",
+   "fresh": true,
+   "proved_by": "hash",
+   "reason": "",
+   "rerun": "verify/verify_all.py"
+  },
+  "step": {
+   "path": "cad/exports/P300_CoreXY_Full_Assembly.step",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "cad/assembly.py --export"
+  },
+  "thermal": {
+   "path": "analysis/results/metrics.json#thermal_power",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "analysis/thermal_power.py"
+  },
+  "tolerance": {
+   "path": "analysis/results/metrics.json#tolerance_stackup",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "analysis/tolerance_stackup.py"
+  },
+  "video_en": {
+   "path": "media/P300_CoreXY_Demo_EN.mp4",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than cad/exports/P300_CoreXY_Full_Assembly.step",
+   "rerun": "media/compose.py"
+  },
+  "video_fa": {
+   "path": "media/P300_CoreXY_Demo_FA.mp4",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than cad/exports/P300_CoreXY_Full_Assembly.step",
+   "rerun": "media/compose.py"
+  },
+  "web": {
+   "path": "web/data/site_data.json",
+   "fresh": true,
+   "proved_by": "mtime",
+   "reason": "",
+   "rerun": "web/build_web_assets.py"
+  },
+  "xy_toolhead": {
+   "path": "cad/exports/xy_toolhead_verification.json",
+   "fresh": false,
+   "proved_by": "mtime",
+   "reason": "older than bom/component_specs.json",
+   "rerun": "cad/verify_xy_toolhead.py"
+  }
+ }
+}

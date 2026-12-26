@@ -1,0 +1,73 @@
+{
+ "mode": "fast",
+ "verdict": "FAIL",
+ "passed": 5,
+ "total": 6,
+ "wall_seconds": 17.7,
+ "finished_utc": "2026-12-26T13:29:28+00:00",
+ "python": "3.12.13",
+ "suites": [
+  {
+   "suite": "bom",
+   "title": "P300-Pro BOM",
+   "exit_code": 0,
+   "summary": "46/46 checks passed",
+   "seconds": 0.1,
+   "inputs_sha256": "a418da61767162d08b62bd881fb0f45226a9b8c5162256115e416aeb02e1e0de",
+   "finished_utc": "2026-12-26T13:29:10+00:00"
+  },
+  {
+   "suite": "budget",
+   "title": "P300-Eco budget",
+   "exit_code": 0,
+   "summary": "26/26 checks passed",
+   "seconds": 0.1,
+   "inputs_sha256": "fd1c424bf88041243c67218cb96fc2846ff1b8e1aefa4a07de917ae805339cec",
+   "finished_utc": "2026-12-26T13:29:10+00:00"
+  },
+  {
+   "suite": "pytest",
+   "title": "Software tests, warnings are errors",
+   "exit_code": 0,
+   "summary": "214/214 tests passed",
+   "seconds": 15.8,
+   "tests": {
+    "collected": 214,
+    "passed": 214,
+    "not_passed": []
+   },
+   "inputs_sha256": "6f7464037c98fd1277b326de9282868886f937ef32870e8d0c4a1ae6a6b5fcf1",
+   "finished_utc": "2026-12-26T13:29:26+00:00"
+  },
+  {
+   "suite": "lint",
+   "title": "Hardware linter",
+   "exit_code": 0,
+   "summary": "574/602 checks pass, 0 P0 fail, 28 P1 remarks",
+   "seconds": 9.3,
+   "inputs_sha256": "9fe95011e642201bf2ac45a28b466a3399da73fbfd32c74ec2be04f002c8e208",
+   "artefact": "verify/results/live/lint_report.json",
+   "artefact_sha256": "da034862c9c2264fd7e1709a6a335ea00f9f5bc0fb708d233359b67ea1d4c7dd",
+   "finished_utc": "2026-12-26T13:29:20+00:00"
+  },
+  {
+   "suite": "kinematic",
+   "title": "Kinematic envelope",
+   "exit_code": 0,
+   "summary": "24/24 gates pass  ",
+   "seconds": 14.3,
+   "inputs_sha256": "de4ce94540f8b86c090bfdbf92a1d38e05a47e15a9de35443395436aaf9e58a7",
+   "artefact": "verify/results/kinematic_sim.json",
+   "artefact_sha256": "0bb208c7641462ac64f8e145da9c7bf7d1a6ecd08882073ac5fb714b6e65ef17",
+   "finished_utc": "2026-12-26T13:29:24+00:00"
+  },
+  {
+   "suite": "traceability",
+   "title": "Requirements traceability",
+   "exit_code": 1,
+   "summary": "6/12 requirements pass, 0 fail, 6 pending",
+   "seconds": 2.0,
+   "finished_utc": "2026-12-26T13:29:28+00:00"
+  }
+ ]
+}

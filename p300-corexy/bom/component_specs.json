@@ -1,0 +1,1526 @@
+{
+  "meta": {
+    "project": "P300 CoreXY",
+    "units": {
+      "length": "mm",
+      "mass": "g"
+    },
+    "origin": "X=0,Y=0 at the frame centre; Z=0 at the underside of the bottom extrusions; +X right, +Y rear, +Z up",
+    "source_tags": {
+      "datasheet": "manufacturer drawing or catalogue read this session",
+      "listing": "stated on a vendor listing",
+      "nominal": "standard or typical size, not confirmed for the exact part",
+      "design": "our own design value",
+      "calc": "calculated"
+    },
+    "warning": "Measure every 'nominal' and 'listing' part on arrival before printing mounts for it.",
+    "revision": "Rev 3.1 (2026-12-26)"
+  },
+  "build_volume": {
+    "x": 300,
+    "y": 300,
+    "z": 300,
+    "source": "design"
+  },
+  "frame": {
+    "outer": {
+      "x": 460,
+      "y": 480,
+      "z": 440
+    },
+    "inner": {
+      "x": 420,
+      "y": 440,
+      "z": 400
+    },
+    "profile": {
+      "size": 20,
+      "slot_opening": 6,
+      "mass_g_per_m": 490,
+      "source": "nominal"
+    },
+    "stock": {
+      "length": 1000,
+      "qty": 10,
+      "kerf": 3,
+      "end_trim": 5
+    },
+    "cuts": [
+      {
+        "name": "vertical",
+        "length": 440,
+        "qty": 4
+      },
+      {
+        "name": "horizontal_x",
+        "length": 420,
+        "qty": 4
+      },
+      {
+        "name": "horizontal_y",
+        "length": 440,
+        "qty": 4
+      },
+      {
+        "name": "base_crossmember",
+        "length": 460,
+        "qty": 1,
+        "z_range": [
+          20,
+          40
+        ],
+        "y_center": 85,
+        "note": "sits on top of the bottom Y rails so it clears the Z belt plane"
+      },
+      {
+        "name": "x_beam",
+        "length": 359,
+        "qty": 1,
+        "note": "square cut at both ends, no notches and no other machining. It ends inside the belts at X = +/-179.5; the XY joints carry it"
+      },
+      {
+        "name": "bed_front_bar",
+        "length": 350,
+        "qty": 1,
+        "note": "X = -175..+175, clears the front lead screws at X = +/-183"
+      },
+      {
+        "name": "bed_rear_bar",
+        "length": 260,
+        "qty": 1
+      },
+      {
+        "name": "bed_spine",
+        "length": 220,
+        "qty": 1
+      }
+    ],
+    "source": "design"
+  },
+  "linear_rail": {
+    "model": "MGN12H",
+    "length": 400,
+    "x_length": 350,
+    "pieces": [
+      {
+        "axis": "Y",
+        "length": 400,
+        "qty": 2
+      },
+      {
+        "axis": "X",
+        "length": 350,
+        "qty": 1
+      }
+    ],
+    "cut_note": "both are bought lengths. Nothing is ground or cut",
+    "rail_width": 12,
+    "rail_height": 8,
+    "hole_pitch": 25,
+    "hole": "M3 (3.5 thru, 6.0 x 4.5 c'bore)",
+    "rail_mass_g_per_m": 650,
+    "carriage": {
+      "length": 45.4,
+      "width": 27,
+      "assembly_height": 13,
+      "bolt_pattern": [
+        20,
+        20
+      ],
+      "bolt": "M3x3.5",
+      "mass": 54,
+      "mass_source": "nominal"
+    },
+    "qty": 3,
+    "source": "datasheet (Hiwin MGN12H; a clone may differ by 1-2 mm in length)"
+  },
+  "z_rod": {
+    "diameter": 8,
+    "length": 400,
+    "qty_used": 3,
+    "z_range": [
+      20,
+      420
+    ],
+    "mass": 158,
+    "source": "listing; mass calc"
+  },
+  "linear_bearing": {
+    "model": "LM8LUU",
+    "id": 8,
+    "od": 15,
+    "length": 45,
+    "qty_used": 3,
+    "mass": 31,
+    "source": "listing; mass nominal"
+  },
+  "leadscrew": {
+    "model": "TR8x2",
+    "diameter": 8,
+    "pitch": 2,
+    "starts": 1,
+    "lead": 2,
+    "length": 400,
+    "z_range": [
+      4,
+      404
+    ],
+    "mass": 130,
+    "nut": {
+      "flange_od": 22,
+      "flange_thickness": 3.5,
+      "body_od": 10.2,
+      "total_length": 15,
+      "bolt_circle": 16,
+      "bolt_holes": 4,
+      "bolt_hole_d": 3.5
+    },
+    "mu_crit": 0.088,
+    "self_locking": "holds when thread friction is above mu_crit; greased brass on steel is 0.10-0.20",
+    "source": "listing; nut and mass nominal; mu_crit calc"
+  },
+  "lock_collar_t8": {
+    "id": 8,
+    "od": 14,
+    "width": 7,
+    "qty_used": 3,
+    "mass": 5,
+    "note": "sits on the upper 0.5 mm shim over the 608ZZ pair and carries the bed load",
+    "source": "listing; mass nominal",
+    "z_range": [
+      38.5,
+      45.5
+    ]
+  },
+  "bearing_608zz": {
+    "id": 8,
+    "od": 22,
+    "width": 7,
+    "mass": 12,
+    "qty_used": 6,
+    "source": "listing; mass nominal",
+    "note": "two stacked per lead screw, Z 24..38, loaded through their inner races by the collar"
+  },
+  "shim_8x12x0p5": {
+    "id": 8,
+    "od": 12,
+    "thickness": 0.5,
+    "qty_used": 6,
+    "standard": "DIN 988",
+    "note": "one under and one over each bearing pair, so collar and pulley touch the inner races only",
+    "source": "standard size"
+  },
+  "nema17": {
+    "model": "17HS4401",
+    "face": 42.3,
+    "body_length": 40,
+    "hole_spacing": 31,
+    "hole": "M3x4.5",
+    "pilot_od": 22,
+    "pilot_height": 2,
+    "shaft_d": 5,
+    "shaft_length": 24,
+    "rated_current_a": 1.5,
+    "holding_torque_nm": 0.42,
+    "mass": 280,
+    "qty_used": 3,
+    "source": "listing (40 mm body, 1.5 A); rest nominal"
+  },
+  "nema14": {
+    "model": "LDO-36STH20-1004AHG(XH)",
+    "body_od": 36,
+    "body_length": 20,
+    "mount_hole_spacing": 43.8,
+    "mount_hole_d": 3.2,
+    "pinion_teeth": 10,
+    "pinion_module": 0.5,
+    "rated_current_a": 1.0,
+    "holding_torque_nm": 0.1,
+    "mass": 85,
+    "source": "listing; mount holes nominal"
+  },
+  "extruder_gears": {
+    "model": "HGX-Lite",
+    "gear_ratio": [
+      [
+        44,
+        10
+      ],
+      [
+        37,
+        17
+      ]
+    ],
+    "klipper_rotation_distance_start": 53.5,
+    "mass": 60,
+    "source": "listing; mass nominal",
+    "filament_drive_gear_pitch_d": 17.0,
+    "calculated_rotation_distance": 53.4,
+    "filament_gear_od": 18.0,
+    "filament_gear_center_distance": 18.66,
+    "pins": [
+      "3 x 16 mm, 2 pcs",
+      "3 x 24 mm, 1 pc (lever pivot)"
+    ],
+    "bearings": "filament gears: 3x5x8 needle bearing in each; compound gear: 2 x MR63ZZ (3x6x2.5)",
+    "dimension_source": "vendor drawing and published CAD of the same kit. The product page gives no dimensions, so measure the kit before you print the extruder",
+    "tension": {
+      "screw": "M3x16 socket head with one M3 washer",
+      "spring_wire_d": 0.8,
+      "spring_od": 6.0,
+      "spring_free_length": 10.0,
+      "spring_working_length": 7.8
+    }
+  },
+  "pulley_20t": {
+    "teeth": 20,
+    "pitch": 2,
+    "pitch_diameter": 12.732,
+    "flange_od": 16,
+    "height": 16,
+    "belt_width": 6,
+    "bores": {
+      "motor": 5,
+      "leadscrew": 8
+    },
+    "mass": 6,
+    "source": "nominal"
+  },
+  "idler_20t": {
+    "teeth": 20,
+    "bore": 5,
+    "od_flange": 18,
+    "height": 8.5,
+    "belt_width": 6,
+    "mass": 8,
+    "qty_used": 8,
+    "qty_toothed": 6,
+    "qty_smooth": 2,
+    "smooth_note": "the inner idler of each XY joint (left Z 456, right Z 446) touches the belt back, so it is a toothless drum. The other six touch the teeth",
+    "source": "nominal"
+  },
+  "idler_spacer": {
+    "id": 5.1,
+    "od": 8,
+    "lengths": {
+      "10.0": 4,
+      "1.5": 2
+    },
+    "note": "10.0 mm beside each XY-joint idler, 1.5 mm between the two front idlers. Assumes idlers 8.5 mm high: measure yours",
+    "source": "design"
+  },
+  "xy_belt": {
+    "pitch": 2,
+    "width": 6,
+    "purchased_length": 5000,
+    "path_length_each": 1540,
+    "clamp_allowance_each": 100,
+    "source": "calc"
+  },
+  "z_belt": {
+    "pitch": 2,
+    "width": 6,
+    "loop_length": 1310,
+    "teeth": 655,
+    "belt_center_z": 12,
+    "leadscrew_xy": {
+      "front_left": [
+        -183.0,
+        -160.0
+      ],
+      "front_right": [
+        183.0,
+        -160.0
+      ],
+      "rear": [
+        0.0,
+        160.0
+      ]
+    },
+    "motor_xy": [
+      184.0,
+      189.08
+    ],
+    "loop_order": [
+      "front_left",
+      "front_right",
+      "motor",
+      "rear"
+    ],
+    "motor_slot_direction": [
+      0.0,
+      1.0
+    ],
+    "motor_slot_travel_plus_minus": 5,
+    "published_loop_lengths": [
+      1000,
+      1040,
+      1050,
+      1100,
+      1110,
+      1136,
+      1140,
+      1164,
+      1180,
+      1210,
+      1220,
+      1240,
+      1250,
+      1310,
+      1324,
+      1340,
+      1350,
+      1360,
+      1434,
+      1440,
+      1474,
+      1512,
+      1524,
+      1540,
+      1600
+    ],
+    "published_loop_lengths_source": "https://diycncmart.com/product/2gt-6mm-timing-belt-closed-loop/",
+    "source": "calc"
+  },
+  "z_rod_xy": {
+    "front_left": [
+      -183,
+      -125
+    ],
+    "front_right": [
+      183,
+      -125
+    ],
+    "rear": [
+      -35,
+      160
+    ],
+    "note": "rear rod is on the -X side so it stays clear of the belt run to the motor; keep every lower mount above z=20 near the belt"
+  },
+  "heated_bed": {
+    "size": [
+      310,
+      310,
+      3
+    ],
+    "voltage": 24,
+    "power_w": 220,
+    "center_xy": [
+      0,
+      -27
+    ],
+    "mount_holes_relative": [
+      [
+        -120,
+        -120
+      ],
+      [
+        120,
+        -120
+      ],
+      [
+        120,
+        120
+      ],
+      [
+        -120,
+        120
+      ]
+    ],
+    "mount_hole": "M3",
+    "thermistor": "NTC100K",
+    "mass": 780,
+    "source": "listing (240 mm hole pitch); mass calc",
+    "mount_clearance_hole_d": 4.0,
+    "mount_screw": "M3x25 hex, ultra-thin flat (wafer) head, 0.9 mm high at most, 6 mm head",
+    "mount_note": "drill the four holes to 4.0 mm straight through, no spot-face and no countersink. Punch 8 mm holes in the magnetic sheet: the 0.9 mm head then stays under the steel sheet",
+    "mount_screw_head": {
+      "d": 6.0,
+      "max_height": 0.9,
+      "source": "design limit; measure on arrival"
+    },
+    "magnet_punch_d": 8.0
+  },
+  "bed_magnet": {
+    "rated_c": 120,
+    "min_rated_c": 110,
+    "size": [
+      310,
+      320,
+      1
+    ],
+    "trim_to": [
+      310,
+      310
+    ],
+    "source": "listing (3D Printing USA, up to 120 C)"
+  },
+  "bed_stack": {
+    "sheet_and_magnet": 1.8,
+    "plate": 3,
+    "spacer_compressed": 16,
+    "support_bar": 20,
+    "sheet_mass": 380,
+    "magnet_mass": 200,
+    "source": "nominal; mass calc"
+  },
+  "hotend": {
+    "model": "TZ-V6-2.0",
+    "overall_length": 62.3,
+    "ridged_mount_to_top_height": 45.6,
+    "heatsink_od": 22,
+    "nozzle_d": 0.4,
+    "heater_w": 60,
+    "heater_v": 24,
+    "mass": 31.8,
+    "source": "listing (HTA3D, DREMC drawings)",
+    "mount_thread": "M2.5",
+    "mount_thread_depth": 3.5,
+    "mount_thread_source": "listing: HTA3D page for the TZ-V6 2.0 states M2.5 threads, 3.5 mm deep, and 4 x M2.5x5 screws in the kit. Measure the part before you print the backplate",
+    "mount_screw": {
+      "size": "M2.5x6 button head",
+      "length": 6.0,
+      "washer": 0.5,
+      "deck": 2.6,
+      "thread_used": 2.9
+    }
+  },
+  "toolhead": {
+    "nozzle_offset_y_from_beam_center": -41,
+    "half_width_x": 32,
+    "front_extent_from_nozzle": 25,
+    "rear_extent_from_beam_center": 10,
+    "nozzle_z": 427,
+    "source": "design"
+  },
+  "xy_kinematics": {
+    "y_rail_center_x": [
+      -220,
+      220
+    ],
+    "y_rail_center_y": 0,
+    "y_rail_base_z": 440,
+    "x_beam_center_z": 450,
+    "ab_motor_xy": [
+      [
+        -189,
+        199
+      ],
+      [
+        189,
+        199
+      ]
+    ],
+    "ab_motor_body_z": [
+      393.8,
+      433.8
+    ],
+    "pulley_radius": 8,
+    "y_home_overtravel": 10,
+    "source": "design"
+  },
+  "z_stage": {
+    "linear_bearing_center_below_bar_bottom": 10,
+    "lower_clamp_top_z": 32,
+    "upper_clamp_bottom_z": 408,
+    "upper_clamp_top_z": 420,
+    "screw_support_top_z": 40,
+    "z_motor_body_z": [
+      26,
+      66
+    ],
+    "z_motor_plate_z": [
+      20,
+      26
+    ],
+    "psu_z": [
+      40,
+      70
+    ],
+    "source": "design",
+    "nut_float_radial": 1.1,
+    "upper_clamp_slot_plus_minus": 1.5,
+    "nut_float_note": "4.7 mm holes in the yoke and 3.5 mm in the nut flange around M3 screws; nut_float_ring spreads the screw heads"
+  },
+  "fan_5015": {
+    "size": [
+      51,
+      51,
+      15
+    ],
+    "outlet": [
+      20,
+      15
+    ],
+    "mount_hole_d": 4.3,
+    "voltage": 24,
+    "mass": 40,
+    "source": "nominal"
+  },
+  "fan_3010": {
+    "size": [
+      30,
+      30,
+      10
+    ],
+    "hole_spacing": 24,
+    "mount_hole_d": 3.2,
+    "voltage": 24,
+    "mass": 10,
+    "qty_used": 3,
+    "source": "nominal",
+    "screw": "M2.5x16 self-tapping into 2.1 mm pilots"
+  },
+  "microswitch": {
+    "model": "Omron D2F-01L",
+    "contact_a": 0.1,
+    "contact": "gold alloy, 30 V DC, for the 3.3 V probe input",
+    "size": [
+      12.8,
+      5.8,
+      6.5
+    ],
+    "hole_spacing": 6.5,
+    "hole_d": 2,
+    "mass": 0.5,
+    "source": "nominal"
+  },
+  "magnet": {
+    "diameter": 6,
+    "thickness": 3,
+    "mass": 0.64,
+    "qty_used": 12,
+    "source": "listing; mass calc"
+  },
+  "mainboard": {
+    "model": "BTT SKR Pico V1.0",
+    "size": [
+      85,
+      56
+    ],
+    "hole_offset": 3.5,
+    "hole_spacing": [
+      58,
+      49
+    ],
+    "holes_from_corner": [
+      [
+        3.5,
+        3.5
+      ],
+      [
+        61.5,
+        3.5
+      ],
+      [
+        61.5,
+        52.5
+      ],
+      [
+        3.5,
+        52.5
+      ]
+    ],
+    "screw": "M2.5",
+    "height_with_heatsink": 20,
+    "usb_c_edge": "+X",
+    "bed_output_max_a": 10,
+    "mass": 60,
+    "source": "datasheet (BTT SIZE drawing); 10 A is a third-party figure; screw, height and mass nominal"
+  },
+  "bed_mosfet": {
+    "model": "Hot bed MOSFET expansion board, 25 A",
+    "rated_a": 25,
+    "voltage": 24,
+    "input": "SKR Pico HB (gpio21), 24 V signal",
+    "source": "listing",
+    "mount": [
+      95,
+      47,
+      52
+    ]
+  },
+  "mosfet_mount": {
+    "center": [
+      95,
+      47,
+      52
+    ],
+    "note": "front face of the base crossmember, 2 x M5x8 at X = 49 and 141. Slots take 54x43 and 62.8x37.8 mm hole patterns",
+    "source": "design"
+  },
+  "bed_thermal_cutoff": {
+    "trip_c": 115,
+    "tolerance_c": 5,
+    "type": "normally closed bimetal disc, manual reset",
+    "rated_a": 16,
+    "rated_v": "250 V AC",
+    "mount": "printed bed_cutoff_clamp on the bed spine presses it, over a 1 mm silicone pad, against the bare underside of the bed plate",
+    "note": "in series with the HB +24 V control wire (0.1 A), never in the 9.2 A heater wire: no rating for breaking 24 V direct current was found. It feeds MOSFET IN+ and the coil of bed_cutoff_relay. rated_a is the usual mains rating of this disc family",
+    "source": "listing (KSD301/KSD303 NC manual reset 115 C, eBay 226025325773); current rating nominal"
+  },
+  "bed_cutoff_relay": {
+    "model": "JD2914 type, 24 V, 4 pin, with 12 AWG socket",
+    "coil_v_dc": 24,
+    "contact": "normally open",
+    "contact_a": 40,
+    "contact_v_dc": 24,
+    "coil_diode": true,
+    "coil_a_max": 0.15,
+    "mount": [
+      175,
+      55,
+      57
+    ],
+    "keep_inside": [
+      [
+        151,
+        41,
+        20
+      ],
+      [
+        210,
+        78,
+        77
+      ]
+    ],
+    "purpose": "opens the fused +24 V supply of the bed MOSFET module when the cut-off trips, also when the MOSFET has failed switched on",
+    "note": "bed_relay_mount on the front slot of the base crossmember, 2 x M5x8 with T-nuts; the relay tab is held by 1 x M5x10 and an M5 nyloc nut. The modelled body is a common 28 x 28 x 25 mm cube relay: measure yours. The contact rating is the seller's claim: read it on the relay",
+    "source": "listing"
+  },
+  "fuses": {
+    "bed_a": 15,
+    "board_a": 7.5,
+    "mains_a": 10,
+    "source": "design",
+    "mains_type": "T10A 250 V, 5x20 mm, slow-blow (time-lag)"
+  },
+  "psu": {
+    "model": "Mean Well LRS-350-24",
+    "size": [
+      215,
+      115,
+      30
+    ],
+    "output_v": 24,
+    "output_a": 14.6,
+    "mount_bottom": {
+      "thread": "M4",
+      "max_depth": 3,
+      "spacing": [
+        150,
+        50
+      ],
+      "offset_from_terminal_end_x": 32.5,
+      "offset_y": 32.5
+    },
+    "mount_side": {
+      "thread": "M4",
+      "max_depth": 5,
+      "spacing_x": 150,
+      "offset_x": 32.5,
+      "height": 12.5
+    },
+    "mass": 760,
+    "source": "datasheet",
+    "center_xy": [
+      -85,
+      85
+    ],
+    "terminals": {
+      "count": 9,
+      "pitch": 9.5,
+      "first_from_edge": 10.6,
+      "order": [
+        "L",
+        "N",
+        "FG",
+        "-V",
+        "-V",
+        "-V",
+        "+V",
+        "+V",
+        "+V"
+      ],
+      "source": "Mean Well LRS-350 drawing: 9.5 mm pitch is dimensioned; the distance from the case edge to screw 1 is scaled from the drawing (+/- 1 mm). Counted from the front (-Y) edge"
+    }
+  },
+  "iec_inlet": {
+    "cutout": [
+      47,
+      27.5
+    ],
+    "flange": [
+      58,
+      48
+    ],
+    "mount_hole_spacing": 40,
+    "mass": 35,
+    "source": "nominal; tab count from the listing (switch 2 pins, socket 3 pins)",
+    "switch_contact": "SPST, one pole, in L only",
+    "rear_tabs": [
+      "fused L",
+      "N",
+      "PE",
+      "switch 1",
+      "switch 2"
+    ],
+    "link_wire": "W01a, supplied by the builder: fused L tab to switch tab 1. The inlet has no internal link"
+  },
+  "spool_holder": {
+    "model": "Bambu Lab reusable spool",
+    "od": 200,
+    "width": 68,
+    "bore_id": 55,
+    "loaded_mass_g": 1250,
+    "mount_y": 100,
+    "mount_z": 115,
+    "braced_to": "right-rear column (Z 65, 173) and right bottom beam (Y 4, 60), 4 x M5x10",
+    "design_pull_n": 25,
+    "design_arm_mm": 60,
+    "note": "1 kg filament + 250 g spool; design pull is static weight x 2",
+    "source": "nominal, given in the brief; measure a spool"
+  },
+  "z_load": {
+    "moving_mass_g": 3500,
+    "screw_efficiency": 0.3,
+    "max_n_per_belt_tooth": 5,
+    "note": "mass includes a 1 kg print; the per-tooth limit is a conservative rule of thumb",
+    "max_z_velocity_mm_s": 10
+  },
+  "electrical_load_w": {
+    "bed": 220,
+    "hotend": 60,
+    "motors": 30,
+    "fans_logic": 10
+  },
+  "fasteners": {
+    "m3_insert": {
+      "thread": "M3",
+      "od": 5,
+      "length": 4,
+      "boss_hole_d": 4.4
+    },
+    "schedule": [
+      {
+        "subassembly": "Frame corners (8 printed brackets)",
+        "fastener": "M5 pair",
+        "qty": 48
+      },
+      {
+        "subassembly": "Base crossmember cleats",
+        "fastener": "M5 pair",
+        "qty": 4
+      },
+      {
+        "subassembly": "Bed yokes, spine and gusset",
+        "fastener": "M5 pair",
+        "qty": 10
+      },
+      {
+        "subassembly": "Lower Z mounts and Z motor mount",
+        "fastener": "M5 pair",
+        "qty": 12
+      },
+      {
+        "subassembly": "Upper Z rod clamps (3)",
+        "fastener": "M5 pair",
+        "qty": 6
+      },
+      {
+        "subassembly": "A/B motor mounts (4 each)",
+        "fastener": "M5 pair",
+        "qty": 8
+      },
+      {
+        "subassembly": "Front idler mounts (3 each)",
+        "fastener": "M5 pair",
+        "qty": 6
+      },
+      {
+        "subassembly": "PSU tray and board tray",
+        "fastener": "M5 pair",
+        "qty": 6
+      },
+      {
+        "subassembly": "XY joints to X beam",
+        "fastener": "M5 pair",
+        "qty": 6
+      },
+      {
+        "subassembly": "Feet",
+        "fastener": "M5 pair",
+        "qty": 4
+      },
+      {
+        "subassembly": "Bed MOSFET mount",
+        "fastener": "M5 pair",
+        "qty": 2
+      },
+      {
+        "subassembly": "Bed relay mount",
+        "fastener": "M5 pair",
+        "qty": 2
+      },
+      {
+        "subassembly": "Bed relay tab",
+        "fastener": "M5x10 without T-nut",
+        "qty": 1
+      },
+      {
+        "subassembly": "Bed relay tab",
+        "fastener": "M5 nyloc nut",
+        "qty": 1
+      },
+      {
+        "subassembly": "Bed cable clamps 2, cut-off clamp 1, umbilical mast 2",
+        "fastener": "M5 pair",
+        "qty": 5
+      },
+      {
+        "subassembly": "Spool holder",
+        "fastener": "M5 pair",
+        "qty": 4
+      },
+      {
+        "subassembly": "PTFE guide",
+        "fastener": "M5 pair",
+        "qty": 2
+      },
+      {
+        "subassembly": "Probe dock",
+        "fastener": "M5 pair",
+        "qty": 2
+      },
+      {
+        "subassembly": "Earth bonds on bare aluminium",
+        "fastener": "M5x6 + T-nut",
+        "qty": 22
+      },
+      {
+        "subassembly": "Earth bonds on bare aluminium",
+        "fastener": "M5 serrated washer",
+        "qty": 22
+      },
+      {
+        "subassembly": "Idler shafts",
+        "fastener": "M5x40",
+        "qty": 6
+      },
+      {
+        "subassembly": "Front belt tension screws",
+        "fastener": "M5x18",
+        "qty": 2
+      },
+      {
+        "subassembly": "Idler shafts and tension screws",
+        "fastener": "M5 nyloc nut",
+        "qty": 8
+      },
+      {
+        "subassembly": "XY-joint idlers",
+        "fastener": "Spacer 5x8x10",
+        "qty": 4
+      },
+      {
+        "subassembly": "Front idler pairs",
+        "fastener": "Spacer 5x8x1.5",
+        "qty": 2
+      },
+      {
+        "subassembly": "Lead screw bearings",
+        "fastener": "Shim 8x12x0.5",
+        "qty": 6
+      },
+      {
+        "subassembly": "Linear rails",
+        "fastener": "M3x8 SHCS",
+        "qty": 24
+      },
+      {
+        "subassembly": "Y carriages 8, X carriage 4, Z motor 4, part duct 2",
+        "fastener": "M3x8 SHCS",
+        "qty": 18
+      },
+      {
+        "subassembly": "PSU tray to IEC mount",
+        "fastener": "M3x8 SHCS",
+        "qty": 4
+      },
+      {
+        "subassembly": "Linear rails",
+        "fastener": "M3 T-nut",
+        "qty": 24
+      },
+      {
+        "subassembly": "A/B motors 8, board fan bracket 4, rear extruder screws 2",
+        "fastener": "M3x8 button",
+        "qty": 14
+      },
+      {
+        "subassembly": "Floating Z nuts",
+        "fastener": "M3x20 button",
+        "qty": 12
+      },
+      {
+        "subassembly": "Floating Z nuts",
+        "fastener": "M3 nyloc nut",
+        "qty": 12
+      },
+      {
+        "subassembly": "Bed plate",
+        "fastener": "M3x25 low head",
+        "qty": 4
+      },
+      {
+        "subassembly": "Extruder to backplate, front pair",
+        "fastener": "M3x45",
+        "qty": 2
+      },
+      {
+        "subassembly": "Extruder gearbox plate",
+        "fastener": "M3x8 SHCS",
+        "qty": 1
+      },
+      {
+        "subassembly": "MOSFET module 4, XY-joint plates 4, IEC inlet 2",
+        "fastener": "M3x12",
+        "qty": 10
+      },
+      {
+        "subassembly": "MOSFET module 4, IEC inlet 2, rod clamps 6",
+        "fastener": "M3 hex nut",
+        "qty": 12
+      },
+      {
+        "subassembly": "Klicky toolhead mount",
+        "fastener": "M3x6",
+        "qty": 2
+      },
+      {
+        "subassembly": "Extruder motor ears 2, PSU terminal cover 2, IEC cover 2",
+        "fastener": "M3x10",
+        "qty": 6
+      },
+      {
+        "subassembly": "Extruder tension screw",
+        "fastener": "M3x16",
+        "qty": 1
+      },
+      {
+        "subassembly": "Bed yoke caps 12, front upper clamps 2, blower 2",
+        "fastener": "M3x20 SHCS",
+        "qty": 16
+      },
+      {
+        "subassembly": "Lower clamps 3, rear upper clamp 1",
+        "fastener": "M3x25 SHCS",
+        "qty": 4
+      },
+      {
+        "subassembly": "Blower 2, extruder tension screw 1",
+        "fastener": "M3 washer",
+        "qty": 3
+      },
+      {
+        "subassembly": "PSU to tray",
+        "fastener": "M4x8",
+        "qty": 2
+      },
+      {
+        "subassembly": "PSU to tray",
+        "fastener": "M4 washer 0.8 mm",
+        "qty": 2
+      },
+      {
+        "subassembly": "Hotend to backplate",
+        "fastener": "M2.5x6 button",
+        "qty": 2
+      },
+      {
+        "subassembly": "Hotend to backplate",
+        "fastener": "M2.5 washer 0.5 mm",
+        "qty": 2
+      },
+      {
+        "subassembly": "SKR Pico",
+        "fastener": "M2.5x5",
+        "qty": 4
+      },
+      {
+        "subassembly": "3010 fans, hotend 1 and board 2",
+        "fastener": "M2.5x16 self-tapping",
+        "qty": 6
+      },
+      {
+        "subassembly": "Klicky switch",
+        "fastener": "M2x10",
+        "qty": 2
+      },
+      {
+        "subassembly": "XY joints, split line",
+        "fastener": "Dowel 4x10",
+        "qty": 4
+      },
+      {
+        "subassembly": "Printed parts (all), counted in the CAD",
+        "fastener": "M3 insert",
+        "qty": 46
+      }
+    ],
+    "purchased": {
+      "M5 pair": 138,
+      "M5x10 without T-nut": 1,
+      "M5x6 + T-nut": 22,
+      "M5 serrated washer": 100,
+      "M5x40": 10,
+      "M5x18": 20,
+      "M5 nyloc nut": 20,
+      "Spacer 5x8x10": 4,
+      "Spacer 5x8x1.5": 6,
+      "Shim 8x12x0.5": 20,
+      "M3x8 SHCS": 60,
+      "M3 T-nut": 25,
+      "M3x8 button": 20,
+      "M3x20 button": 20,
+      "M3 nyloc nut": 20,
+      "M3x25 low head": 50,
+      "M3x45": 10,
+      "M3x12": 20,
+      "M3 hex nut": 20,
+      "M3x6": 20,
+      "M3x10": 20,
+      "M3x16": 20,
+      "M3x20 SHCS": 20,
+      "M3x25 SHCS": 20,
+      "M3 washer": 20,
+      "M4x8": 20,
+      "M4 washer 0.8 mm": 50,
+      "M2.5x5": 50,
+      "M2.5x16 self-tapping": 100,
+      "M2x10": 20,
+      "Dowel 4x10": 10,
+      "M3 insert": 100,
+      "M2.5x6 button": 20,
+      "M2.5 washer 0.5 mm": 100
+    },
+    "purchased_note": "160 M5 T-nuts: 22 for the earth bonds, 138 for 127 mechanical joints. Screws: 80 M5x8, 60 M5x10 (one goes into the tab of the bed relay with a nyloc nut), 40 M5x6",
+    "source": "design",
+    "m5_screw": {
+      "type": "plain socket head cap screw (ISO 4762 / DIN 912)",
+      "head_d": 8.5,
+      "head_height": 5.0,
+      "max_head_d": 9.2,
+      "lengths": {
+        "M5x8": 80,
+        "M5x10": 60
+      },
+      "note": "never use the 11.8 mm flanged button heads: they foul the 9.2 mm counterbores. An ISO 7380 M5 button head may be up to 9.5 mm, so measure before substituting"
+    }
+  },
+  "pricing": {
+    "grades": {
+      "A": "read on vendor page this session",
+      "B": "price shown by the search index for the listing, not a cart price",
+      "E": "estimate"
+    },
+    "captured": "2026-12-25; idlers, shims, probe switch, magnet, 22 AWG wire, cut-off, pad, relay, M4 washers and M2.5 screws 2026-12-26",
+    "excludes": [
+      "shipping",
+      "sales tax",
+      "import duty unless noted",
+      "IEC mains cord",
+      "USB-C data cable",
+      "JST crimp tool",
+      "filament"
+    ],
+    "items": {
+      "FRM-01": {
+        "grade": "B",
+        "lowest_price_seen_usd": 60.5
+      },
+      "XY-01": {
+        "grade": "A",
+        "lowest_price_seen_usd": 63.67
+      },
+      "XY-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.23
+      },
+      "XY-03": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.45
+      },
+      "XY-04": {
+        "grade": "A",
+        "lowest_price_seen_usd": 4.74
+      },
+      "XY-05": {
+        "grade": "A",
+        "lowest_price_seen_usd": 1.16
+      },
+      "XY-06": {
+        "grade": "B",
+        "lowest_price_seen_usd": 6.29
+      },
+      "XY-07": {
+        "grade": "A",
+        "lowest_price_seen_usd": 1.58
+      },
+      "Z-01": {
+        "grade": "A",
+        "lowest_price_seen_usd": 36.0
+      },
+      "Z-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 17.09
+      },
+      "Z-03": {
+        "grade": "B",
+        "lowest_price_seen_usd": 11.44
+      },
+      "Z-04": {
+        "grade": "B",
+        "lowest_price_seen_usd": 3.27
+      },
+      "Z-05": {
+        "grade": "A",
+        "lowest_price_seen_usd": 6.39
+      },
+      "Z-06": {
+        "grade": "A",
+        "lowest_price_seen_usd": 9.99
+      },
+      "Z-07": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.97
+      },
+      "Z-08": {
+        "grade": "A",
+        "lowest_price_seen_usd": 5.97
+      },
+      "Z-09": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.99
+      },
+      "Z-10": {
+        "grade": "B",
+        "lowest_price_seen_usd": 13.0
+      },
+      "MOT-01": {
+        "grade": "B",
+        "lowest_price_seen_usd": 39.0
+      },
+      "MOT-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 15.99
+      },
+      "TH-01": {
+        "grade": "B",
+        "lowest_price_seen_usd": 11.83
+      },
+      "TH-02": {
+        "grade": "A",
+        "lowest_price_seen_usd": 14.63
+      },
+      "TH-03": {
+        "grade": "B",
+        "lowest_price_seen_usd": 9.99
+      },
+      "TH-04": {
+        "grade": "B",
+        "lowest_price_seen_usd": 19.47
+      },
+      "TH-05": {
+        "grade": "B",
+        "lowest_price_seen_usd": 0.98
+      },
+      "TH-06": {
+        "grade": "B",
+        "lowest_price_seen_usd": 9.99
+      },
+      "TH-07": {
+        "grade": "B",
+        "lowest_price_seen_usd": 1.09
+      },
+      "BED-01": {
+        "grade": "B",
+        "lowest_price_seen_usd": 17.03
+      },
+      "BED-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 9.57
+      },
+      "BED-06": {
+        "grade": "B",
+        "lowest_price_seen_usd": 18.99
+      },
+      "BED-03": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.69
+      },
+      "BED-04": {
+        "grade": "B",
+        "lowest_price_seen_usd": 6.59
+      },
+      "BED-05": {
+        "grade": "B",
+        "lowest_price_seen_usd": 10.27
+      },
+      "ELE-01": {
+        "grade": "B",
+        "lowest_price_seen_usd": 22.24
+      },
+      "ELE-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 31.4
+      },
+      "ELE-03": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.99
+      },
+      "ELE-04": {
+        "grade": "B",
+        "lowest_price_seen_usd": 12.98
+      },
+      "ELE-05": {
+        "grade": "B",
+        "lowest_price_seen_usd": 18.39
+      },
+      "ELE-06": {
+        "grade": "B",
+        "lowest_price_seen_usd": 8.09
+      },
+      "ELE-07": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.29
+      },
+      "ELE-08": {
+        "grade": "B",
+        "lowest_price_seen_usd": 7.82
+      },
+      "ELE-09": {
+        "grade": "A",
+        "lowest_price_seen_usd": 3.09
+      },
+      "ELE-10": {
+        "grade": "B",
+        "lowest_price_seen_usd": 11.19
+      },
+      "ELE-11": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.49
+      },
+      "ELE-12": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.49
+      },
+      "ELE-13": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.49
+      },
+      "ELE-14": {
+        "grade": "B",
+        "lowest_price_seen_usd": 19.99
+      },
+      "ELE-15": {
+        "grade": "B",
+        "lowest_price_seen_usd": 8.99
+      },
+      "ELE-16": {
+        "grade": "B",
+        "lowest_price_seen_usd": 9.55
+      },
+      "ELE-17": {
+        "grade": "B",
+        "lowest_price_seen_usd": 8.42
+      },
+      "ELE-18": {
+        "grade": "B",
+        "lowest_price_seen_usd": 15.3
+      },
+      "ELE-19": {
+        "grade": "B",
+        "lowest_price_seen_usd": 9.89
+      },
+      "FAS-01": {
+        "grade": "A",
+        "lowest_price_seen_usd": 5.85
+      },
+      "FAS-06": {
+        "grade": "A",
+        "lowest_price_seen_usd": 2.73
+      },
+      "FAS-02": {
+        "grade": "B",
+        "lowest_price_seen_usd": 7.89
+      },
+      "FAS-04": {
+        "grade": "B",
+        "lowest_price_seen_usd": 5.42
+      },
+      "FAS-05": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.39
+      },
+      "FAS-07": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-08": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.99
+      },
+      "FAS-09": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.99
+      },
+      "FAS-10": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.79
+      },
+      "FAS-11": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.78
+      },
+      "FAS-12": {
+        "grade": "B",
+        "lowest_price_seen_usd": 6.19
+      },
+      "FAS-13": {
+        "grade": "A",
+        "lowest_price_seen_usd": 1.17
+      },
+      "FAS-14": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-15": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.39
+      },
+      "FAS-16": {
+        "grade": "A",
+        "lowest_price_seen_usd": 1.69
+      },
+      "FAS-17": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.39
+      },
+      "FAS-18": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.39
+      },
+      "FAS-19": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-20": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-21": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.79
+      },
+      "FAS-22": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.39
+      },
+      "FAS-23": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.69
+      },
+      "FAS-24": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-25": {
+        "grade": "B",
+        "lowest_price_seen_usd": 2.29
+      },
+      "FAS-26": {
+        "grade": "B",
+        "lowest_price_seen_usd": 2.99
+      },
+      "FAS-27": {
+        "grade": "B",
+        "lowest_price_seen_usd": 1.58
+      },
+      "FAS-28": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "FAS-29": {
+        "grade": "A",
+        "lowest_price_seen_usd": 0.49
+      },
+      "TH-08": {
+        "grade": "B",
+        "lowest_price_seen_usd": 7.99
+      },
+      "TH-09": {
+        "grade": "B",
+        "lowest_price_seen_usd": 3.61
+      },
+      "FAS-30": {
+        "grade": "B",
+        "lowest_price_seen_usd": 1.64
+      },
+      "FAS-31": {
+        "grade": "B",
+        "lowest_price_seen_usd": 2.74
+      }
+    }
+  },
+  "scenarios": {
+    "donor_used_ender3_max": {
+      "donor_price_seen_usd": 90.0,
+      "donor_url": "https://www.ebay.com/shop/ender-3-max?_nkw=ender+3+max",
+      "lines_dropped": [
+        "MOT-01",
+        "MOT-02",
+        "TH-01",
+        "TH-02",
+        "TH-03",
+        "TH-07",
+        "TH-08",
+        "TH-09",
+        "BED-01",
+        "BED-02",
+        "BED-06",
+        "BED-03",
+        "ELE-01",
+        "ELE-02",
+        "ELE-03",
+        "ELE-04",
+        "ELE-05",
+        "ELE-06",
+        "ELE-07",
+        "ELE-11",
+        "ELE-12",
+        "ELE-13",
+        "ELE-14",
+        "ELE-15",
+        "ELE-16",
+        "ELE-19",
+        "FAS-30",
+        "FAS-31"
+      ],
+      "note": "Donor supplies motors, Bowden extruder, hotend, fan, bed, board, PSU and wiring. Loses direct drive, sensorless homing and the TZ-V6. Keeps the thermal cut-off and earth jumpers, because the frame is new"
+    }
+  },
+  "mains_sleeve": {
+    "over": [
+      "W01b",
+      "W02"
+    ],
+    "length_mm": 130,
+    "open_run_mm": 95,
+    "min_inside_each_cover_mm": 10,
+    "rating_v": 300,
+    "max_od_mm": 7.0,
+    "material": "PVC or silicone rubber, smooth and solid, not braided",
+    "source": "design: the outer jacket pulled off the ELE-09 lead, or bought tube of the same size"
+  }
+}

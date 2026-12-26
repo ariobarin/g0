@@ -1,0 +1,573 @@
+{
+ "verdict": "PASS",
+ "passed": 24,
+ "total": 24,
+ "failing": [],
+ "inputs_sha256": "de4ce94540f8b86c090bfdbf92a1d38e05a47e15a9de35443395436aaf9e58a7",
+ "gates": [
+  {
+   "id": "belt_a_invariant",
+   "name": "Belt A (Z 456) length change over 20,625 positions",
+   "pass": true,
+   "measured": "4.5e-13 mm",
+   "limit": "< 0.0001 mm",
+   "detail": "1606.648 mm long, 10.0 teeth on the motor pulley"
+  },
+  {
+   "id": "belt_a_cad_parity",
+   "name": "Belt A length, this solver against the CAD path",
+   "pass": true,
+   "measured": "0.0e+00 mm",
+   "limit": "< 1e-6 mm",
+   "detail": ""
+  },
+  {
+   "id": "belt_b_invariant",
+   "name": "Belt B (Z 446) length change over 20,625 positions",
+   "pass": true,
+   "measured": "4.5e-13 mm",
+   "limit": "< 0.0001 mm",
+   "detail": "1606.648 mm long, 10.0 teeth on the motor pulley"
+  },
+  {
+   "id": "belt_b_cad_parity",
+   "name": "Belt B length, this solver against the CAD path",
+   "pass": true,
+   "measured": "0.0e+00 mm",
+   "limit": "< 1e-6 mm",
+   "detail": ""
+  },
+  {
+   "id": "belt_planes",
+   "name": "Belts A and B run in separate planes",
+   "pass": true,
+   "measured": "10 mm apart",
+   "limit": "> 7 mm",
+   "detail": ""
+  },
+  {
+   "id": "belt_check_can_fail",
+   "name": "The length check notices a pulley 0.2 mm out of line",
+   "pass": true,
+   "measured": "at least 2.0e-04 mm",
+   "limit": "> 0.0001 mm",
+   "detail": "worst is the joint idler, far side: 0.0005 mm, 0.00 N on 45 N of tension"
+  },
+  {
+   "id": "motor_map",
+   "name": "Each Klipper stepper drives the belt it is meant to",
+   "pass": true,
+   "measured": "matched",
+   "limit": "X+Y and X-Y on the right motors",
+   "detail": "socket X sends X+Y to Motor B, rear right, whose belt needs X+Y; socket Y sends X-Y to Motor A, rear left, whose belt needs X-Y"
+  },
+  {
+   "id": "ptfe_cad",
+   "name": "Tube as drawn, tightest bend over 1125 positions",
+   "pass": true,
+   "measured": "52.9 mm at X -150, Y -177, any Z",
+   "limit": ">= 40 mm",
+   "detail": "still passes if the tube is 10 mm short, in steps of 10 mm"
+  },
+  {
+   "id": "ptfe_elastica",
+   "name": "Tube as an elastic rod, tightest bend",
+   "pass": true,
+   "measured": "50.5 mm at X -150, Y -177",
+   "limit": ">= 40 mm",
+   "detail": ""
+  },
+  {
+   "id": "ptfe_travel_limits",
+   "name": "Tightest bend at the home, stop and dock positions",
+   "pass": true,
+   "measured": "50.5 mm",
+   "limit": ">= 40 mm",
+   "detail": ""
+  },
+  {
+   "id": "cube_gcode",
+   "name": "Sliced cube: G-code errors in 22377 moves",
+   "pass": true,
+   "measured": 0,
+   "limit": "0",
+   "detail": ""
+  },
+  {
+   "id": "cube_steps",
+   "name": "Sliced cube: peak step rate, all motors together",
+   "pass": true,
+   "measured": "44.7 kHz",
+   "limit": "<= 1286 kHz",
+   "detail": "fastest A/B motor 33.9 kHz at 16x and 636 rpm, Z 300 rpm"
+  },
+  {
+   "id": "cube_torque",
+   "name": "Sliced cube: smallest A/B torque factor",
+   "pass": true,
+   "measured": "5.23",
+   "limit": ">= 1.5",
+   "detail": "stepper_x needs 0.039 of 0.202 N.m at 422 mm/s belt speed, line 6629"
+  },
+  {
+   "id": "cube_flow",
+   "name": "Sliced cube: peak melt flow",
+   "pass": true,
+   "measured": "18.00 mm3/s",
+   "limit": "<= 24 mm3/s",
+   "detail": ""
+  },
+  {
+   "id": "cube_ay",
+   "name": "Sliced cube: peak Y acceleration",
+   "pass": true,
+   "measured": "4300 mm/s2",
+   "limit": "<= 4300 mm/s2",
+   "detail": ""
+  },
+  {
+   "id": "cube_roundtrip",
+   "name": "Sliced cube: XY recovered from whole motor steps",
+   "pass": true,
+   "measured": "0.0060 mm",
+   "limit": "<= 0.0125 mm (1 step)",
+   "detail": ""
+  },
+  {
+   "id": "stress_gcode",
+   "name": "8-corner stress run: G-code errors in 287 moves",
+   "pass": true,
+   "measured": 0,
+   "limit": "0",
+   "detail": ""
+  },
+  {
+   "id": "stress_steps",
+   "name": "8-corner stress run: peak step rate, all motors together",
+   "pass": true,
+   "measured": "53.7 kHz",
+   "limit": "<= 1286 kHz",
+   "detail": "fastest A/B motor 33.9 kHz at 16x and 636 rpm, Z 300 rpm"
+  },
+  {
+   "id": "stress_torque",
+   "name": "8-corner stress run: smallest A/B torque factor",
+   "pass": true,
+   "measured": "5.24",
+   "limit": ">= 1.5",
+   "detail": "stepper_x needs 0.039 of 0.202 N.m at 423 mm/s belt speed, line 243"
+  },
+  {
+   "id": "stress_flow",
+   "name": "8-corner stress run: peak melt flow",
+   "pass": true,
+   "measured": "23.98 mm3/s",
+   "limit": "<= 24 mm3/s",
+   "detail": ""
+  },
+  {
+   "id": "stress_ay",
+   "name": "8-corner stress run: peak Y acceleration",
+   "pass": true,
+   "measured": "4300 mm/s2",
+   "limit": "<= 4300 mm/s2",
+   "detail": ""
+  },
+  {
+   "id": "stress_roundtrip",
+   "name": "8-corner stress run: XY recovered from whole motor steps",
+   "pass": true,
+   "measured": "0.0000 mm",
+   "limit": "<= 0.0125 mm (1 step)",
+   "detail": ""
+  },
+  {
+   "id": "stress_corners",
+   "name": "Stress run reaches all 8 corners of the CAD volume",
+   "pass": true,
+   "measured": "300 x 300 x 300 mm",
+   "limit": "300 x 300 x 300 mm",
+   "detail": ""
+  },
+  {
+   "id": "z_torque",
+   "name": "Z motor torque factor, lifting the full bed at top speed",
+   "pass": true,
+   "measured": "3.80",
+   "limit": ">= 1.5",
+   "detail": ""
+  }
+ ],
+ "belts": {
+  "grid": [
+   25,
+   25
+  ],
+  "random_positions": 20000,
+  "x_mm": [
+   -150.0,
+   150.0
+  ],
+  "y_mm": [
+   -177.0,
+   123.0
+  ],
+  "A": {
+   "z_mm": 456.0,
+   "length_mm": 1606.648144264486,
+   "max_deviation_mm": 4.547473508864641e-13,
+   "worst_at_xy": [
+    -146.96966684557776,
+    -79.07714367290677
+   ],
+   "wrap_deg": {
+    "clamp nose": [
+     90.0,
+     90.0
+    ],
+    "joint idler, motor side": [
+     90.0,
+     90.0
+    ],
+    "motor": [
+     180.0,
+     180.0
+    ],
+    "front idler, motor side": [
+     90.0,
+     90.0
+    ],
+    "front idler, far side": [
+     90.0,
+     90.0
+    ],
+    "joint idler, far side": [
+     90.0,
+     90.0
+    ],
+    "clamp nose, far side": [
+     90.0,
+     90.0
+    ]
+   },
+   "motor_teeth_engaged": 10.0,
+   "motor_run_per_mm_xy": [
+    1.0,
+    -1.0
+   ],
+   "motor_run_nonlinearity_mm": 3.979039320256561e-13,
+   "cad_path_difference_mm": 0.0
+  },
+  "B": {
+   "z_mm": 446.0,
+   "length_mm": 1606.648144264486,
+   "max_deviation_mm": 4.547473508864641e-13,
+   "worst_at_xy": [
+    -60.79546017989415,
+    -169.47716357217482
+   ],
+   "wrap_deg": {
+    "clamp nose": [
+     90.0,
+     90.0
+    ],
+    "joint idler, motor side": [
+     90.0,
+     90.0
+    ],
+    "motor": [
+     180.0,
+     180.0
+    ],
+    "front idler, motor side": [
+     90.0,
+     90.0
+    ],
+    "front idler, far side": [
+     90.0,
+     90.0
+    ],
+    "joint idler, far side": [
+     90.0,
+     90.0
+    ],
+    "clamp nose, far side": [
+     90.0,
+     90.0
+    ]
+   },
+   "motor_teeth_engaged": 10.0,
+   "motor_run_per_mm_xy": [
+    -1.0,
+    -1.0
+   ],
+   "motor_run_nonlinearity_mm": 3.979039320256561e-13,
+   "cad_path_difference_mm": 0.0
+  },
+  "placement_errors": {
+   "joint idler, motor side": {
+    "offset_x_mm": 0.2,
+    "length_change_mm": 0.00020424004242158844,
+    "tension_change_n": 0.0015361787133527536
+   },
+   "joint idler, far side": {
+    "offset_x_mm": 0.2,
+    "length_change_mm": 0.0005033433992593928,
+    "tension_change_n": 0.003784923442702533
+   },
+   "motor": {
+    "offset_x_mm": 0.2,
+    "length_change_mm": 0.00020434810517144797,
+    "tension_change_n": 0.0015368001253098964
+   },
+   "front idler, far side": {
+    "offset_x_mm": 0.2,
+    "length_change_mm": 0.0005033433992593928,
+    "tension_change_n": 0.003784923442702533
+   }
+  }
+ },
+ "motor_map": {
+  "motors": {
+   "X": {
+    "wired_to": "Motor B, rear right",
+    "belt": "B",
+    "belt_needs": [
+     -1.0,
+     -1.0
+    ],
+    "klipper_sends": [
+     1.0,
+     1.0
+    ],
+    "match": true
+   },
+   "Y": {
+    "wired_to": "Motor A, rear left",
+    "belt": "A",
+    "belt_needs": [
+     1.0,
+     -1.0
+    ],
+    "klipper_sends": [
+     1.0,
+     -1.0
+    ],
+    "match": true
+   }
+  },
+  "commanded_to_actual_xy": {
+   "dir_x +1, dir_y +1": [
+    [
+     0.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     0.0
+    ]
+   ],
+   "dir_x +1, dir_y -1": [
+    [
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0
+    ]
+   ],
+   "dir_x -1, dir_y +1": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "dir_x -1, dir_y -1": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ]
+  },
+  "working_dir_settings": [
+   "dir_x -1, dir_y +1"
+  ]
+ },
+ "ptfe": {
+  "grid": [
+   15,
+   15,
+   5
+  ],
+  "free_length_mm": 670.0,
+  "guide_end_mm": [
+   287.5,
+   186.0,
+   450.0
+  ],
+  "collet_z_mm": 550.0,
+  "z_effect": "none: the bed moves in Z, the head does not, so the five Z layers are identical",
+  "cad_spline": {
+   "min_radius_mm": 52.90775132274133,
+   "worst_at_xy": [
+    -150.0,
+    -177.0
+   ],
+   "worst_at_z": "any",
+   "max_radius_mm": 180.8876532885672
+  },
+  "elastica": {
+   "min_radius_mm": 50.54488044928825,
+   "worst_at_xy": [
+    -150.0,
+    -177.0
+   ],
+   "max_radius_mm": 169.58794093321802,
+   "assumes": "naturally straight tube, both ends vertical, no weight, not tied to the umbilical"
+  },
+  "outside_print_area": {
+   "Y home, X min": {
+    "cad_mm": 126.20900420546552,
+    "elastica_mm": 135.5867616152579
+   },
+   "Y home, X max": {
+    "cad_mm": 73.68047570421896,
+    "elastica_mm": 86.8522769648748
+   },
+   "X stop left, front": {
+    "cad_mm": 52.803852367945545,
+    "elastica_mm": 50.46375252794661
+   },
+   "probe dock": {
+    "cad_mm": 130.33017047067065,
+    "elastica_mm": 167.11692167037774
+   }
+  },
+  "min_radius_mm_by_length_error_mm": {
+   "-40": 26.663880743885695,
+   "-30": 32.950692768177014,
+   "-20": 39.445884378694835,
+   "-10": 46.10973707030196,
+   "0": 52.90775132274133,
+   "10": 59.80924885789114,
+   "20": 66.78648238926635,
+   "30": 73.81403893159866,
+   "40": 75.62283054739488
+  },
+  "length_error_tolerated_mm": 10
+ },
+ "drive": {
+  "limits": {
+   "step_rate_hz": 1285714.2857142857,
+   "rp2040_benchmark_hz": 2571428.5714285714,
+   "torque_factor": 1.5,
+   "flow_mm3_s": 24.0,
+   "ay_mm_s2": 4300.0
+  },
+  "moving_mass_kg": {
+   "x": 0.4008,
+   "y": 1.13421
+  },
+  "fea_variants_below_the_y_limit_mm_s2": {
+   "panels": 4164.8,
+   "belt_low": 3712.6
+  },
+  "not_modelled": "input-shaper overshoot, pressure advance, mid-band motor resonance",
+  "cube": {
+   "moves": 22377,
+   "motion_time_s": 805.9221661829414,
+   "gcode_errors": [],
+   "xyz_min": [
+    10.0,
+    5.0,
+    0.2
+   ],
+   "xyz_max": [
+    164.675,
+    290.0,
+    280.0
+   ],
+   "peak_path_speed_mm_s": 300.0,
+   "peak_path_accel_mm_s2": 4300.0,
+   "peak_ax_mm_s2": 4300.0,
+   "peak_ay_mm_s2": 4300.0,
+   "peak_step_rate_hz": {
+    "stepper_x": 33941.12549695428,
+    "stepper_y": 25953.34627418938,
+    "stepper_z": 16000.0,
+    "extruder": 25775.921943925234
+   },
+   "peak_total_step_rate_hz": 44704.50487691125,
+   "peak_motor_rpm": {
+    "stepper_x": 636.3961030678927,
+    "stepper_y": 486.6252426410509,
+    "stepper_z": 300.0
+   },
+   "peak_torque_needed_nm": 0.038791149846458185,
+   "min_torque_factor": {
+    "value": 5.234956271879332,
+    "motor": "stepper_x",
+    "needed_nm": 0.03865732027377602,
+    "available_nm": 0.2023693812212518,
+    "belt_speed_mm_s": 422.10519145511086,
+    "gcode_line": 6629
+   },
+   "peak_flow_mm3_s": 18.00018099366231,
+   "extruded_mm3": 3367.20121685099,
+   "motor_roundtrip_error_mm": 0.006000000000000227
+  },
+  "stress": {
+   "moves": 287,
+   "motion_time_s": 1130.8023838540078,
+   "gcode_errors": [],
+   "xyz_min": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "xyz_max": [
+    300.0,
+    300.0,
+    300.0
+   ],
+   "peak_path_speed_mm_s": 300.0,
+   "peak_path_accel_mm_s2": 4300.0,
+   "peak_ax_mm_s2": 4300.0,
+   "peak_ay_mm_s2": 4300.0,
+   "peak_step_rate_hz": {
+    "stepper_x": 33941.12549695428,
+    "stepper_y": 33941.12549695428,
+    "stepper_z": 16000.0,
+    "extruder": 25775.921943925234
+   },
+   "peak_total_step_rate_hz": 53709.68747760807,
+   "peak_motor_rpm": {
+    "stepper_x": 636.3961030678927,
+    "stepper_y": 636.3961030678927,
+    "stepper_z": 300.0
+   },
+   "peak_torque_needed_nm": 0.03862223802441084,
+   "min_torque_factor": {
+    "value": 5.2395420050455215,
+    "motor": "stepper_x",
+    "needed_nm": 0.03862223802441084,
+    "available_nm": 0.20236283845776695,
+    "belt_speed_mm_s": 422.52170377855674,
+    "gcode_line": 243
+   },
+   "peak_flow_mm3_s": 23.976001462060836,
+   "extruded_mm3": 168.6825622390431,
+   "motor_roundtrip_error_mm": 2.3092638912203256e-14
+  },
+  "z_torque_factor": 3.800361665208958
+ }
+}

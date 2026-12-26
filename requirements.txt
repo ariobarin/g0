@@ -1,0 +1,13 @@
+# Python 3.12. These are the versions the published results were made with.
+cadquery==2.8.0
+cadquery-ocp==7.9.3.1.1
+vtk==9.6.2
+numpy==2.5.5
+scipy==1.18.1
+numba==0.68.1
+trimesh==5.2.6
+matplotlib==3.11.2
+pillow==13.0.0
+PyYAML==6.0.5
+Jinja2==3.1.6
+pytest==9.2.0

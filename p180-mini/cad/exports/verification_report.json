@@ -1,0 +1,1394 @@
+{
+ "ok": true,
+ "checks": {
+  "params": {
+   "ok": true,
+   "summary": "39/39 checks passed",
+   "seconds": 0.3
+  },
+  "stand": {
+   "ok": true,
+   "summary": "centre of mass stays 50 mm inside the feet; frame with spool, without bed sweep: 481 x 340 x 370 mm",
+   "seconds": 17.0
+  },
+  "solids": {
+   "ok": true,
+   "summary": "367 parts, 389 solids, 16 unique printed parts, 30 printed pieces",
+   "bad": [],
+   "seconds": 1.5
+  },
+  "screws": {
+   "ok": true,
+   "summary": "132 screws in range; no screw enters the PSU case (0 of 3 mm)",
+   "by_target": {
+    "slot": {
+     "count": 59,
+     "min_mm": 3.5,
+     "max_mm": 4.0,
+     "limit_mm": 5.5
+    },
+    "nyloc_m5": {
+     "count": 4,
+     "min_mm": 11.0,
+     "max_mm": 11.5,
+     "limit_mm": 15.0
+    },
+    "insert": {
+     "count": 15,
+     "min_mm": 3.0,
+     "max_mm": 6.0,
+     "limit_mm": 7.0
+    },
+    "slot_m3": {
+     "count": 16,
+     "min_mm": 4.5,
+     "max_mm": 4.5,
+     "limit_mm": 5.5
+    },
+    "nema17": {
+     "count": 12,
+     "min_mm": 4.0,
+     "max_mm": 4.0,
+     "limit_mm": 4.3
+    },
+    "carriage": {
+     "count": 16,
+     "min_mm": 2.5,
+     "max_mm": 3.0,
+     "limit_mm": 3.3
+    },
+    "nyloc_m3": {
+     "count": 10,
+     "min_mm": 6.0,
+     "max_mm": 6.5,
+     "limit_mm": 8.0
+    }
+   },
+   "accepted_short": {
+    "J24": 3.0
+   },
+   "bad": [],
+   "seconds": 0.0
+  },
+  "mains": {
+   "ok": true,
+   "summary": "8 barriers centred at 9.5 mm pitch, mains wall 100% solid, 5 inlet blades on the mains side",
+   "barriers": [
+    {
+     "between": "1|2",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "2|3",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "3|4",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 3.0,
+     "closed": true
+    },
+    {
+     "between": "4|5",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "5|6",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "6|7",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "7|8",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    },
+    {
+     "between": "8|9",
+     "centre_error_mm": 0.0,
+     "thickness_mm": 1.6,
+     "closed": true
+    }
+   ],
+   "bad": [],
+   "seconds": 0.2
+  },
+  "terminals": {
+   "ok": true,
+   "summary": "0 clashes for 5 receptacles, 3 forks and 8 wires; 24.1 mm behind the blades, bent wires stay 0.6 mm off the wall, PSU leads pass 0.3 mm from the receptacles, tightest centre-line bend 7.2 mm on 2.8 mm wire; control in the old position: 5 of 5 receptacles hit the wall",
+   "blade_room_mm": 24.05,
+   "wire_to_wall_mm": 0.65,
+   "lead_gap_mm": 0.29,
+   "tightest_bend_mm": 7.2,
+   "sizes": {
+    "receptacle": [
+     20.0,
+     8.5,
+     5.5
+    ],
+    "fork_l": 21.0,
+    "fork_barrel_d": 5.6,
+    "wire_od": 2.8,
+    "wire_bend_r": 8.0,
+    "lead_bend_r": 7.2,
+    "source": "nominal: insulated 6.3 mm female receptacle, insulated #6 fork, 18 AWG 600 V wire. The leads of the bought inlet are not published, measure them"
+   },
+   "bad": [],
+   "seconds": 3.0
+  },
+  "zstop": {
+   "ok": true,
+   "summary": "free by 1.3 mm at Z 180, contact at Z 181.3 with 1.0 mm of rail left; 0.5 mm further it overlaps by 78 mm3",
+   "bad": [],
+   "seconds": 3.1
+  },
+  "duct": {
+   "ok": true,
+   "summary": "outlets 45.0 + 45.0 = 90.0 mm2 (target 85 to 95)",
+   "areas_mm2": {
+    "front": 45.0,
+    "right": 45.0
+   },
+   "seconds": 0.1
+  },
+  "touch": {
+   "ok": true,
+   "summary": "12 mm finger stays 9.0 mm away from live mains metal with the cover on (control without cover: 0.0 mm)",
+   "nearest_mm": 9.0,
+   "control_mm": -6.0,
+   "grid_mm": 0.5,
+   "seconds": 16.3
+  },
+  "clash": {
+   "ok": true,
+   "summary": "0 clashes, 0 errors in 12 poses (365 rigid parts, 920 exact booleans); control pose finds 5",
+   "poses": {
+    "home_X0_Y0_Z0": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 774
+    },
+    "centre_Z90": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 731
+    },
+    "X_min_bed_front_Z0": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 785
+    },
+    "X_max_bed_front_Z0": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 790
+    },
+    "X_min_bed_rear_Z0": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 782
+    },
+    "X_max_bed_rear_Z0": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 787
+    },
+    "X_min_bed_front_Ztop": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 751
+    },
+    "X_max_bed_front_Ztop": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 756
+    },
+    "X_min_bed_rear_Ztop": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 747
+    },
+    "X_max_bed_rear_Ztop": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 752
+    },
+    "print_corner_Z20": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 776
+    },
+    "print_corner_Z140": {
+     "clashes": 0,
+     "errors": 0,
+     "pairs": 739
+    }
+   },
+   "found": {},
+   "excluded_flexible": [
+    "ptfe_tube",
+    "toolhead_harness"
+   ],
+   "intended_overlaps_allowed": 0,
+   "seconds": 39.2
+  },
+  "insertion": {
+   "ok": true,
+   "controls": [
+    {
+     "path": "CONTROL, wrong order: arm screws with the bracket already on the tower",
+     "moving_parts": 4,
+     "against": 8,
+     "not_fitted": [],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": false,
+     "status": "trapped",
+     "max_overlap_mm3": 198.481,
+     "first_contact_mm": 8.02
+    }
+   ],
+   "summary": "38 of 38 paths clear; control, arm screws after the bracket is on the tower: blocked, as it should be; HGX gear bay: clear",
+   "paths": [
+    {
+     "path": "HGX reduction gear out of the open bay, cover on",
+     "moving_parts": 1,
+     "against": 4,
+     "not_fitted": [],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "HGX front cover",
+     "moving_parts": 1,
+     "against": 0,
+     "not_fitted": [
+      "hgx_reduction_gear"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "HGX drive gear",
+     "moving_parts": 1,
+     "against": 2,
+     "not_fitted": [
+      "hgx_front_cover",
+      "hgx_reduction_gear"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "HGX idler gear",
+     "moving_parts": 1,
+     "against": 2,
+     "not_fitted": [
+      "hgx_front_cover",
+      "hgx_reduction_gear"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "HGX extruder onto the deck",
+     "moving_parts": 10,
+     "against": 0,
+     "not_fitted": [
+      "M3x12_extruder_L",
+      "M3x12_extruder_R"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 80,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "extruder screws and hex key through the body",
+     "moving_parts": 2,
+     "against": 5,
+     "not_fitted": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 80,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "cowl lock screw",
+     "moving_parts": 1,
+     "against": 3,
+     "not_fitted": [],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "cowl with blower, one pull forward",
+     "moving_parts": 8,
+     "against": 28,
+     "not_fitted": [
+      "M3x8_cowl_lock"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 80,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "blower from the cowl",
+     "moving_parts": 1,
+     "against": 1,
+     "not_fitted": [
+      "M3x20_blower_1",
+      "M3x20_blower_2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "blower screws",
+     "moving_parts": 2,
+     "against": 5,
+     "not_fitted": [],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "hotend fan",
+     "moving_parts": 1,
+     "against": 0,
+     "not_fitted": [
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "insert_m3_blower_1",
+      "insert_m3_blower_2",
+      "magnet_cowl_1",
+      "magnet_cowl_2",
+      "part_duct"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "hotend clamp",
+     "moving_parts": 3,
+     "against": 3,
+     "not_fitted": [
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "hotend_fan_4010",
+      "insert_m3_blower_1",
+      "insert_m3_blower_2",
+      "magnet_cowl_1"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "hotend, extruder fitted",
+     "moving_parts": 4,
+     "against": 1,
+     "not_fitted": [
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "hotend_clamp",
+      "hotend_fan_4010",
+      "insert_m3_blower_1",
+      "insert_m3_blower_2"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "X carriage screws, hotend out",
+     "moving_parts": 4,
+     "against": 2,
+     "not_fitted": [
+      "M3_nyloc_hotend_L",
+      "M3_nyloc_hotend_R",
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "hotend_clamp",
+      "hotend_fan_4010"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "probe, fan and clamp off",
+     "moving_parts": 1,
+     "against": 1,
+     "not_fitted": [
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x20_probe_1",
+      "M3x20_probe_2",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "hotend_clamp",
+      "hotend_fan_4010"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "probe screws, fan and clamp off",
+     "moving_parts": 2,
+     "against": 4,
+     "not_fitted": [
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x8_cowl_lock",
+      "blower_5015",
+      "hotend_clamp",
+      "hotend_fan_4010",
+      "insert_m3_blower_1",
+      "insert_m3_blower_2"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "PSU into both cradles",
+     "moving_parts": 3,
+     "against": 2,
+     "not_fitted": [
+      "M3x8_cover_L",
+      "M3x8_cover_R",
+      "iec_inlet_blades",
+      "iec_inlet_body",
+      "iec_inlet_pins",
+      "iec_inlet_rocker",
+      "insert_m3_cover_L",
+      "insert_m3_cover_R",
+      "mains_cover"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 260,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "mains cover with inlet",
+     "moving_parts": 5,
+     "against": 10,
+     "not_fitted": [
+      "M3x8_cover_L",
+      "M3x8_cover_R"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 50,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "mains cover screws",
+     "moving_parts": 2,
+     "against": 5,
+     "not_fitted": [],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 50,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "IEC inlet snaps in from outside",
+     "moving_parts": 4,
+     "against": 1,
+     "not_fitted": [],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Y motor with pulley through the mount",
+     "moving_parts": 5,
+     "against": 1,
+     "not_fitted": [
+      "M3x8_motor_Y_1",
+      "M3x8_motor_Y_2",
+      "M3x8_motor_Y_3",
+      "M3x8_motor_Y_4",
+      "belt_Y_gt2"
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "X motor with pulley through the mount",
+     "moving_parts": 5,
+     "against": 1,
+     "not_fitted": [
+      "M3x8_motor_X_1",
+      "M3x8_motor_X_2",
+      "M3x8_motor_X_3",
+      "M3x8_motor_X_4",
+      "belt_X_gt2"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z motor with coupler, from the front",
+     "moving_parts": 5,
+     "against": 2,
+     "not_fitted": [
+      "M3x8_motor_Z_1",
+      "M3x8_motor_Z_2",
+      "M3x8_motor_Z_3",
+      "M3x8_motor_Z_4",
+      "leadscrew_TR8x2_250"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 120,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z motor screws and hex key",
+     "moving_parts": 4,
+     "against": 3,
+     "not_fitted": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 90,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z lead screw down through the nut",
+     "moving_parts": 1,
+     "against": 5,
+     "not_fitted": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 260,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z end stop cap",
+     "moving_parts": 1,
+     "against": 9,
+     "not_fitted": [
+      "M5x8_z_top_cap_1",
+      "M5x8_z_top_cap_2",
+      "M5x8_z_top_cap_3"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z end stop screw, front",
+     "moving_parts": 1,
+     "against": 3,
+     "not_fitted": [],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "whole arm slides off the top of the Z rail, end stop off",
+     "moving_parts": 120,
+     "against": 51,
+     "not_fitted": [
+      "M5_Tnut_z_top_cap_1",
+      "M5_Tnut_z_top_cap_2",
+      "M5_Tnut_z_top_cap_3",
+      "M5x8_z_top_cap_1",
+      "M5x8_z_top_cap_2",
+      "M5x8_z_top_cap_3",
+      "z_top_cap"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 360,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "arm screws on the bench: bracket and arm off the machine",
+     "moving_parts": 4,
+     "against": 6,
+     "not_fitted": [
+      "M3_Tnut_rail_Y_1",
+      "M3_Tnut_rail_Y_2",
+      "M3_Tnut_rail_Y_3",
+      "M3_Tnut_rail_Y_4",
+      "M3_Tnut_rail_Y_5",
+      "M3_Tnut_rail_Z_1",
+      "M3_Tnut_rail_Z_2",
+      "M3_Tnut_rail_Z_3",
+      "M3_Tnut_rail_Z_4",
+      "M3_Tnut_rail_Z_5",
+      "M3_Tnut_rail_Z_6",
+      "M3_nut_spacer_LB_1"
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "arm and bracket, bolted together, forward off the Z carriages",
+     "moving_parts": 59,
+     "against": 11,
+     "not_fitted": [
+      "M3_nyloc_hotend_L",
+      "M3_nyloc_hotend_R",
+      "M3x12_extruder_L",
+      "M3x12_extruder_R",
+      "M3x16_hotend_fan_1",
+      "M3x16_hotend_fan_2",
+      "M3x20_blower_1",
+      "M3x20_blower_2",
+      "M3x20_hotend_clamp_L",
+      "M3x20_hotend_clamp_R",
+      "M3x20_probe_1",
+      "M3x20_probe_2"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 120,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z carriage screws and hex key, arm fitted, X motor still off",
+     "moving_parts": 8,
+     "against": 3,
+     "not_fitted": [
+      "M3x8_motor_X_1",
+      "M3x8_motor_X_2",
+      "M3x8_motor_X_3",
+      "M3x8_motor_X_4",
+      "M5_Tnut_mount_X_1",
+      "M5_Tnut_mount_X_2",
+      "M5_Tnut_mount_X_3",
+      "M5_Tnut_mount_X_4",
+      "M5x8_mount_X_1",
+      "M5x8_mount_X_2",
+      "M5x8_mount_X_3",
+      "M5x8_mount_X_4"
+     ],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 100,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z nut screws, arm fitted, lead screw in",
+     "moving_parts": 4,
+     "against": 7,
+     "not_fitted": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 40,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "Z bracket from the bare arm",
+     "moving_parts": 10,
+     "against": 6,
+     "not_fitted": [
+      "M3_Tnut_rail_Y_1",
+      "M3_Tnut_rail_Y_2",
+      "M3_Tnut_rail_Y_3",
+      "M3_Tnut_rail_Y_4",
+      "M3_Tnut_rail_Y_5",
+      "M3_Tnut_rail_Z_1",
+      "M3_Tnut_rail_Z_2",
+      "M3_Tnut_rail_Z_3",
+      "M3_Tnut_rail_Z_4",
+      "M3_Tnut_rail_Z_5",
+      "M3_Tnut_rail_Z_6",
+      "M3x16_mcu_fan_1"
+     ],
+     "axis": [
+      0,
+      1,
+      0
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "spool, step 1: lift 4.6 mm",
+     "moving_parts": 2,
+     "against": 1,
+     "not_fitted": [],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 4.6,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "spool, step 2: off the spindle",
+     "moving_parts": 2,
+     "against": 1,
+     "not_fitted": [],
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "travel_mm": 120,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "control board",
+     "moving_parts": 4,
+     "against": 1,
+     "not_fitted": [
+      "M3_nut_spacer_LB_1",
+      "M3_nut_spacer_LB_2",
+      "M3_nut_spacer_LF_1",
+      "M3_nut_spacer_LF_2",
+      "M3_nut_spacer_RB_1",
+      "M3_nut_spacer_RB_2",
+      "M3_nut_spacer_RF_1",
+      "M3_nut_spacer_RF_2",
+      "M3_nyloc_bed_LB",
+      "M3_nyloc_bed_LF",
+      "M3_nyloc_bed_RB",
+      "M3_nyloc_bed_RF"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "control board lid with fan",
+     "moving_parts": 6,
+     "against": 8,
+     "not_fitted": [
+      "M3_nut_spacer_LB_1",
+      "M3_nut_spacer_LB_2",
+      "M3_nut_spacer_LF_1",
+      "M3_nut_spacer_LF_2",
+      "M3_nut_spacer_RB_1",
+      "M3_nut_spacer_RB_2",
+      "M3_nut_spacer_RF_1",
+      "M3_nut_spacer_RF_2",
+      "M3_nyloc_bed_LB",
+      "M3_nyloc_bed_LF",
+      "M3_nyloc_bed_RB",
+      "M3_nyloc_bed_RF"
+     ],
+     "axis": [
+      0,
+      0,
+      1
+     ],
+     "travel_mm": 60,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    },
+    {
+     "path": "PEI sheet",
+     "moving_parts": 1,
+     "against": 1,
+     "not_fitted": [],
+     "axis": [
+      0,
+      -1,
+      0
+     ],
+     "travel_mm": 230,
+     "ok": true,
+     "status": "clear",
+     "max_overlap_mm3": 0.0
+    }
+   ],
+   "seconds": 19.6
+  },
+  "dfm": {
+   "ok": true,
+   "summary": "pseries_kit: 7 PASS, 9 WARN, 0 FAIL; p300 dfm_check.py: 0 PASS, 16 WARN, 0 FAIL",
+   "bad": [],
+   "parts": [
+    {
+     "stl": "belt_end_cap.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Belt pull loops round the axle inside the layers; the M5 axle clamps the layers together",
+      "cases": []
+     }
+    },
+    {
+     "stl": "cable_clip.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "The spring legs flex inside the layers",
+      "cases": []
+     }
+    },
+    {
+     "stl": "foot.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "1 bridges around a hole or needing two directions, 41.1 mm2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Compression",
+      "cases": []
+     }
+    },
+    {
+     "stl": "hotend_clamp.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "2 bridges around a hole or needing two directions, 35.3 mm2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Clamp screws press the layers together",
+      "cases": []
+     }
+    },
+    {
+     "stl": "mains_cover.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "bridge 21.4 mm, 78.81 mm2 at Z 56.2",
+      "2 bridges around a hole or needing two directions, 35.3 mm2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Unloaded apart from pull on the mains lead",
+      "cases": [
+       {
+        "case": "40 N pull on the plug",
+        "force_n": 40.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 0.038,
+        "at_z": 60.6,
+        "section_mm2": 1253.1,
+        "tau_mpa": 0.057,
+        "fos_peak": 211.6
+       }
+      ]
+     }
+    },
+    {
+     "stl": "mcu_lid.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "2 bridges around a hole or needing two directions, 35.3 mm2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Fan weight only",
+      "cases": []
+     }
+    },
+    {
+     "stl": "mcu_tray.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Board weight only",
+      "cases": []
+     }
+    },
+    {
+     "stl": "motor_mount.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Belt pull (45 N per strand) and motor torque act in the layer plane. Only motor weight and vibration act across layers",
+      "cases": [
+       {
+        "case": "motor 0.28 kg at 3 g, across layers",
+        "force_n": 8.3,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 0.134,
+        "at_z": 10.0,
+        "section_mm2": 356.0,
+        "tau_mpa": 0.0,
+        "fos_peak": 59.7
+       }
+      ]
+     }
+    },
+    {
+     "stl": "part_duct.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "bridge 11.9 mm, 17.98 mm2 at Z 21.4",
+      "1 bridges around a hole or needing two directions, 19.6 mm2",
+      "wall 0.72 mm: under two perimeters"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Holds only the 40 g blower; magnets and the lock screw carry it near its own centre of mass",
+      "cases": [
+       {
+        "case": "blower at 5 g",
+        "force_n": 2.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 0.01,
+        "at_z": 8.7,
+        "section_mm2": 469.4,
+        "tau_mpa": 0.007,
+        "fos_peak": 826.4
+       }
+      ]
+     }
+    },
+    {
+     "stl": "psu_cradle.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Closed ring: weight runs round it inside the layers",
+      "cases": [
+       {
+        "case": "PSU pushed 20 N along Y",
+        "force_n": 20.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 0.041,
+        "at_z": 9.8,
+        "section_mm2": 1601.3,
+        "tau_mpa": 0.0,
+        "fos_peak": 194.2
+       }
+      ]
+     }
+    },
+    {
+     "stl": "spool_arm.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Spool weight 12.5 N bends arm, wall and spindle inside the layers",
+      "cases": []
+     }
+    },
+    {
+     "stl": "toolhead_plate.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "cantilever 1.2 mm reach, 7.08 mm2 at Z 28",
+      "cantilever 1.2 mm reach, 5.29 mm2 at Z 33.6",
+      "cantilever 1.0 mm reach, 1.9 mm2 at Z 30.2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Weight and nozzle load lie in the layers. Belt pull along X crosses them on a wide section",
+      "cases": [
+       {
+        "case": "belt pull 45 N on the lug",
+        "force_n": 45.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 1.054,
+        "at_z": 22.0,
+        "section_mm2": 608.0,
+        "tau_mpa": 0.0,
+        "fos_peak": 7.6
+       }
+      ]
+     }
+    },
+    {
+     "stl": "y_belt_spacer.stl",
+     "verdict": "PASS",
+     "fail": [],
+     "warn": [],
+     "load_review": {
+      "status": "OK",
+      "reason": "Belt pull lies in the layers; bed weight presses on the full plate",
+      "cases": []
+     }
+    },
+    {
+     "stl": "z_bracket.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "bed contact 870.9 mm2 is only 15% of the footprint"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Prints on its left end: arm weight bends the plate and the nut bends the lobe inside the layers. Sideways transfer from nut to carriages crosses layers",
+      "cases": [
+       {
+        "case": "Z nut 60 N, arm jammed",
+        "force_n": 60.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 0.071,
+        "at_z": 51.0,
+        "section_mm2": 1390.0,
+        "tau_mpa": 0.068,
+        "fos_peak": 113.2
+       },
+       {
+        "case": "nut carries arm weight 20 N",
+        "force_n": 20.0,
+        "sustained": true,
+        "sigma_z_nominal_mpa": 0.024,
+        "at_z": 51.0,
+        "section_mm2": 1390.0,
+        "tau_mpa": 0.023,
+        "fos_peak": 339.5,
+        "fos_creep": 169.7
+       },
+       {
+        "case": "arm weight 20 N at X 0",
+        "force_n": 20.0,
+        "sustained": true,
+        "sigma_z_nominal_mpa": 0.117,
+        "at_z": 58.6,
+        "section_mm2": 1091.6,
+        "tau_mpa": 0.027,
+        "fos_peak": 68.4,
+        "fos_creep": 34.2
+       }
+      ]
+     }
+    },
+    {
+     "stl": "z_motor_mount.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "2 bridges around a hole or needing two directions, 82.4 mm2"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Thrust bends the fork. The tower flange and the rear wall share it; the case takes the section in front of the rear wall",
+      "cases": [
+       {
+        "case": "Z thrust 60 N at the front motor screws",
+        "force_n": 60.0,
+        "sustained": true,
+        "sigma_z_nominal_mpa": 1.64,
+        "at_z": 17.0,
+        "section_mm2": 244.0,
+        "tau_mpa": 0.434,
+        "fos_peak": 4.9,
+        "fos_creep": 2.4
+       }
+      ]
+     }
+    },
+    {
+     "stl": "z_top_cap.stl",
+     "verdict": "WARN",
+     "fail": [],
+     "warn": [
+      "wall 0.3 mm: under two perimeters"
+     ],
+     "load_review": {
+      "status": "OK",
+      "reason": "Prints roof down. The carriage pushes the lip against the roof; the legs carry the push across layers to the three screws",
+      "cases": [
+       {
+        "case": "arm driven into the stop at full motor current, 220 N",
+        "force_n": 220.0,
+        "sustained": false,
+        "sigma_z_nominal_mpa": 2.309,
+        "at_z": 16.8,
+        "section_mm2": 421.6,
+        "tau_mpa": 0.0,
+        "fos_peak": 3.5
+       }
+      ]
+     }
+    }
+   ],
+   "seconds": 39.0
+  },
+  "step": {
+   "ok": true,
+   "summary": "27.6 MB AP214: 6 subassemblies, 15 groups, 367 parts, 389 solids, 367 colours; 225 mates",
+   "solids": 389,
+   "mates": {
+    "coincident": 57,
+    "tangent": 1,
+    "concentric": 148,
+    "slider": 4,
+    "revolute": 8,
+    "belt": 4,
+    "screw": 1,
+    "distance": 1,
+    "gear_ratio": 1
+   },
+   "bad": [],
+   "seconds": 5.3
+  }
+ }
+}

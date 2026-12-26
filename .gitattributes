@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.stl  binary
+*.webp binary
+*.png  binary
+*.gcode linguist-generated
+p300-corexy/software/demo_output/*.html linguist-generated
