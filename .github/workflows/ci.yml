@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  software-and-bom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install lightweight test dependencies
+        run: pip install pytest pyyaml numpy
+      - name: Run shift-left preflight checks
+        run: python tools/preflight_check.py
+      - name: Run G0-300 firmware and software tests
+        run: pytest p300-corexy/software/tests
+      - name: Run G0-180 firmware and software tests
+        run: pytest -W error p180-mini/software/tests
+      - name: Verify G0-300 and G0-180 BOM math
+        run: |
+          python p300-corexy/bom/verify_bom.py
+          python p180-mini/bom/verify_bom.py

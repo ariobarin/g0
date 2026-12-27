@@ -12,7 +12,7 @@ W10,X motor,X,JST-XH 4-pin,"Motor X, left end of the arm",splice to factory cabl
 W11,Y motor,Y,JST-XH 4-pin,"Motor Y, rear of the Y beam",factory cable,as supplied,4,as supplied,0.8,,as supplied,along the Y beam
 W12,Z motor,Z1,JST-XH 4-pin,"Motor Z, foot of the tower",factory cable,as supplied,4,as supplied,0.8,,as supplied,along the spine
 W13,Extruder motor,E,JST-XH 4-pin,Extruder NEMA14,splice or motor plug,22 AWG,4,1300,0.55,0.08,"4 colours, coil by coil","spine, tower, toolhead loop"
-W14,Hotend heater 60 W,"HE: lower pin (+24 V), upper pin (switched)",ferrule,Heater leads,crimp splice,22 AWG,2,1300,2.5,0.34,"red +24 V, black switched",toolhead loop
+W14,Hotend heater 60 W,"HE: lower pin (+24 V), upper pin (switched)",twin ferrule 2 x 0.34 mm2,Heater leads,crimp splice,22 AWG,4,1300,2.5,0.17,"two red +24 V, two black switched",toolhead loop
 W15,Hotend thermistor,TH0,JST-XH 2-pin,NTC lead,JST-XH pair,22 AWG,2,1300,0.001,0.00,any,"toolhead loop, not twisted with W14"
 W16,Part fan 5015,"FAN1: upper pin (+24 V), lower pin (switched)",JST-XH 2-pin,Fan lead,JST-XH pair,22 AWG,2,1300,0.15,0.02,"red +24 V, black switched",toolhead loop
 W17,Hotend fan 4010,"FAN2: upper pin (+24 V), lower pin (switched)",JST-XH 2-pin,Fan lead,JST-XH pair,22 AWG,2,1300,0.1,0.01,"red +24 V, black switched",toolhead loop

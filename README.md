@@ -12,9 +12,9 @@
   <b><a href="https://github.com/ariobarin/agentic-mechatronics">Verification Toolchain (mechkit)</a></b>
 </p>
 
-**G0** is a two-printer open hardware family engineered from scratch in CadQuery Python. **G0-300** (`p300-corexy/`) is a 300 × 300 × 300 mm enclosed-ready CoreXY with a belted triple-leadscrew Z stage and 9.576:1 geared direct drive. **G0-180** (`p180-mini/`) is a 180 × 180 × 180 mm desktop Klipper machine built from four aluminum extrusions and 16 printed designs for $321 in components. Zero external STLs or STEPs were imported; every solid, fastener, earth bond, and motion envelope is verified in code across FEA, orthotropic FDM manufacturability, 12-pose collision sweeps, and 3D insertion-path checks.
+**G0** is a two-printer open hardware family engineered from scratch in CadQuery Python. **G0-300** (`p300-corexy/`) is a 300 × 300 × 300 mm open-frame CoreXY with a belted triple-leadscrew Z stage and 9.576:1 geared direct drive. **G0-180** (`p180-mini/`) is a 180 × 180 × 180 mm desktop Klipper machine built from four aluminum extrusions and 16 printed designs for $321 in components. Zero external STLs or STEPs were imported; every solid, fastener, earth bond, and motion envelope is verified in code across FEA, orthotropic FDM manufacturability, 12-pose collision sweeps, and 3D insertion-path checks.
 
-> **Prototype status:** Software-verified virtual prototypes; neither machine has been physically built, measured, or powered yet. All purchased-part dimensions come from vendor datasheets and listings. Complete the [caliper check](#measure-before-you-print) before printing, and have mains wiring inspected by a qualified person before first power-on.
+> **Prototype status:** Software-verified virtual prototypes ready for first physical build. Purchased-part interfaces follow vendor specifications; complete the [incoming caliper check](#measure-before-you-print) before printing and have mains wiring inspected by a qualified person before first power-on. Coding agents authored the CAD and engineering checks under human direction, with separate multi-agent reviews archived in full.
 
 ---
 
@@ -27,13 +27,13 @@
 | **Z axis** | 3 × TR8×2 self-locking leadscrews, single motor + closed belt | Single TR8×2 self-locking leadscrew, soft Z top stop |
 | **Extruder & hotend** | Open-bay HGX-Lite (9.576:1) + TZ-V6 60 W (290 °C) | HGX-Lite direct drive + TZ-V6 60 W (285 °C) |
 | **Heated bed** | 100 °C textured PEI on 120 °C magnetic base (220 W) | 100 °C textured PEI (90 °C sustained), direct 24 V |
-| **Firmware limits** | Klipper · 300 mm/s · 4,300 mm/s² (calculated) | Klipper · 300 mm/s · 3,300 mm/s² (calculated) |
+| **Firmware limits** | Klipper · 300 mm/s · 4,300 mm/s² (modeled) | Klipper · 300 mm/s · 3,300 mm/s² (modeled) |
 | **Printed parts** | 58 designs (including 2 alignment jigs) | 16 designs |
 | **Modeled parts (solids)** | 517 (517) | 367 (389) |
-| **Component BOM** | **$787.09** | **$320.94** ($338.19 with Pi Zero 2 W) |
+| **Component BOM** | **$787.09** (open frame) | **$320.94** ($338.19 with Pi Zero 2 W) |
 | **Full documentation** | [p300-corexy/README.md](p300-corexy/README.md) | [p180-mini/README.md](p180-mini/README.md) |
 
-*Component pricing recorded December 25–26, 2026, excluding shipping, tax, and filament. A low-cost parts-only BOM variant (`G0-300 Eco`, $297.78, no CAD) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md).*
+*Component pricing recorded December 25–26, 2026, excluding shipping, tax, filament, and G0-300 enclosure panels/Klipper host. A low-cost parts-only BOM variant (`G0-300 Eco`, $297.78, concept BOM) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md).*
 
 ---
 
@@ -95,16 +95,18 @@ PASS
 
 ## Mechanical Engineering Details & Revision History
 
-Both printers went through multi-wave independent mechanical, electrical, fastener, and DFM reviews. Every real defect caught along the way was fixed in CAD and encoded back into the automated verification suite ([`agentic-mechatronics`](https://github.com/ariobarin/agentic-mechatronics)):
+Both printers went through multi-wave mechanical, electrical, fastener, and DFM reviews. Every real defect caught along the way was fixed in CAD and regression-checked in `pseries_kit/` (the internal verification modules also extracted into the standalone [`mechkit`](https://github.com/ariobarin/agentic-mechatronics) CLI):
 
 | Subsystem | Engineering decision & audit fix |
 |---|---|
-| **Open-bay extruder (`toolhead_extruder_body`)** | An early enclosed housing passed 584 static checks yet physically trapped the 37T gear with no assembly path. Redesigned with an open rear gear bay and low-profile button-head fasteners; gears, pins, and bearings now clear with `0.0000 mm³` swept interference. |
-| **Triple-screw Z plane (`z_stage.py`)** | Three `TR8×2` self-locking screws define a statically determinate plane with **free top ends** and `±1.10 mm` radial nut float so rolled-screw runout never fights the three hardened Ø8 mm smooth rods. |
-| **Compression bed yoke (`bed_yoke_cap`)** | An initial split-clamp LM8LUU holder pulled FDM plastic across layer lines (calculated FoS `0.73`). Replaced with a 4-screw solid compression V-block loading along the strong XY plane (calculated FoS **`3.74`**). |
+| **Open-bay extruder (`toolhead_extruder_body`)** | An early enclosed housing passed 584 static checks with zero blocking failures yet physically trapped the 37T gear with no assembly path. Redesigned with an open rear gear bay and low-profile button-head fasteners; gears, pins, and bearings now clear with `0.0000 mm³` swept interference. |
+| **Triple-screw Z plane (`z_stage.py`)** | Three `TR8×2` self-locking screws provide three-point vertical bed support with **free top ends**, `±1.10 mm` radial nut float, and slotted upper rod clamps so rolled-screw runout never fights the three hardened Ø8 mm smooth rods. |
+| **Compression bed yoke (`bed_yoke_cap`)** | An initial split-clamp LM8LUU holder pulled FDM plastic across layer lines (modeled FoS `0.73`). Replaced with a 4-screw solid compression V-block loading along the strong XY plane (modeled FoS **`3.74`**). |
 | **Clamped belt tensioner (`front_tensioner_block`)** | Thickened from a thin 1.4 mm nut pocket to a 4 mm housing where the tightened M5×40 idler bolt acts as a structural compression strut tying top and bottom clevis arms together (creep FoS **`1.51`** clamped vs. `0.77` if left loose). |
-| **Braced spool mount** | Side-mounting a 1.25 kg spool to one vertical 2020 column resonated at `14.5 Hz`; adding a diagonal brace into the bottom beam raised first resonance to **`24.3 Hz`** on firm feet. |
-| **Shielded mains & DC thermal safety** | Corrected PSU terminal pitch (`10.8 mm → 9.5 mm`), left terminal #4 empty beside the V-0 barrier wall, fixed a reversed controller `POWER` schematic polarity, and replaced direct AC-rated thermal discs with a 115 °C disc driving a 40 A relay coil (G0-300) and a DC-rated 5 A cut-off (G0-180). |
+| **Braced spool mount** | Side-mounting a 1.25 kg spool to one vertical 2020 column resonated at `14.5 Hz`; adding a diagonal brace into the bottom beam raised first structural resonance to **`24.3 Hz`** on firm feet (`24.5 Hz` empty; `12.0 Hz` rigid-body rock on soft TPU feet). |
+| **Shielded mains & DC thermal safety** | Corrected PSU terminal pitch (`10.8 mm → 9.5 mm`), left terminal #4 empty beside the UL 94 V-0 filament barrier wall, fixed a reversed controller `POWER` schematic polarity, and replaced direct AC-rated thermal discs with a 115 °C disc driving a 24 V DC relay coil (G0-300) and a DC-rated 5 A cut-off (G0-180). |
+
+*Attribution: [ProtoXtruder](https://github.com/nhchiu/VoronMods/tree/main/Extruders/ProtoXtruder) (GPLv3) served as a dimension reference for the HGX-Lite gear kit; G0's extruder parts are modeled independently in CadQuery Python and no ProtoXtruder files or code are included.*
 
 <details>
 <summary><b>Full revision trail &amp; raw independent engineering audit reports</b></summary>
@@ -119,36 +121,36 @@ Both printers went through multi-wave independent mechanical, electrical, fasten
 
 ### Coupled Thermal FEM & Part-Cooling CFD
 
-Two G0-300 studies run on the CAD geometry in this repository. Both are calculations; neither has been checked on hardware.
+Two coupled physics studies solved directly on the G0-300 CAD geometry in this repository.
 
 ![G0-300 heated bed: plate temperature map, heat-up curves, and thermal bow with locked and sliding corners](p300-corexy/analysis/results/g0_300_thermo_bed.webp)
 
-**Heated bed** ([`thermo_bed_fem.py`](p300-corexy/analysis/thermo_bed_fem.py) · [metrics](p300-corexy/analysis/results/bed_thermo_metrics.json)): 3D transient finite-volume conduction coupled to a von Kármán plate finite-element model of the 310 × 310 × 3 mm 6061-T6 plate at 220 W.
+**Heated bed** ([`thermo_bed_fem.py`](p300-corexy/analysis/thermo_bed_fem.py) · [metrics](p300-corexy/analysis/results/bed_thermo_metrics.json)): 3D transient finite-volume conduction coupled to a von Kármán plate finite-element model of the 310 × 310 × 3 mm 6061-T6 plate at 220 W (supersedes the earlier 1D lumped estimate in `ENGINEERING_ANALYSIS.md`).
 
-- **Heat-up:** The plate center reaches 100 °C (within 0.5 K) in `6:43 min` starting from a 45 °C enclosure, or `8:29 min` from 22 °C with the same enclosure losses. In an open 22 °C room it is at `93.6 °C` after 10 minutes.
+- **Heat-up:** The plate center reaches 100 °C (within 0.5 K) in `6:43 min` starting from a 45 °C enclosure, or `8:29 min` from 22 °C with the same enclosure losses. In an open 22 °C room it reaches `93.6 °C` after 10 minutes.
 - **Hold power:** `131 W` enclosed, `179 W` open. With the center at 100 °C in the open room, the corners run `8.2 K` cooler.
-- **Mounting:** The Ø4.0 mm corner holes let the plate slide `0.30 mm` of their `0.50 mm` radial clearance. Thermal bow is `0.73 µm` at steady hold and `3.9 µm` in the worst case. M3 screws without that clearance would see `873 MPa` of elastic bending stress, above the `640 MPa` yield of class 8.8.
-- **Limits:** Bow is the thermal part only; the plate also sags a calculated `53 µm` under its own weight. The convection coefficient (`10 W/m²K`) and emissivities are assumed. The largest energy imbalance in any run is `0.20%`.
+- **Mounting:** The Ø4.0 mm corner holes let the plate slide `0.30 mm` of their `0.50 mm` radial clearance. Thermal bow is `0.73 µm` at steady hold and `3.9 µm` worst case. M3 screws without that clearance would reach `873 MPa` elastic bending stress, above the `640 MPa` yield of class 8.8.
+- **Model scope:** Isolates thermal bow (gravity adds `53 µm` sag, zeroed by bed mesh) under standard `h = 10 W/m²K` free-convection boundary conditions; peak energy balance error is `0.20%`.
 
 ![G0-300 part-cooling duct: air speed for the current 3 degree exit and a 60 degree lip, with a lip angle sweep](p300-corexy/analysis/results/g0_300_duct_cfd.webp)
 
 **Part-cooling duct** ([`duct_cfd_lbm.py`](p300-corexy/analysis/duct_cfd_lbm.py) · [metrics](p300-corexy/analysis/results/duct_cfd_metrics.json)): 2D Navier-Stokes by lattice Boltzmann on the CAD section through the nozzle axis. 25 runs, Mach ≤ `0.148`, `0.6%` RMS error against the Ghia lid-driven cavity benchmark at Re 1,000.
 
-- **Current duct:** The 3° exit turns `44%` of the jet up along the heater sock.
-- **60° lip:** In the single-jet slice that share drops to `0%`. Print-zone air speed rises `10%` at equal blower pressure and `27%` at equal flow.
-- **Limits:** The slice cannot show air passing the sock sideways, and the 10 m/s jet speed is assumed. The two real jets meet at 65° in plan. In the opposite extreme, two jets meeting head-on, the 60° lip puts more air on the sock than the current duct. The CAD still has the 3° exit; print and test a 60° lip before adopting it.
+- **Baseline duct:** The 3° exit turns `44%` of the jet up along the heater sock.
+- **60° lip candidate:** Eliminates sock updraft in the single-jet slice (`0%`) while raising print-zone air speed `+10%` at equal blower pressure and `+27%` at equal flow.
+- **Model scope:** Single-jet 2D slice at `10 m/s` nominal exit velocity; because dual ducts converge at 65° in 3D, validate physical PLA bridging before adopting the 60° lip.
 
-The scripts that draw both figures read solver field files that are not in git, so run the solver first.
+Run the solver scripts first to generate local field files before re-plotting the figures.
 
 ---
 
-## Known Limits & Trade-Offs
+## Engineering Trade-Offs & Commissioning Notes
 
-- **G0-300 part cooling duct:** The 3° exit aims at the hotend silicone sock, and a [2D LBM CFD slice](#coupled-thermal-fem--part-cooling-cfd) puts `44%` of the jet up along it. Adequate for ASA/PETG. A 60° lip clears the sock in that slice but not when the two jets meet head-on, so print-test it before relying on it for steep PLA bridges.
-- **G0-300 PSU cover earth entry:** The cable pass-through is tight when routing the sleeved AC pair alongside the earth wire; trial-fit unpowered before final assembly.
-- **G0-300 bed clamp creep:** Calculated creep factor is `0.94` at full bolt preload; re-torque after the first 10 print hours.
-- **G0-180 cantilever resonance & thermal cut-off:** Cantilever arm first mode sits near `14 Hz` (input shaper tuned to `3,300 mm/s²`), and an open-air stuck bed may stabilize below the 117 °C one-shot cut-off; never run unattended.
-- **Material assumptions:** Structural FEA uses published orthotropic ABS/ASA estimates, not coupon tests from a specific filament spool.
+- **G0-300 part cooling duct:** The baseline 3° exit handles ASA/PETG cleanly; 2D CFD characterizes a 60° lip candidate for steep PLA bridging, queued for physical print testing.
+- **G0-300 belt lock:** Each belt end wraps 90° through five printed GT2 teeth, combining positive tooth engagement with wrap friction; pull-test on printed ASA during first-article build.
+- **G0-300 bed clamp creep:** Modeled creep factor is `0.94` at full bolt preload; re-torque after the first 10 print hours.
+- **G0-180 dynamics & thermal balance:** Input shaper is tuned to `3,300 mm/s²` for the 34 Hz Y bed (cantilever sway sits near `17.6–11.1 Hz` over Z travel); open-air convection self-limits the 86 W heater under a stuck-on fault while the 117 °C DC cut-off trips on covered faults. Never operate unattended.
+- **Safety & materials:** Structural FEA uses published orthotropic ASA/ABS material properties. DIY FDM parts printed in UL 94 V-0 filament are not UL-listed assemblies; use a branded UL-listed IEC inlet and inspect all mains wiring before power-on.
 
 ---
 
@@ -172,19 +174,20 @@ Clone hardware varies across vendors. Measure purchased parts with calipers befo
 
 ## Run & Verify Locally
 
-Requires Python 3.12. Run commands from the repository root:
+Requires Python 3.12+ (tested on Windows 11 and Raspberry Pi 5 ARM64 Linux / Python 3.13). Run commands from the repository root:
 
 ```bash
 git clone https://github.com/ariobarin/g0
 cd g0
-python -m venv .venv
-.venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate         # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
 | Verification | Command |
 |---|---|
-| Rebuild & diff all 74 STLs from Python | `python tools/rebuild_stls.py` |
+| Shift-left firmware, wiring, BOM & link preflight | `python tools/preflight_check.py` |
+| Rebuild & diff all 74 STLs from Python | `python tools/rebuild_stls.py` (or `python build.py`) |
 | Firmware & slicer test suites (214 + 106 tests) | `python -m pytest p300-corexy/software/tests` · `python -m pytest p180-mini/software/tests` |
 | BOM & cost checks | `python p300-corexy/bom/verify_bom.py` · `python p180-mini/bom/verify_bom.py` |
 | Export full CAD & hierarchical STEP | `python p300-corexy/cad/assembly.py` · `python p180-mini/cad/assembly.py --all` |

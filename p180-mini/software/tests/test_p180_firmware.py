@@ -248,7 +248,7 @@ class Klipper:
     """Knows only the commands these macros use. Anything else raises, so nothing is skipped silently."""
 
     IGNORED = {"G90", "G91", "G92", "G4", "M83", "M400", "M140", "M104", "M190", "M106", "M107", "TURN_OFF_HEATERS",
-               "BED_MESH_CALIBRATE", "BED_MESH_CLEAR", "CLEAR_PAUSE", "RESPOND"}
+               "BED_MESH_CALIBRATE", "BED_MESH_CLEAR", "BED_MESH_PROFILE", "SET_SKEW", "SKEW_PROFILE", "CLEAR_PAUSE", "RESPOND"}
 
     PROBE_ON = 3.0                              # nozzle height below which the probe sees the sheet
 

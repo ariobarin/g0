@@ -84,7 +84,7 @@
   ],
   "earth_bonds": {"rings": 5, "note": "PSU FG to Y beam 1, Y beam to spine 2, spine to tower 2. Bed, arm and toolhead carry 24 V only."},
   "wire_schedule_m": {
-    "22awg_silicone": {"hotend heater": 2.6, "hotend thermistor": 2.6, "hotend fan": 2.6, "part fan": 2.6, "extruder motor, 4 wires": 5.2, "X motor extension, 4 wires": 4.0, "driver fan and probe extension": 1.5},
+    "22awg_silicone": {"hotend heater": 5.2, "hotend thermistor": 2.6, "hotend fan": 2.6, "part fan": 2.6, "extruder motor, 4 wires": 5.2, "X motor extension, 4 wires": 4.0, "driver fan and probe extension": 1.5},
     "18awg": {"24 V feed, two red and two black": 3.6, "earth, three green": 1.05}
   }
 }

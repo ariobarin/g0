@@ -55,7 +55,7 @@ The other new fixings come from packs that were already on the list: M5x8, M5x10
 | Electronics | 110.76 | 186.76 | 189.80 | 210.21 | 220.10 | 115 C cut-off and its thermal pad |
 | Fasteners | 47.11 | 31.18 | 46.93 | 48.21 | 52.98 | Every screw length bought by name; M5x6 and serrated washers for the earth bonds |
 
-Totals exclude shipping, sales tax, import duty (unless noted), a mains cord, a crimp tool and about $18 of filament. Orders spread over more than 20 sellers could add significant shipping.
+Totals exclude shipping, sales tax, import duty (unless noted), a mains cord, a crimp tool, and filament (~2.1 kg ASA/ABS, 100 g TPU, and 140 g UL 94 V-0 filament, ~$65 to $100). Orders spread over more than 20 sellers add shipping.
 
 ## How reliable the prices are
 
@@ -196,8 +196,8 @@ Counted from the CAD model. The full schedule, with every screw length, is under
 | Idler shafts | M5x40 + nyloc | 6 | 10 |
 | Front belt tensioners | M5x18 + nyloc | 2 | 20 |
 | Linear rails | M3x8 + M3 T-nut | 24 | 25 T-nuts |
-| Carriages 12, Z motor 4, part duct 2, IEC mount 4, gearbox plate 1, rear extruder screws 2 | M3x8 socket head | 25 | 60 with the rails |
-| A/B motors 8, board fan bracket 4 | M3x8 button head | 12 | 20 |
+| Carriages 12, Z motor 4, part duct 2, IEC mount 4, gearbox plate 1 | M3x8 socket head | 23 | 60 with the rails |
+| A/B motors 8, board fan bracket 4, rear extruder screws 2 | M3x8 button head | 14 | 20 |
 | Hotend | M2.5x6 button head + 0.5 mm washer | 2 | 20 screws, 100 washers |
 | Front extruder screws | M3x45 socket head | 2 | 10 |
 | Extruder tension screw | M3x16 socket head + M3 washer + spring | 1 | 20 |

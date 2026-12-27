@@ -133,11 +133,11 @@
     "auxiliary_fan": "0",
     "support_chamber_temp_control": "0",
     "thumbnails": "32x32/PNG,400x300/PNG",
-    "machine_start_gcode": "PRINT_START BED=[bed_temperature_initial_layer_single] EXTRUDER=[nozzle_temperature_initial_layer]\nG90\nM83",
+    "machine_start_gcode": "SET_PRINT_STATS_INFO TOTAL_LAYER=[total_layer_count]\nPRINT_START BED=[bed_temperature_initial_layer_single] EXTRUDER=[nozzle_temperature_initial_layer]\nG90\nM83",
     "machine_end_gcode": "PRINT_END",
     "machine_pause_gcode": "PAUSE",
     "change_filament_gcode": "",
     "before_layer_change_gcode": ";BEFORE_LAYER_CHANGE\n;[layer_z]\nG92 E0",
     "layer_change_gcode": ";AFTER_LAYER_CHANGE\n;[layer_z]\nSET_PRINT_STATS_INFO CURRENT_LAYER={layer_num + 1}",
-    "printer_notes": "P300 CoreXY, SKR Pico V1.0, Klipper. Temperatures: nozzle up to 290 C, bed up to 105 C."
+    "printer_notes": "G0-300 (P300 CoreXY), SKR Pico V1.0, Klipper. Temperatures: nozzle up to 290 C, bed up to 100 C."
 }

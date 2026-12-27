@@ -217,8 +217,8 @@ X and Y use the same mount and the same end cap, turned over.
 
 **Install**
 
-1. Install Klipper with a web interface such as Mainsail on your computer or Pi.
-2. Build the firmware: `make menuconfig`, choose **Raspberry Pi RP2040**, no bootloader, USB. Run `make`. Hold BOOT while you plug in USB and copy `klipper.uf2` to the drive that appears.
+1. Install Klipper (2025+ release) with Mainsail or Fluidd on your computer or Pi. Do **not** keep `[include mainsail.cfg]` or `[include fluidd.cfg]` in `printer.cfg`, because G0's configs already define those host sections and macros.
+2. Build the firmware: `make menuconfig`, choose **Raspberry Pi RP2040**, no bootloader, USB. Run `make`. With 24 V off, fit the **BOOT** and **USB Power** jumpers on the SKR Pico V1.0, plug in USB, and copy `out/klipper.uf2` to the `RPI-RP2` drive (on headless Linux/Pi: `sudo mount /dev/sda1 /mnt && sudo cp out/klipper.uf2 /mnt/ && sudo umount /mnt`). Remove **both** jumpers before powering from 24 V.
 3. Copy [printer.cfg](../software/firmware/printer.cfg) and [macros.cfg](../software/firmware/macros.cfg). Put your board's id from `ls /dev/serial/by-id/*` in `[mcu]`.
 
 **Test one thing at a time.** Keep a hand on the power switch.
@@ -255,8 +255,8 @@ Homing grinds? Raise `driver_SGTHRS` by 10. Stops too early? Lower it by 10.
 
 1. In OrcaSlicer import [orca_p180_profile.json](../software/firmware/orca_p180_profile.json) as a printer. Use a generic PLA and 0.2 mm profile. Or slice without Orca:
 
-   ```
-   .venv/Scripts/python.exe p180-mini/software/p180_slice.py slice cube.stl -o cube.gcode --preview
+   ```bash
+   python p180-mini/software/p180_slice.py slice cube.stl -o cube.gcode --preview
    ```
 
 2. Load PLA with `LOAD_FILAMENT TEMP=215`.

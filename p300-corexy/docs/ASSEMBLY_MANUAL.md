@@ -1,8 +1,8 @@
 # P300 CoreXY: assembly and commissioning manual, Rev 3.2
 
-This manual covers the **P300-Pro** build: [BOM.csv](../bom/BOM.csv), [CAD parameters](../cad/params.py), [full assembly STEP](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_CoreXY_Full_Assembly.step), [printer.cfg](../software/firmware/printer.cfg). P300-Eco has no CAD and cannot be built from it.
+This manual covers the **G0-300 (P300-Pro)** build: [BOM.csv](../bom/BOM.csv), [CAD parameters](../cad/params.py), [full assembly STEP](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step), [printer.cfg](../software/firmware/printer.cfg). P300-Eco has no CAD and cannot be built from it.
 
-The design has been checked by calculation and CAD interference tests. No machine has been built yet. Dry-fit each subassembly before final tightening. Keep [P300_CoreXY_Full_Assembly.step](https://github.com/ariobarin/p-series/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) open in a CAD viewer while you build: it shows every part, screw and bearing in place.
+The design has been checked by calculation and CAD interference tests. Dry-fit each subassembly before final tightening. Keep [P300_CoreXY_Full_Assembly.step](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) open in a CAD viewer while you build: it shows every part, screw and bearing in place.
 
 > **Danger: mains voltage.** Section 7 wires 115/230 V AC. Unplug the cord and wait 5 minutes before you open the electronics bay. If you have not wired mains before, have a qualified person check it before power-on.
 
