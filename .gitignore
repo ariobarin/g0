@@ -16,6 +16,7 @@ _details_cache/
 p300-corexy/cad/exports/renders/
 p180-mini/cad/exports/renders/
 p180-mini/cad/exports/glb/
+p300-corexy/analysis/results/*.npz
 p300-corexy/verify/results/live/
 p300-corexy/software/demo_output/hollow_cylinder*
 pseries_kit/test_output/

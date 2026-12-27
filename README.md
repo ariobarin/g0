@@ -117,11 +117,34 @@ Both printers went through multi-wave independent mechanical, electrical, fasten
 
 </details>
 
+### Coupled Thermal FEM & Part-Cooling CFD
+
+Two G0-300 studies run on the CAD geometry in this repository. Both are calculations; neither has been checked on hardware.
+
+![G0-300 heated bed: plate temperature map, heat-up curves, and thermal bow with locked and sliding corners](p300-corexy/analysis/results/g0_300_thermo_bed.webp)
+
+**Heated bed** ([`thermo_bed_fem.py`](p300-corexy/analysis/thermo_bed_fem.py) · [metrics](p300-corexy/analysis/results/bed_thermo_metrics.json)): 3D transient finite-volume conduction coupled to a von Kármán plate finite-element model of the 310 × 310 × 3 mm 6061-T6 plate at 220 W.
+
+- **Heat-up:** The plate center reaches 100 °C (within 0.5 K) in `6:43 min` starting from a 45 °C enclosure, or `8:29 min` from 22 °C with the same enclosure losses. In an open 22 °C room it is at `93.6 °C` after 10 minutes.
+- **Hold power:** `131 W` enclosed, `179 W` open. With the center at 100 °C in the open room, the corners run `8.2 K` cooler.
+- **Mounting:** The Ø4.0 mm corner holes let the plate slide `0.30 mm` of their `0.50 mm` radial clearance. Thermal bow is `0.73 µm` at steady hold and `3.9 µm` in the worst case. M3 screws without that clearance would see `873 MPa` of elastic bending stress, above the `640 MPa` yield of class 8.8.
+- **Limits:** Bow is the thermal part only; the plate also sags a calculated `53 µm` under its own weight. The convection coefficient (`10 W/m²K`) and emissivities are assumed. The largest energy imbalance in any run is `0.20%`.
+
+![G0-300 part-cooling duct: air speed for the current 3 degree exit and a 60 degree lip, with a lip angle sweep](p300-corexy/analysis/results/g0_300_duct_cfd.webp)
+
+**Part-cooling duct** ([`duct_cfd_lbm.py`](p300-corexy/analysis/duct_cfd_lbm.py) · [metrics](p300-corexy/analysis/results/duct_cfd_metrics.json)): 2D Navier-Stokes by lattice Boltzmann on the CAD section through the nozzle axis. 25 runs, Mach ≤ `0.148`, `0.6%` RMS error against the Ghia lid-driven cavity benchmark at Re 1,000.
+
+- **Current duct:** The 3° exit turns `44%` of the jet up along the heater sock.
+- **60° lip:** In the single-jet slice that share drops to `0%`. Print-zone air speed rises `10%` at equal blower pressure and `27%` at equal flow.
+- **Limits:** The slice cannot show air passing the sock sideways, and the 10 m/s jet speed is assumed. The two real jets meet at 65° in plan. In the opposite extreme, two jets meeting head-on, the 60° lip puts more air on the sock than the current duct. The CAD still has the 3° exit; print and test a 60° lip before adopting it.
+
+The scripts that draw both figures read solver field files that are not in git, so run the solver first.
+
 ---
 
 ## Known Limits & Trade-Offs
 
-- **G0-300 part cooling duct:** Straight-line exit rays bias toward the hotend silicone sock; adequate for ASA/PETG, worth angling downward before printing steep PLA bridges.
+- **G0-300 part cooling duct:** The 3° exit aims at the hotend silicone sock, and a [2D LBM CFD slice](#coupled-thermal-fem--part-cooling-cfd) puts `44%` of the jet up along it. Adequate for ASA/PETG. A 60° lip clears the sock in that slice but not when the two jets meet head-on, so print-test it before relying on it for steep PLA bridges.
 - **G0-300 PSU cover earth entry:** The cable pass-through is tight when routing the sleeved AC pair alongside the earth wire; trial-fit unpowered before final assembly.
 - **G0-300 bed clamp creep:** Calculated creep factor is `0.94` at full bolt preload; re-torque after the first 10 print hours.
 - **G0-180 cantilever resonance & thermal cut-off:** Cantilever arm first mode sits near `14 Hz` (input shaper tuned to `3,300 mm/s²`), and an open-air stuck bed may stabilize below the 117 °C one-shot cut-off; never run unattended.
@@ -166,6 +189,7 @@ pip install -r requirements.txt
 | BOM & cost checks | `python p300-corexy/bom/verify_bom.py` · `python p180-mini/bom/verify_bom.py` |
 | Export full CAD & hierarchical STEP | `python p300-corexy/cad/assembly.py` · `python p180-mini/cad/assembly.py --all` |
 | Structural FEA | `python p300-corexy/analysis/fea_structural.py` · `python p180-mini/analysis/fea_p180.py` |
+| G0-300 bed thermal FEM (about 35 min) & duct CFD | `python p300-corexy/analysis/thermo_bed_fem.py` · `python p300-corexy/analysis/duct_cfd_lbm.py` |
 | Strict DFM & hardware linter | `python p300-corexy/docs/dfm_check.py --strict` · `python p300-corexy/lint_hardware.py` |
 | G0-180 geometry & mate verification | `python p180-mini/cad/verify_p180.py` |
 
