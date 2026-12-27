@@ -22,6 +22,27 @@ def records(path, key):
     return {r[key]: r for r in rows}
 
 
+def test_front_shaft_seating_and_published_belt_path():
+    # Keep the STEP assemblies and offline explorer in the same unloaded pose.
+    meshes = read(WIRED / "motion.json")["replacements"]
+    for side in ("left", "right"):
+        name = f"front_shaft_nut_{side}"
+        for folder in (WIRED.parent, WIRED):
+            box = read(folder / "mates_and_joints.json")["parts"][name]["bbox_mm"]
+            assert [corner[2] for corner in box] == [432.2, 437.2]
+        zs = meshes[name]["xyz"][2::3]
+        assert math.isclose(min(zs), 432.2, abs_tol=.001)
+        assert math.isclose(max(zs), 437.2, abs_tol=.001)
+    checks = read(WIRED.parent / "xy_toolhead_verification.json")["checks"]
+    path = next(c for c in checks if c["name"] == "belt length constant over travel")
+    assert path["pass"]
+    manual = (ROOT / "docs/ASSEMBLY_MANUAL.md").read_text(encoding="utf-8")
+    assert path["detail"].split(" mm per belt")[0] + " mm per loop" in manual
+    stops = {float(c["name"].split()[2]) for c in checks if c["name"].startswith("tensioner slide ") and c["pass"]}
+    assert len(stops) == 2
+    assert f"Total travel is {max(stops) - min(stops):.1f} mm" in manual
+
+
 def test_power_and_relay_terminals():
     wires = {w["name"]: w["points"] for w in read(WIRED / "motion.json")["wires"]}
     assert wires["W06_red"][-1] == [127.5, 84.5, 51]

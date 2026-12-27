@@ -40,6 +40,10 @@ def check_joints():
     nut = nut.translate((-G.FX, G.NUT_Y[0], G.TS_Z)).val()
     screw = G.bhcs("+Y", -G.FX, -237, G.TS_Z, 5, 18).val()
     block = G.front_tensioner_block().val()
+    nuts = {name: shape.val() for name, shape, *_ in G.build_xy_gantry() if name.startswith("front_shaft_nut_")}
+    for side in ("left", "right"):
+        name = f"front_shaft_nut_{side}"
+        check(name+" seating error mm", abs(nuts[name].BoundingBox().zmax - G.TB_SEAT), 1e-5)
     check("tensioner locknut insertion mm3", max(
         block.intersect(nut.translate((0, 0, i / 2))).Volume() for i in range(21)), 1e-4)
     check("tensioner screw overlap mm3", max(screw.intersect(block.translate((0, y, 0))).Volume()

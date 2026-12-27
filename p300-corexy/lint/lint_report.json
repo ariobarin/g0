@@ -6980,7 +6980,7 @@
    "severity": "P0",
    "title": "Tensioner clevis, shaft nut tight, creep",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "1.448",
+   "measured": "1.443",
    "limit": ">= 1.38",
    "hint": "",
    "refs": []
@@ -6992,7 +6992,7 @@
    "severity": "P0",
    "title": "Tensioner clevis, shaft nut tight, peak",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "3.251",
+   "measured": "3.239",
    "limit": ">= 3",
    "hint": "",
    "refs": []
@@ -7568,7 +7568,7 @@
    "severity": "P0",
    "title": "tensioner margins hold at the smaller stress averaging length",
    "file": "analysis/results/metrics.json",
-   "measured": "0.5 mm elements, 1.5 mm average, creep 1.284, peak 2.882",
+   "measured": "0.5 mm elements, 1.5 mm average, creep 1.279, peak 2.871",
    "limit": "creep >= 1.38 and peak >= 3.0",
    "hint": "Resolve local stress and demonstrate creep life in the printed orientation.",
    "refs": [
@@ -7687,7 +7687,7 @@
    "severity": "P0",
    "title": "tensioner_block: stress along layers",
    "file": "analysis/results/metrics.json",
-   "measured": "creep 1.78, peak 4.00",
+   "measured": "creep 1.78, peak 3.99",
    "limit": "creep >= 1.35, peak >= 3.0",
    "hint": "",
    "refs": [

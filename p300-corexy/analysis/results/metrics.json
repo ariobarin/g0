@@ -1061,10 +1061,10 @@
         "fos_insert_creep_service": 20.719
       },
       "mesh_check": {
-        "tensioner_block_fos_creep": 1.4483,
-        "same_0p5mm_mesh_2p5mm_average": 1.5023,
-        "same_0p5mm_mesh_1p5mm_average": 1.2839,
-        "same_1p5mm_average_fos_peak": 2.8821,
+        "tensioner_block_fos_creep": 1.443,
+        "same_0p5mm_mesh_2p5mm_average": 1.497,
+        "same_0p5mm_mesh_1p5mm_average": 1.2791,
+        "same_1p5mm_average_fos_peak": 2.8713,
         "tip_deflection_error_pct": -0.022381,
         "bending_stress_error_pct": -7.8283e-05
       },
@@ -1129,29 +1129,29 @@
       },
       "tensioner_block": {
         "build_axis": "X",
-        "elements": 28980,
+        "elements": 28954,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 5.6123,
-          "in_layer_compression": 4.7558,
-          "across_tension": 2.722,
-          "across_compression": 4.4879,
-          "layer_shear": 1.8626
+          "in_layer_tension": 5.6232,
+          "in_layer_compression": 4.7711,
+          "across_tension": 2.7468,
+          "across_compression": 4.5046,
+          "layer_shear": 1.8661
         },
-        "fos_creep_in_layer": 1.7818,
-        "fos_creep_across_layers": 1.4483,
-        "fos_peak_in_layer": 3.9997,
-        "fos_peak_across_layers": 3.2511,
-        "fos_creep": 1.4483,
-        "fos_peak": 3.2511,
-        "movement_mm": 0.1792,
+        "fos_creep_in_layer": 1.7784,
+        "fos_creep_across_layers": 1.443,
+        "fos_peak_in_layer": 3.992,
+        "fos_peak_across_layers": 3.2391,
+        "fos_creep": 1.443,
+        "fos_peak": 3.2391,
+        "movement_mm": 0.17966,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.2449,
-        "peak_vm_mpa": 4.0003,
-        "across_sustained_mpa": 1.0888,
-        "across_peak_mpa": 1.9401
+        "sustained_vm_mpa": 2.2493,
+        "peak_vm_mpa": 4.008,
+        "across_sustained_mpa": 1.0987,
+        "across_peak_mpa": 1.9579
       },
       "tensioner_block_loose_shaft": {
         "build_axis": "X",
@@ -1181,29 +1181,29 @@
       },
       "tensioner_block_40pct_infill": {
         "build_axis": "X",
-        "elements": 28980,
+        "elements": 28954,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 6.6604,
-          "in_layer_compression": 4.7721,
-          "across_tension": 2.9346,
-          "across_compression": 5.7014,
-          "layer_shear": 2.2817
+          "in_layer_tension": 6.6726,
+          "in_layer_compression": 4.7799,
+          "across_tension": 2.96,
+          "across_compression": 5.719,
+          "layer_shear": 2.2857
         },
-        "fos_creep_in_layer": 1.5014,
-        "fos_creep_across_layers": 1.1401,
-        "fos_peak_in_layer": 3.3703,
-        "fos_peak_across_layers": 2.5592,
-        "fos_creep": 1.1401,
-        "fos_peak": 2.5592,
-        "movement_mm": 0.21296,
+        "fos_creep_in_layer": 1.4987,
+        "fos_creep_across_layers": 1.1366,
+        "fos_peak_in_layer": 3.3641,
+        "fos_peak_across_layers": 2.5513,
+        "fos_creep": 1.1366,
+        "fos_peak": 2.5513,
+        "movement_mm": 0.21342,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.6642,
-        "peak_vm_mpa": 4.7474,
-        "across_sustained_mpa": 1.1738,
-        "across_peak_mpa": 2.0917
+        "sustained_vm_mpa": 2.669,
+        "peak_vm_mpa": 4.756,
+        "across_sustained_mpa": 1.184,
+        "across_peak_mpa": 2.1098
       },
       "idler_ear": {
         "build_axis": "Z",
@@ -1479,7 +1479,7 @@
         "rev1_pass": null,
         "rev2": null,
         "rev2_pass": null,
-        "rev3": 1.4483,
+        "rev3": 1.443,
         "rev3_pass": true
       },
       {
@@ -1490,7 +1490,7 @@
         "rev1_pass": null,
         "rev2": null,
         "rev2_pass": null,
-        "rev3": 3.2511,
+        "rev3": 3.2391,
         "rev3_pass": true
       },
       {

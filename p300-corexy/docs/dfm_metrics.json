@@ -4395,12 +4395,12 @@
     "status": "WARN",
     "fea": {
      "key": "tensioner_block",
-     "fos_creep": 1.45,
-     "fos_peak": 3.25,
+     "fos_creep": 1.44,
+     "fos_peak": 3.24,
      "status": "OK",
      "build_axis": "X"
     },
-    "reason": "Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.45, peak 3.25]",
+    "reason": "Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.44, peak 3.24]",
     "cases": []
    },
    "verdict": "WARN",
@@ -4408,7 +4408,7 @@
    "warn": [
     "cantilever 4.9 mm reach, 6.6 mm2 at Z 21.2",
     "wall 0.3 mm: under two perimeters",
-    "strength: Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.45, peak 3.25]"
+    "strength: Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.44, peak 3.24]"
    ]
   },
   {
@@ -4617,12 +4617,12 @@
     "status": "WARN",
     "fea": {
      "key": "tensioner_block",
-     "fos_creep": 1.45,
-     "fos_peak": 3.25,
+     "fos_creep": 1.44,
+     "fos_peak": 3.24,
      "status": "OK",
      "build_axis": "X"
     },
-    "reason": "Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.45, peak 3.25]",
+    "reason": "Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.44, peak 3.24]",
     "cases": []
    },
    "verdict": "WARN",
@@ -4630,7 +4630,7 @@
    "warn": [
     "cantilever 4.9 mm reach, 6.6 mm2 at Z 21.2",
     "wall 0.3 mm: under two perimeters",
-    "strength: Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.45, peak 3.25]"
+    "strength: Print outboard face down, solid. The pocket retains 4 mm ahead of the nut. Shaft preload braces the clevis. Finer stress averaging falls below target even clamped. Hold for creep tests. [FEA tensioner_block: creep 1.44, peak 3.24]"
    ]
   },
   {

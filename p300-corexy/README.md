@@ -138,6 +138,6 @@ For OrcaSlicer, import [orca_p300_profile.json](software/firmware/orca_p300_prof
 
 - **Mains hold.** Match the isolated PSU selector to the actual local supply. Require qualified review of fuses, grounding, enclosure and strain relief. See the [wiring guide](electronics/WIRING_AND_ELECTRONICS.md).
 - **Leadscrews & lubrication:** Use `TR8×2` screws with NLGI #2 lithium grease so the bed self-locks unpowered. Never substitute `TR8×8` or low-friction PTFE spray.
-- **Tensioner shaft bolt:** Tighten the front M5×40 idler shaft nut fully and print load-bearing brackets solid as specified, since the clamped bolt acts as a structural strut.
+- **Front tensioner on hold.** Leave the M5×40 front shaft nuts and belts unloaded. The [front idler review](docs/BUILD_REVIEW.md#front-idler-contact) explains why the assumed clamped stack needs a bench test and local strength verification.
 - **Heater hold.** The insulated copper-PTC case can stabilize below the bed disc threshold. Independent interruption of both heaters remains unproven.
 - **Input shaper & material checks:** Measure real resonance with an ADXL345 before running at 4,300 mm/s², complete the [caliper QC gate](docs/ASSEMBLY_MANUAL.md#caliper-qc-gate) before printing, and review the margin summary in [ENGINEERING_ANALYSIS.md](analysis/ENGINEERING_ANALYSIS.md#verdict).

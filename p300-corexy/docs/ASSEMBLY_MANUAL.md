@@ -41,7 +41,7 @@ These are general workshop values. The project analysis does not cover them. Sto
 | M3 into heat-set insert, M3 rod clamp screws | 0.5 N·m |
 | **Bed yoke cap screws** | **0.2 N·m.** More dents the bearing or pulls the insert |
 | Pulley and lock-collar set screws | 0.7 N·m |
-| M5×40 idler shafts | Tighten until the spacers and inner races are clamped solid. The idlers must still spin freely |
+| M5×40 idler shafts | **Front shafts on hold.** Verify the inner-race stack and preload in a fixture before specifying the clamp. Both idlers must spin freely. |
 | Floating Z-nut screws, bed screws | Set by position. See Section 3 |
 
 ## Pre-build checklist
@@ -577,9 +577,9 @@ The left and right mounts are different parts. Both motors hang at the same heig
 
 1. Bolt `front_idler_mount_left` and `front_idler_mount_right` to the front corners, 3 × **M5×8** each. An M5×10 meets the slot floor before it clamps.
 2. In `front_tensioner_block` (left) and `front_tensioner_block_right`, stack a lower idler, a 1.5 mm spacer and an upper idler. **Use toothed idlers (XY-04) here, four in all.** The belt teeth touch them. Fit an **M5×40** from above and an M5 nyloc below.
-3. **Tighten that nut until the whole stack is clamped solid**, then check that both idlers still spin. The shaft braces the block. With a loose nut the calculated creep factor falls from 1.45 to 0.81, and the block may slowly open. The finer local stress check also misses its target with a tight shaft. Validation remains open.
+3. **Stop before tightening or applying belt load.** The unloaded front CAD leaves 0.15 mm at each end of the stack. The bearings are simplified envelopes. Do not pull the plastic arms together to take up the modeled gap or add that gap to the middle spacer. Confirm the inner-race projection, race contact diameter, flange clearance and spacer length on a fixture first. Require both idlers to turn independently, with the inner races retained and the two belt planes unchanged. The local strength check fails even with an ideal clamp. See the [front idler hold](BUILD_REVIEW.md#front-idler-contact).
 4. Insert the M5 nyloc from above, flats toward the slot sides and nylon ring to the rear. Slide each block into its mount and fit the M5×18 from the front. Limit travel to −1.9 to +0.5 mm from nominal. Confirm at least one full thread through the locking ring throughout. Check for screw bottoming before loading.
-5. Set both blocks fully to the rear. This is the slack position.
+5. The slack position is fully rearward at +0.5 mm from nominal. The front limit is −1.9 mm. Total travel is 2.4 mm.
 
 Spacers are 5 mm bore, 8 mm outside diameter. The 1.5 mm and 10 mm lengths assume idlers 8.5 mm high. Measure yours and correct the spacer to keep the belt centres at Z = 446 and 456.
 
@@ -608,33 +608,21 @@ Spacers are 5 mm bore, 8 mm outside diameter. The 1.5 mm and 10 mm lengths assum
 
 Bolt `toolhead_backplate` to the X carriage first: 4 × **M3×8** from the front, through the hotend tunnel. The hotend covers these screws later.
 
-Cut two 6 mm GT2 belts to 1700 mm. The CAD path is 1606.6 mm each.
+**Routing reference only. Leave both belts slack and uncut while the front joint is on hold.** The plan allows two 1700 mm lengths of 6 mm GT2 belt. The nominal CAD path is 1604.0 mm per loop.
 
-**Belt A: upper plane, Z = 456**
+**Belt A, upper plane at Z = 456**
 
-1. Clamp one end in the upper-left slot of the backplate.
-2. Run left to the **inner idler of the left joint**. The belt back touches this idler.
-3. Run to the rear and around **motor A**.
-4. Run forward to the **front-left upper idler**.
-5. Run right to the **front-right upper idler**.
-6. Run to the rear, to the **outer idler of the right joint**.
-7. Run left and clamp in the upper-right slot of the backplate.
+The upper-left backplate slot leads to the inner idler of the left joint. The belt back touches this idler. The path continues around motor A, the front-left upper idler, the front-right upper idler and the outer idler of the right joint. It ends at the upper-right backplate slot.
 
-**Belt B: lower plane, Z = 446**
+**Belt B, lower plane at Z = 446**
 
-1. Clamp one end in the lower-right slot of the backplate.
-2. Run right to the **inner idler of the right joint**. The belt back touches this idler.
-3. Run to the rear and around **motor B**.
-4. Run forward to the **front-right lower idler**.
-5. Run left to the **front-left lower idler**.
-6. Run to the rear, to the **outer idler of the left joint**.
-7. Run right and clamp in the lower-left slot of the backplate.
+The lower-right backplate slot leads to the inner idler of the right joint. The belt back touches this idler. The path continues around motor B, the front-right lower idler, the front-left lower idler and the outer idler of the left joint. It ends at the lower-left backplate slot.
 
-To clamp an end, push the belt into the slot from the side. Guide it around the 4 mm nose and out at the front. Its teeth must sit in the five printed ridges. Pull both belts equally tight by hand. The belts must not cross planes.
+Both ends remain loose until the front idler joint passes qualification. The clamp path enters from the side, wraps around the 4 mm nose and exits at the front. Five printed ridges engage the teeth. The belts stay in their respective planes.
 
 ### Tension the belts
 
-Target: **40 to 45 N** in each belt. The analysis covers the printed mounts up to 45 N. Do not exceed it.
+**Design target only, on hold.** The local tensioner analysis fails at 45 N per span. The following 40 to 45 N tuning procedure is for review pending qualification. Do not tension this revision.
 
 The frequency depends on the free length you pluck. **110 Hz means 40 to 45 N only on a free span of about 340 mm.**
 
@@ -647,7 +635,7 @@ At 110 Hz on the full 412.5 mm run, the tension is about 64 N. That overloads th
 
 The values assume a belt of 7.7 g/m. For another belt, use `T = 4 × m × L² × f²`, with T in N, m in kg/m, L in m and f in Hz.
 
-1. Turn both M5×18 screws clockwise in equal steps of a quarter turn. One turn moves the block 0.8 mm. Tightening travel is 1.9 mm. If it runs out, back off and pull the belt one tooth further through its clamp.
+1. Only after the front idler hold is cleared, start at the fully rearward setting and seat the belt ends in their clamps. Turn both M5×18 screws clockwise in equal quarter turns, checking tension each time. One turn advances the block 0.8 mm. Stop at the target or the travel limit, whichever comes first. If it runs out, back off and pull the belt one tooth further through its clamp.
 2. Pluck the outer run of belt A on the left. Read it with a phone tuner or spectrum app.
 3. Pluck the outer run of belt B on the right. At 412.5 mm and 7.7 g/m, target 90 Hz on each. Both must be inside 40–45 N (about 87.4–92.6 Hz) and within **3 Hz** of each other. For example 90/93 Hz fails the force limit. Both screws affect both loops. If one loop is tighter, unload both and re-index that belt at the clamp before retensioning.
 4. Slide the gantry through its full travel ten times. Measure again.
@@ -1043,7 +1031,7 @@ Replace `PRINTER` with the host name. **`send` starts the print.** The demo writ
 
 1. Remove the spool. Measure resonance with an ADXL345 and run `SHAPER_CALIBRATE`. The shipped 56 Hz (X) and 41 Hz (Y) are calculated estimates.
 2. Set `max_accel` from the result. The calculated limit at the front of the bed is **4,340 mm/s²**, just above the shipped 4,300.
-3. After 10 print hours, retighten the brackets, motor mounts, idler shaft nuts and power screws. Unplug first. Take off the PTFE guide to reach the rear-right upper bracket. Check the yoke caps at 0.2 N·m, the cut-off pressure and the relay test. Wipe the leadscrews and renew the NLGI #2 grease. Measure both belts again.
+3. After 10 print hours on a released build, disconnect power before inspecting the brackets, motor mounts, idler shafts and electrical terminals. Follow the qualified torque specifications. Do not tighten the front shafts on this revision. Take off the PTFE guide to reach the rear-right upper bracket. Check the yoke caps at 0.2 N·m, the cut-off pressure and the relay test. Wipe the leadscrews and renew the NLGI #2 grease. Measure both belts again.
 4. Do not leave the printer unattended.
 
 ---

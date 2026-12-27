@@ -104,6 +104,8 @@ def ab_motor_mount(belt_channel: bool = False) -> cq.Workplane:
 MOTOR_MOUNT_M5 = [(-196.0, P.Y_REAR_COL), (-172.0, P.Y_REAR_COL), (P.X_LEFT_COL, 210.0), (-150.0, P.Y_REAR_COL)]
 FRONT_MOUNT_M5 = [(P.X_LEFT_COL, -211.0), (-160.0, P.Y_FRONT_COL), (-143.0, P.Y_FRONT_COL)]
 TB_TOP, TB_BOT = 471.0, 432.0
+TB_SEAT = TB_BOT + 5.2     # roof of the shaft locknut pocket
+TB_LO_PAD, TB_HI_PAD = IDL_LO - .15, IDL_HI + .15  # unloaded faces
 TS_Z = 466.0
 TB_FRONT = -229.9                                    # block nose: 4.0 mm of solid plastic in front of the nyloc pocket
 NUT_Y = (-225.9, -220.7)                             # 5.2 mm pocket for a DIN 985 M5 nut
@@ -158,11 +160,11 @@ def front_tensioner_block() -> cq.Workplane:
                 B(xw - .1, xw + r, -217.4, yr, zb1 - .1, zb1 + r).cut(CY(xw + r, zb1 + r, r, -220, -200)))    # R3 arm roots
     body = body.union(root)
     body = fuse(body, B(x1 - .5, -177.5, -222, yr - 2, 464, 468),
-                CZ(-FX, FY, 4.2, IDL_HI + .15, IDL_HI + 1), CZ(-FX, FY, 3.4, IDL_LO - .6, IDL_LO - .15))
+                CZ(-FX, FY, 4.2, TB_HI_PAD, IDL_HI + 1), CZ(-FX, FY, 3.4, IDL_LO - .6, TB_LO_PAD))
     return carve(body,
                  B(x0 - 1, x0 + 2.0, TB_FRONT - 1, yr + 1, 463.75, 468.25),
                  CZ(-FX, FY, P.M5_CLEAR_D / 2, 400, 500),
-                 HEXZ(-FX, FY, 8.2, TB_BOT - 1, TB_BOT + 5.2),
+                 HEXZ(-FX, FY, 8.2, TB_BOT - 1, TB_SEAT),
                  CY(-FX, TS_Z, P.M5_CLEAR_D / 2, TB_FRONT - 1, -216.9),  # 0.20 mm tip clearance at full tightening
                  HEXY(-FX, TS_Z, 8.2, *NUT_Y).rotate((-FX, 0, TS_Z), (-FX, 1, TS_Z), 30),
                  B(-FX - 4.1, -FX + 4.1, *NUT_Y, TS_Z, 480))
@@ -344,7 +346,8 @@ def build_xy_gantry(nozzle_x: float = P.NOMINAL_NOZZLE_X, nozzle_y: float = P.NO
         gap0, gap1 = IDL_LO + P.IDLER_20T_H, IDL_HI - P.IDLER_20T_H
         add(f"front_spacer_{tag}", CZ(s * FX, FY, 4, gap0, gap1).cut(CZ(s * FX, FY, 2.55, 440, 470)), "steel")
         add(f"front_shaft_{tag}", shcs_z(s * FX, FY, 5, TB_TOP, M5L), "steel")
-        add(f"front_shaft_nut_{tag}", m5_nut_z(s * FX, FY, TB_BOT), "steel")
+        shaft_nut = m5_nut_z(s * FX, FY, TB_BOT)
+        add(f"front_shaft_nut_{tag}", shaft_nut.translate((0, 0, TB_SEAT - shaft_nut.val().BoundingBox().zmax)), "steel")
         nut = m5_nut_z(0, 0, 0).rotate((0, 0, 0), (0, 0, 1), 30).rotate((0, 0, 0), (1, 0, 0), -90)
         add(f"front_tensioner_nut_{tag}", nut.translate((s * FX, NUT_Y[0], TS_Z)), "steel")
         add(f"tension_screw_{tag}", bhcs("+Y", s * FX, -237, TS_Z, 5, 18), "red_accent")
