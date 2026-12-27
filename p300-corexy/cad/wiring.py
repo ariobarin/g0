@@ -143,7 +143,9 @@ def build_wiring(preview: list | None = None) -> dict:
         wp = cq.Workplane(plane).circle(diameter / 2).sweep(path, isFrenet=True)
         meta = {"source": "WIRE", "circuits": tags, "od_mm": diameter, "path_mm": round(path.Length(), 2)}
         label = f"{'_'.join(tags)}_{name}"
-        groups.setdefault(group, []).append((label, wp, RGB[colour], meta))
+        groups.setdefault(group, []).append(
+            (label, wp, (0.095, 0.105, 0.12) if colour in ("loom", "bed", "sleeve", "motor") else RGB[colour], meta)
+        )
         if preview is not None:
             pts, _ = path.sample(max(5, math.ceil(path.Length() / 2) + 1))
             preview.append(
@@ -262,7 +264,7 @@ def build_wiring(preview: list | None = None) -> dict:
             *tail,
             radius=8,
         )
-    add("W08", "hb_return", "signal", 1.5, (111, 90, 46), (111, 84, 83), (134, 60, 83), (137, 59, 54), (130.6, 53, 54))
+    add("W08", "hb_return", "signal", 1.5, (111, 90, 46), (111, 84, 81), (134, 60, 81), (137, 59, 54), (130.6, 53, 54))
     add("W23", "coil", "signal", 2.5, (130, 47, 61), (140, 47, 61), (143, 54, 62), (152.5, 54, 62))
     add("W24", "relay_output", "red", 3.7, (152.5, 49, 51), (146, 49, 51), (141, 37, 50), (130, 37, 50))
     for k, x in enumerate((45, 75), 1):
@@ -569,6 +571,75 @@ def retainers(groups):
             link.rotate((0, 0, 0), (0, 1, 0), a).translate(p),
             teal if i in (0, LINKS - 1) else ink,
         )
+
+    # Two lift-off shells. Open backs let the harness leave without threading
+    # connectors through the panel. The split keeps each half under 250 mm.
+    black, charcoal = (0.075, 0.086, 0.102), (0.125, 0.145, 0.17)
+
+    def boot(name, x, y, z, height, bore=3.6):
+        # Stepped section, with the braid inside the bore.
+        r = bore + 1.75
+        outline = [(bore, 0), (r - 0.4, 0), (r, 0.4), (r, 2.4), (r - 0.65, 2.4)]
+        for i in range(int((height - 3.5) / 2.2)):
+            a = 2.9 + 2.2 * i
+            outline.extend([(r - 0.65, a), (r - 0.15, a + 0.3), (r - 0.15, a + 1.2), (r - 0.65, a + 1.5)])
+        outline.extend([(r - 0.65, height - 0.5), (bore + 0.45, height), (bore, height)])
+        body = cq.Workplane("XZ").polyline(outline).close().revolve()
+        if name == "boot_bed_feed":
+            body = body.rotate((0, 0, 0), (1, 0, 0), -90)
+        body = body.translate((x, y, z))
+        add(name, body, black)
+
+    boot("boot_head", -20.05, 35, 511.2, 16)
+    boot("boot_mast", -8, 223, 545, 6.2)
+    boot("boot_bed_feed", 203, 96, 86, 12, 3.8)  # bedfeed boot
+
+    def shell(x0, x1, rear, port):
+        top = 84.85
+        # Round the outer corners and roll the front edge into the top skin.
+        outer = box(x0, x1, -13, rear, 28, top).edges("|Z").fillet(6).faces(">Z").edges().fillet(4)
+        inner = box(x0 + 1.6, x1 - 1.6, -11.4, rear + 2, 23, top - 1.4).edges("|Z").fillet(4.4)
+        body = outer.cut(inner)
+        # Open the inner ends for the common power run. The terminal shroud
+        # and relay retain their own walls and the base extrusion supports the sides.
+        if port == "supply":
+            body = body.cut(box(x1 - 10, x1 + 2, -10.9, rear + 2, 20, 83.45))
+            body = body.cut(box(x0 - 1, x0 + 12, 72, rear + 1, 20, 40))
+        else:
+            body = body.cut(box(x0 - 1, x0 + 10, -10.9, rear + 2, 20, 83.45))
+            body = body.cut(box(x1 - 10, x1 + 2, 9, rear + 2, 20, 82.3))
+        return body
+
+    def slots(body, centres, length, width, angle=90, z=79):
+        cutter = cq.Workplane("XY", origin=(0, 0, z)).pushPoints(centres).slot2D(length, width, angle).extrude(25)
+        return body.cut(cutter)
+
+    psu = shell(-228.4, 14, 142, "supply")
+    relief = box(-62, 25, 52, 156, 26, 110).edges("|Z").fillet(6)
+    psu = psu.cut(relief)
+    psu = slots(psu, [(x, y) for x in range(-165, -71, 9) for y in (57, 107)], 42, 5, 79)
+    control = shell(15.4, 178, 119, "control").cut(relief)
+    # Over the fans the harness rises behind the H-frame. A stepped plenum
+    # clears that breakout while staying below the moving bridge.
+    hood = box(27, 148, 109, 185, 82.6, 99).edges("|Z").fillet(5).faces(">Z").edges().fillet(4)
+    hood = hood.cut(box(28.6, 146.4, 110.6, 187, 70, 97.4))
+    control = control.union(hood).cut(box(28.6, 146.4, 110.6, 121, 70, 97.4))
+    control = control.cut(box(145, 152, 141, 187, 70, 97.4)).cut(box(25, 30, 141, 187, 70, 97.4))
+    control = control.union(box(175, 177.5, 78, 93, 40, 83))
+    control = slots(control, [(x, 52) for x in range(53, 142, 9)], 42, 5, 79)
+    control = slots(control, [(x, 135) for x in range(43, 121, 7)], 38, 4.2, 79, 93)
+    for panel, lo, hi in ((psu, -228, 14), (control, 15, 178)):
+        openings = (
+            cq.Workplane("XZ", origin=(0, -9, 0))
+            .pushPoints([(x, 54) for x in range(lo + 19, hi - 14, 9) if not -85 < x < 6])
+            .slot2D(26, 3.6, 67)
+            .extrude(8)
+        )
+        panel = panel.cut(openings)
+        add("cover_supply" if lo < 0 else "cover_controller", panel, charcoal)
+    # Trim sits on the plain area of the front panel.
+    trim = box(-81, -4, -13.8, -13, 54, 56.4).edges("|Y").fillet(1.1)
+    add("cover_inlay", trim, teal)
 
 
 def mesh_data(wp):

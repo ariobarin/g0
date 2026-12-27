@@ -698,7 +698,13 @@
      "carrier_link_20",
      "carrier_link_21",
      "carrier_link_22",
-     "carrier_link_23"
+     "carrier_link_23",
+     "boot_head",
+     "boot_mast",
+     "boot_bed_feed",
+     "cover_supply",
+     "cover_controller",
+     "cover_inlay"
     ]
    }
   }
@@ -15698,9 +15704,9 @@
   "W01b_W02_mains_sleeve": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08a_Inlet_And_PE",
    "rgb": [
-    0.19,
-    0.22,
-    0.27
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 4638.009,
@@ -16364,17 +16370,17 @@
     0.12
    ],
    "solids": 1,
-   "volume_mm3": 176.819,
+   "volume_mm3": 169.996,
    "bbox_mm": [
     [
      110.25,
      52.453,
-     45.88
+     45.873
     ],
     [
-     137.346,
-     90.74,
-     83.75
+     137.319,
+     90.739,
+     81.75
     ]
    ],
    "metadata": {
@@ -16383,7 +16389,7 @@
      "W08"
     ],
     "od_mm": 1.5,
-    "path_mm": 100.06
+    "path_mm": 96.2
    }
   },
   "W23_coil": {
@@ -16509,9 +16515,9 @@
   "W21_usb_to_host_exit": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08b_Power_And_Control",
    "rgb": [
-    0.19,
-    0.22,
-    0.27
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 3517.563,
@@ -16539,9 +16545,9 @@
   "W11_stepper": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08c_Axis_Motors",
    "rgb": [
-    0.48,
-    0.36,
-    0.86
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 11144.44,
@@ -16569,9 +16575,9 @@
   "W12_stepper": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08c_Axis_Motors",
    "rgb": [
-    0.48,
-    0.36,
-    0.86
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 6329.814,
@@ -16599,9 +16605,9 @@
   "W13_stepper_z": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08c_Axis_Motors",
    "rgb": [
-    0.48,
-    0.36,
-    0.86
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 1361.943,
@@ -16629,9 +16635,9 @@
   "W09_W10_W22_bed_bridge": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08d_Bed",
    "rgb": [
-    0.11,
-    0.53,
-    0.91
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 8912.962,
@@ -16661,9 +16667,9 @@
   "W09_W10_W22_fixed_return": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08d_Bed",
    "rgb": [
-    0.11,
-    0.53,
-    0.91
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 6389.895,
@@ -16693,9 +16699,9 @@
   "W09_W10_W22_service_loop": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08d_Bed",
    "rgb": [
-    0.11,
-    0.53,
-    0.91
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 12685.576,
@@ -16725,9 +16731,9 @@
   "W09_W10_W22_riser": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08d_Bed",
    "rgb": [
-    0.11,
-    0.53,
-    0.91
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 16539.281,
@@ -16998,9 +17004,9 @@
   "W14_W15_W16_W17_W18_W19_free_umbilical": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08e_Toolhead",
    "rgb": [
-    0.96,
-    0.42,
-    0.08
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 21936.171,
@@ -17033,9 +17039,9 @@
   "W14_W15_W16_W17_W18_W19_rear_riser": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08e_Toolhead",
    "rgb": [
-    0.96,
-    0.42,
-    0.08
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 25575.262,
@@ -17068,9 +17074,9 @@
   "W14_driver": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08e_Toolhead",
    "rgb": [
-    0.48,
-    0.36,
-    0.86
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 1132.313,
@@ -17248,9 +17254,9 @@
   "W14_W15_W16_W17_W18_W19_tie": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08e_Toolhead",
    "rgb": [
-    0.96,
-    0.42,
-    0.08
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 192.423,
@@ -17283,9 +17289,9 @@
   "W14_extruder": {
    "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08e_Toolhead",
    "rgb": [
-    0.48,
-    0.36,
-    0.86
+    0.095,
+    0.105,
+    0.12
    ],
    "solids": 1,
    "volume_mm3": 150.64,
@@ -18363,6 +18369,162 @@
      133.0,
      207.0,
      225.255
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "boot_head": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.075,
+    0.086,
+    0.102
+   ],
+   "solids": 1,
+   "volume_mm3": 593.891,
+   "bbox_mm": [
+    [
+     -25.4,
+     29.65,
+     511.2
+    ],
+    [
+     -14.7,
+     40.35,
+     527.2
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "boot_mast": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.075,
+    0.086,
+    0.102
+   ],
+   "solids": 1,
+   "volume_mm3": 238.47,
+   "bbox_mm": [
+    [
+     -13.35,
+     217.65,
+     545.0
+    ],
+    [
+     -2.65,
+     228.35,
+     551.2
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "boot_bed_feed": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.075,
+    0.086,
+    0.102
+   ],
+   "solids": 1,
+   "volume_mm3": 462.5,
+   "bbox_mm": [
+    [
+     197.45,
+     96.0,
+     80.45
+    ],
+    [
+     208.55,
+     108.0,
+     91.55
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "cover_supply": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.125,
+    0.145,
+    0.17
+   ],
+   "solids": 1,
+   "volume_mm3": 65877.467,
+   "bbox_mm": [
+    [
+     -228.4,
+     -13.0,
+     28.0
+    ],
+    [
+     13.04,
+     141.04,
+     84.85
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "cover_controller": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.125,
+    0.145,
+    0.17
+   ],
+   "solids": 1,
+   "volume_mm3": 53475.926,
+   "bbox_mm": [
+    [
+     16.36,
+     -13.0,
+     28.0
+    ],
+    [
+     178.0,
+     184.2,
+     99.0
+    ]
+   ],
+   "metadata": {
+    "source": "CONCEPT",
+    "process": "Envelope only"
+   }
+  },
+  "cover_inlay": {
+   "path": "P300_CoreXY_Wired_Assembly/08_Wiring/08f_Cable_Management",
+   "rgb": [
+    0.1,
+    0.52,
+    0.49
+   ],
+   "solids": 1,
+   "volume_mm3": 147.009,
+   "bbox_mm": [
+    [
+     -81.0,
+     -13.8,
+     54.0
+    ],
+    [
+     -4.0,
+     -13.0,
+     56.4
     ]
    ],
    "metadata": {

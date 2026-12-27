@@ -7,7 +7,7 @@ W04,PE (green),310,244.8,310,check on build
 W05,"PE jumpers, 12 pcs",120,164.0,230,allow more
 W06,24 V to board,570,567.8,630,allow more
 W07,24 V to bed module,570,553.5,620,allow more
-W08,Bed switch signal,120,100.1,170,allow more
+W08,Bed switch signal,120,96.2,160,allow more
 W09,Bed power,1010,1149.7,1210,allow more
 W10,Bed thermistor,1050,1260.4,1330,allow more
 W11,Motor A,970,844.1,910,check on build

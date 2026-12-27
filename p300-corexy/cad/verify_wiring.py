@@ -20,7 +20,7 @@ def motion_group(n, sub, bed, dock):
         return "bed"
     if (
         (sub == "Toolhead" and n not in dock)
-        or n == "x_carriage"
+        or n in ("x_carriage", "boot_head")
         or re.search(r"^W.*_(tie|extruder|heater|thermistor|blower|heatsink|probe)$", n)
     ):
         return "head"
@@ -127,8 +127,8 @@ def other_sweeps(machine, groups, bed, dock):
 
     # Below Z=551.5, the moving elbow + upright translate with the head. The
     # opposite upright is fixed. The crown and flare stay above this plane.
-    elbow = box(-173.55, 133.45, -150.5, 188.5, 475.5, 551.5)
-    mast = box(-11.5, -4.5, 219.5, 226.5, 545, 551.5)
+    elbow = box(-175.5, 135.4, -150.5, 190.4, 475.5, 551.5)
+    mast = cq.Solid.makeCylinder(3.5, 6.5, cq.Vector(-8, 223, 545), cq.Vector(0, 0, 1))
     # The moving front/rear length changes only inside this Y band. Remaining
     # runs and drive arcs are covered by the nominal test.
     belt_band = box(-198, 198, -198, 150, 443, 459)

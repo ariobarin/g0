@@ -450,6 +450,8 @@ def _explode_labels(path: Path, a: dict) -> None:
 def render_wired(machine, wiring):
     """Full machine, routing overview, power bay and left side of the toolhead."""
 
+    import wiring as W
+
     def below(poly, height):
         plane = vtk.vtkPlane()
         plane.SetOrigin(0, 0, height)
@@ -490,6 +492,17 @@ def render_wired(machine, wiring):
         items = []
         for n, poly, color, group in parts + cables:
             wire = group.startswith("08")
+            if name == "wired_routes":
+                if n.startswith("cover_"):
+                    continue
+                if n.startswith("W14_W15"):
+                    color = W.RGB["loom"]
+                elif n.startswith("W09_W10"):
+                    color = W.RGB["bed"]
+                elif n.startswith(("W11_", "W12_", "W13_")):
+                    color = W.RGB["motor"]
+            elif n.startswith("W"):
+                color = (0.10, 0.11, 0.13)
             if name == "wired_routes" and not wire and (group == "Spool" or n.startswith(("heated_", "pei_"))):
                 continue
             if name == "wired_bay":
@@ -519,6 +532,7 @@ def render_wired(machine, wiring):
                 elif not (
                     group == "Toolhead"
                     and n not in T.STATIC_PARTS
+                    or n == "boot_head"
                     or group.startswith("08e")
                     and poly.GetBounds()[3] < 20
                 ):

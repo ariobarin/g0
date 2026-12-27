@@ -1,6 +1,6 @@
 # P300_CoreXY_Wired_Assembly: assembly tree
 
-`P300_CoreXY_Wired_Assembly.step`: 42 subassemblies, 613 parts, 613 solids, 8105.8 cm³.
+`P300_CoreXY_Wired_Assembly.step`: 42 subassemblies, 619 parts, 619 solids, 8226.5 cm³.
 
 ```text
 P300_CoreXY_Wired_Assembly
@@ -556,7 +556,7 @@ P300_CoreXY_Wired_Assembly
 │     ├─ earth_ring_washer_21  [BUY · Zoro · $6.19 per order unit · BOM: FAS-12 · item: M5 serrated star washer, 100-pack]
 │     ├─ earth_screw_m5x6_22  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-11 · item: M5x6 socket-head screw, 20-pack]
 │     └─ earth_ring_washer_22  [BUY · Zoro · $6.19 per order unit · BOM: FAS-12 · item: M5 serrated star washer, 100-pack]
-└─ 08_Wiring/  (96 parts)
+└─ 08_Wiring/  (102 parts)
    ├─ 08a_Inlet_And_PE/  (21 parts)
    │  ├─ W01a_switch_link  [WIRE · circuits: ['W01a'] · od_mm: 2.2 · path_mm: 55.86]
    │  ├─ W01b_switch_out  [WIRE · circuits: ['W01b'] · od_mm: 2.2 · path_mm: 49.27]
@@ -584,7 +584,7 @@ P300_CoreXY_Wired_Assembly
    │  ├─ W06_red  [WIRE · circuits: ['W06'] · od_mm: 3.2 · path_mm: 567.83]
    │  ├─ W07_black  [WIRE · circuits: ['W07'] · od_mm: 3.2 · path_mm: 403.54]
    │  ├─ W07_red  [WIRE · circuits: ['W07'] · od_mm: 3.2 · path_mm: 553.54]
-   │  ├─ W08_hb_return  [WIRE · circuits: ['W08'] · od_mm: 1.5 · path_mm: 100.06]
+   │  ├─ W08_hb_return  [WIRE · circuits: ['W08'] · od_mm: 1.5 · path_mm: 96.2]
    │  ├─ W23_coil  [WIRE · circuits: ['W23'] · od_mm: 2.5 · path_mm: 25.46]
    │  ├─ W24_relay_output  [WIRE · circuits: ['W24'] · od_mm: 3.7 · path_mm: 28.55]
    │  ├─ W20_fan_1  [WIRE · circuits: ['W20'] · od_mm: 1.9 · path_mm: 21.2]
@@ -623,7 +623,7 @@ P300_CoreXY_Wired_Assembly
    │  ├─ W17_blower  [WIRE · circuits: ['W17'] · od_mm: 1.7 · path_mm: 52.35]
    │  ├─ W18_heatsink  [WIRE · circuits: ['W18'] · od_mm: 1.7 · path_mm: 52.31]
    │  └─ W19_probe  [WIRE · circuits: ['W19'] · od_mm: 1.6 · path_mm: 50.73]
-   └─ 08f_Cable_Management/  (35 parts)
+   └─ 08f_Cable_Management/  (41 parts)
       ├─ carrier_bed_bridge  [CONCEPT · Envelope only]
       ├─ carrier_fixed_bracket  [CONCEPT · Envelope only]
       ├─ carrier_column_lower  [CONCEPT · Envelope only]
@@ -658,7 +658,13 @@ P300_CoreXY_Wired_Assembly
       ├─ carrier_link_20  [CONCEPT · Envelope only]
       ├─ carrier_link_21  [CONCEPT · Envelope only]
       ├─ carrier_link_22  [CONCEPT · Envelope only]
-      └─ carrier_link_23  [CONCEPT · Envelope only]
+      ├─ carrier_link_23  [CONCEPT · Envelope only]
+      ├─ boot_head  [CONCEPT · Envelope only]
+      ├─ boot_mast  [CONCEPT · Envelope only]
+      ├─ boot_bed_feed  [CONCEPT · Envelope only]
+      ├─ cover_supply  [CONCEPT · Envelope only]
+      ├─ cover_controller  [CONCEPT · Envelope only]
+      └─ cover_inlay  [CONCEPT · Envelope only]
 ```
 
 ## Mates and joints

@@ -38,9 +38,12 @@
 .routing .chk input:checked+i:after { margin-left:auto; background:#101a21 }
 .route { display:flex; gap:10px; align-items:center; font-size:13px; color:#ccd7e2 }
 .route span { margin-left:auto; font-size:12px; color:var(--dim) }
-.route i { width:17px; height:4px; border-radius:10px; background:#f39b48 }
-.route:nth-child(3) i { background:#42b5ee }
-.route:nth-child(4) i { background:#958cd0 }
+.route i { width:17px; height:7px; border-radius:6px; border:1px solid #57636e; background:repeating-linear-gradient(55deg,#171c22 0px 2px,#383e48 2px 3px) }
+.route.chain i { background:repeating-linear-gradient(90deg,#22262a 0px 3px,#64717a 3px 4px) }
+.route.bay i { background:#262c32; border-bottom:2px solid #6ed5c3 }
+.tracing .route.sleeve i { background:#f56b16; border:0 }
+.tracing .route.chain i { background:#2088e8; border:0 }
+.tracing .route.bay i { background:linear-gradient(90deg,#9284c9 33%,#ffb14d 33% 67%,#65ca78 67%); border:0 }
 .focus { border:1px solid var(--line2); margin-top:3px; background:#192430 }
 .focus:hover:enabled,.focus[aria-pressed=true] { border-color:#62dac4; color:#62dac4 }
 .subs li { border:0; padding:6px 0; font-size:13px }
@@ -72,5 +75,10 @@
 button.route { width:100%; text-align:left }
 button.route:after { content:"↗"; color:#88a7b8; font-size:14px }
 button.route:hover:enabled,button.route:hover:enabled:after { color:var(--teal-hi) }
-.routing .route:nth-child(4) span { padding-right:22px }
+
 @media(max-width:440px) { .explorer .stage { min-height:500px } }
+.bay-line { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.bay-line .bay { width:auto }
+.lid { font-size:12px; color:#bbd5d8; border-radius:6px; padding:4px 8px; background:#1a2631; border:1px solid var(--line2) }
+.lid:enabled:hover { border-color:var(--teal-hi); color:var(--teal-hi) }
+.lid[aria-pressed=true] { background:#163434; color:var(--teal-hi) }

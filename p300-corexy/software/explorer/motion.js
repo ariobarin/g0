@@ -60,20 +60,20 @@ function cadMesh(record, inverse) {
 // Keep bends circular even next to long straight runs. Reuse the vertex buffer and
 // transport the cross-section normal along the centreline without frame flips.
 function sweep(mesh, pts, radius, sides=12) {
-  const rows=pts.length;
+  const rows=pts.length, stride=sides+1;
   let g=mesh.geometry;
-  if(g.attributes.position?.count!==rows*sides) {
+  if(g.attributes.position?.count!==rows*stride) {
     g.dispose();
     g=mesh.geometry=new THREE.BufferGeometry();
     const index=[];
     for(let i=1;i<rows;i++) for(let j=0;j<sides;j++) {
-      const a=(i-1)*sides+j, b=(i-1)*sides+(j+1)%sides;
-      index.push(a,b,a+sides,b,b+sides,a+sides);
+      const a=(i-1)*stride+j, b=a+1;
+      index.push(a,b,a+stride,b,b+stride,a+stride);
     }
     g.setIndex(index);
     for(const k of ['position','normal','uv']) {
       const n=k==='uv'?2:3;
-      g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(rows*sides*n),n));
+      g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(rows*stride*n),n));
     }
   }
   const {position,normal,uv}=g.attributes;
@@ -88,8 +88,8 @@ function sweep(mesh, pts, radius, sides=12) {
     if(Math.abs(u.dot(t))>.999) u.set(0,1,0);
     v.crossVectors(t,u).normalize();
     u.crossVectors(v,t).normalize();
-    for(let j=0;j<sides;j++) {
-      const a=2*Math.PI*j/sides,k=i*sides+j;
+    for(let j=0;j<=sides;j++) {
+      const a=2*Math.PI*j/sides,k=i*stride+j;
       n.copy(u).multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a));
       normal.setXYZ(k,n.x,n.y,n.z);
       position.setXYZ(k,p.x+n.x*radius,p.y+n.y*radius,p.z+n.z*radius);
@@ -105,23 +105,35 @@ function harness(view, motion) {
   const group=new THREE.Group(), head=new THREE.Group(), bed=new THREE.Group();
   group.add(head,bed); scene.add(group);
   const material=(color,metalness=.1)=>new THREE.MeshStandardMaterial({color,metalness,roughness:.53});
-  const graphite=material(0x354452,.44), silver=material(0xb8c8cd,.62), cyan=material(0x2bb6ac);
-  const orange=material(0xeb9140), blue=material(0x42b5ee);
-  const weave=new Uint8Array(64*64*4);
-  for(let x=0;x<64;x++) for(let y=0;y<64;y++) {
-    const h=(x+y)%16<8 ? (x-y+64)%8 : (x+y)%8, c=166+Math.round(85*Math.sin(Math.PI*h/8));
-    weave.set([c,c,c,255],(x*64+y)*4);
+  const graphite=material(0x252a30,.34), silver=material(0x849098,.68), cyan=material(0x2bb6ac);
+  const housing=material(0x272c33,.32), rubber=material(0x111418,.04);
+  // Alternating diagonal strands. The same weave drives albedo and grazing reflections.
+  const wTex=256,hTex=128, weave=new Uint8Array(wTex*hTex*4);
+  for(let x=0;x<wTex;x++) for(let y=0;y<hTex;y++) {
+    const a=(x+y)/32, b=(x-y)/32;
+    const strand=(Math.floor(a)+Math.floor(b))%2===0 ? a:b;
+    const arc=Math.sin(Math.PI*(strand-Math.floor(strand)));
+    const c=Math.round(28+191*arc**.68+33*Math.sin(strand*Math.PI*8));
+    weave.set([c,c,c,255],(y*wTex+x)*4);
   }
-  const braid=new THREE.DataTexture(weave,64,64);
+  const braid=new THREE.DataTexture(weave,wTex,hTex);
   braid.wrapS=braid.wrapT=THREE.RepeatWrapping;
-  braid.magFilter=THREE.LinearFilter; braid.generateMipmaps=true; braid.minFilter=THREE.LinearMipmapLinearFilter;
-  braid.needsUpdate=true; orange.map=blue.map=braid;
-  const leads=[];
+  braid.anisotropy=8;
+  braid.magFilter=THREE.LinearFilter;
+  braid.generateMipmaps=true;
+  braid.minFilter=THREE.LinearMipmapLinearFilter;
+  braid.needsUpdate=true;
+  const sleeve=new THREE.MeshStandardMaterial({
+    color:0x34383b, metalness:.13, roughness:.59, map:braid, bumpMap:braid, bumpScale:.00021
+  });
+  const leads=[], finishes=[], panels=new THREE.Group();
+  group.add(panels);
   for(const w of motion.wires) {
     const isHead=w.name.endsWith('_free_umbilical'), isBed=w.name.endsWith('_service_loop');
-    const mat=w.name.startsWith('W14_W15') ? orange : w.name.startsWith('W09_W10') ? blue :
-      /^W1[123]/.test(w.name) ? material(0x817cb9) : material(new THREE.Color(...w.rgb).convertSRGBToLinear());
-    const cable=new THREE.Mesh(new THREE.BufferGeometry(),mat);
+    const diagnostic=material(new THREE.Color(...w.rgb).convertSRGBToLinear());
+    const finish=w.diameter>=3 || w.name.startsWith('W05_') ? sleeve : rubber;
+    const cable=new THREE.Mesh(new THREE.BufferGeometry(),finish);
+    finishes.push({cable,finish,diagnostic});
     cable.name=w.name;
     const owner=/_(tie|extruder|heater|thermistor|blower|heatsink|probe)$/.test(w.name) ? head :
       /_(bed_bridge|bed_red|bed_black|bed_ntc|thermal_disc)$/.test(w.name) ? bed : group;
@@ -130,9 +142,14 @@ function harness(view, motion) {
     else sweep(cable,w.points.map(point),w.diameter/2000);
   }
   for(const mount of motion.mounts) {
-    const mesh=new THREE.Mesh(cadMesh(mount),mount.name.includes('saddle')?cyan:graphite);
-    mesh.name=mount.name;
-    (mount.name==='carrier_bed_bridge'?bed:group).add(mesh);
+    const name=mount.name;
+    const panel=name.startsWith('cover_'), boot=name.startsWith('boot_');
+    const mat=name==='cover_inlay'?cyan:panel?housing:boot?rubber:graphite;
+    const mesh=new THREE.Mesh(cadMesh(mount),mat);
+    mesh.name=name;
+    mesh.castShadow=mesh.receiveShadow=true;
+    const parent=panel?panels:name==='boot_head'?head:name==='carrier_bed_bridge'?bed:group;
+    parent.add(mesh);
   }
   const links=[];
   const bar=new THREE.BoxGeometry(.014,.002,.0088), wall=new THREE.BoxGeometry(.002,.010,.0088);
@@ -163,7 +180,9 @@ function harness(view, motion) {
   const tube=meshes.find(m=>m.userData.part.name.startsWith('ptfe_tube'));
   const inverse=tube.matrixWorld.clone().invert();
   let last=[];
-  return {group, update(xy,z,pose) {
+  return {group, panels, trace(enabled) {
+    for(const {cable,finish,diagnostic} of finishes) cable.material=enabled?diagnostic:finish;
+  }, update(xy,z,pose) {
     const [x,y,h]=pose;
     head.position.copy(xy); bed.position.copy(z);
     const changed=x!==last[0]||y!==last[1];
@@ -242,6 +261,12 @@ export function installMotion(view, motion) {
       (sub === 'Toolhead' && !dock.has(name)) || name === 'x_carriage' ? 'XY' :
       sub === 'XY_Gantry' && /^(x_beam_|x_rail|y_carriage_|xy_|dowel_|m[35]_(joint|y_carriage))/.test(name) ? 'Y' : '';
     if (axis) axes.set(m,{axis, origin:m.userData.home.clone(), box:m.userData.box.clone()});
+    // Keep the perforated supply lid in the same graphite finish as the vented bezel.
+    if(name==='psu_lrs350_24') {
+      m.material=m.material.clone();
+      m.material.color.setHex(0x555d63);
+      m.material.roughness=.58;
+    }
     if(name==='toolhead_backplate') {
       m.geometry=cadMesh(motion.plate,m.matrixWorld.clone().invert());
       m.userData.part={...m.userData.part,stl:null,note:'Wired concept with three lead passages. The release STL has no passages.'};
@@ -269,14 +294,28 @@ export function installMotion(view, motion) {
       </div>
       <button class="route sleeve" title="Look at the toolhead loom"><i></i>Toolhead sleeve<span class="m">570 mm</span></button>
       <button class="route chain" title="Look at the rolling bed carrier"><i></i>Bed carrier<span class="m">R35 mm</span></button>
-      <div class="route"><i></i>Stepper leads<span class="m">A / B / Z</span></div>
+      <div class="bay-line">
+        <button class="route bay" title="Look at the electronics bay"><i></i>Electronics bay</button>
+        <button class="lid" aria-pressed="false">Lift covers</button>
+      </div>
       <button class="focus" aria-pressed="false">Trace wiring</button>
     </div>`;
   side.prepend(panel);
   canvas.setAttribute('aria-label','Drag the toolhead in XY, the beam in Y or the bed in Z. Drag the frame to orbit. Scroll to zoom.');
   const sliders = [...panel.querySelectorAll('input[type=range]')], show = panel.querySelector('.harness');
   const run=panel.querySelector('.run'), focus=panel.querySelector('.focus');
-  let pose = home.slice(), drag = null, frame=0, tracing=false;
+  const lid=panel.querySelector('.lid');
+  let pose = home.slice(), drag = null, frame=0, tracing=false, open=false;
+  function updateLid() {
+    const lifted=tracing || open;
+    cables.panels.visible=!lifted;
+    lid.textContent=tracing?'Covers off':open?'Refit covers':'Lift covers';
+    lid.disabled=tracing || !cables.group.visible;
+    lid.setAttribute('aria-pressed',String(lifted));
+    renderer.shadowMap.needsUpdate=true;
+    invalidate();
+  }
+  lid.onclick=()=>{ open=!open; updateLid(); };
   const hint = panel.querySelector('.hint');
   function stop() {
     cancelAnimationFrame(frame);
@@ -287,7 +326,10 @@ export function installMotion(view, motion) {
   function trace(enabled) {
     tracing=enabled;
     focus.setAttribute('aria-pressed',String(enabled));
-    focus.textContent=enabled?'Show solid model':'Trace wiring';
+    focus.textContent=enabled?'Show finished assembly':'Trace wiring';
+    cables.trace(enabled);
+    panel.classList.toggle('tracing',enabled);
+    updateLid();
     view.trace(enabled);
   }
   const sync = () => {
@@ -295,6 +337,7 @@ export function installMotion(view, motion) {
     const complete = !apart && !view.isolated() && [...view.subs.values()].every(g => g.visible);
     cables.group.visible = show.checked && complete;
     if(!cables.group.visible && tracing) trace(false);
+    updateLid();
     if(apart) stop();
     for (const el of [...sliders, run, panel.querySelector('.origin')]) el.disabled = apart;
     show.disabled=!complete;
@@ -362,6 +405,7 @@ export function installMotion(view, motion) {
   panel.querySelector('.origin').onclick = () => { stop(); move(home); };
   show.onchange = sync;
   focus.onclick=()=>trace(!tracing);
+  panel.querySelector('.bay').onclick=()=>view.frame([-230,-16,20],[211,180,102],[.30,-1,.48]);
   panel.querySelector('.chain').onclick=()=>view.frame([38,174,16],[144,218,396],[.15,1,.1]);
   panel.querySelector('.sleeve').onclick=()=>{
     const bounds=new THREE.Box3().setFromPoints(umbilical(pose[0]-150,pose[1]-177).map(p=>new THREE.Vector3(...p)));
@@ -369,7 +413,7 @@ export function installMotion(view, motion) {
     view.frame(bounds.min.addScalar(-34).toArray(),bounds.max.addScalar(24).toArray(),dir);
   };
   root.querySelector('.t-reset').addEventListener('click', () => {
-    stop(); trace(false); show.checked=true; move(home); sync();
+    stop(); open=false; trace(false); show.checked=true; move(home); sync();
   });
   sync();
   move(home);
