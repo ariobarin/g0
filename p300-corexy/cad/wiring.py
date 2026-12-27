@@ -160,22 +160,22 @@ def build_wiring(preview: list | None = None) -> dict:
     group = "08a_Inlet_And_PE"
     # L and N emerge from the gland together. Only the sleeve is visible between the covers.
     add("W01a", "switch_link", "black", 2.2, (-128, 207, 68), (-128, 190, 68), (-100, 190, 61), (-100, 207, 61))
-    add("W01b", "switch_out", "black", 2.2, (-100, 206.3, 75), (-100, 200, 83.3), (-141, 200, 83.3))
-    add("W02", "neutral", "white", 2.2, (-114, 206.3, 68), (-114, 200, 80.7), (-141, 200, 80.7))
+    add("W01b", "switch_out", "black", 2.2, (-100, 206.3, 75), (-100, 200, 83.3), (-137, 200, 83.3))
+    add("W02", "neutral", "white", 2.2, (-114, 206.3, 68), (-114, 200, 80.7), (-137, 200, 80.7))
     add(
         "W01b W02",
         "mains_sleeve",
         "sleeve",
         6.5,
-        (-141, 200, 82),
+        (-137, 200, 82),
         (-219.2, 200, 82),
         (-219.2, 161, 65.25),
-        (-219.2, 133, 65.25),
+        (-219.2, 129, 65.25),
         radius=23,
     )
     for i, (tag, col, x) in enumerate([("W01b", "black", -221), ("W02", "white", -218), ("W04", "pe", -214.5)], 1):
         y = P.psu_terminal_y(i)
-        add(tag, "psu", col, 2.2, (x, 133, 65.25), (x, y, 65.25), (-184.5, y, 65.25), (-184.5, y, 57.5), radius=4)
+        add(tag, "psu", col, 2.2, (x, 129, 65.25), (x, y, 65.25), (-184.5, y, 65.25), (-184.5, y, 57.5), radius=4)
     add(
         "W03",
         "inlet_earth",
@@ -228,7 +228,7 @@ def build_wiring(preview: list | None = None) -> dict:
                 5,
                 "W06",
                 "black",
-                [(33, 15, 47), (33, 79, 63), (115, 79, 63), (125, 104, 63), (125, 120, 51), (120.5, 120, 51)],
+                [(33, 15, 47), (33, 81, 63), (154, 81, 63), (154, 89.5, 63), (154, 89.5, 51), (127.5, 89.5, 51)],
             ),
             (
                 7,
@@ -236,13 +236,7 @@ def build_wiring(preview: list | None = None) -> dict:
                 "red",
                 [
                     (28, 10, 59),
-                    (28, 80, 68),
-                    (88, 82, 68),
-                    (124, 129, 68),
-                    (125, 138, 65),
-                    (125, 138, 50),
-                    (125, 130, 50),
-                    (120.5, 130, 50),
+                    (28, 76.8, 69), (143, 76.8, 69), (143, 76.8, 51), (143, 84.5, 51), (127.5, 84.5, 51),
                 ],
             ),
             (6, "W07", "black", [(60, 5, 51), (72, 18, 45), (72, 30.8, 45)]),
@@ -265,7 +259,9 @@ def build_wiring(preview: list | None = None) -> dict:
             radius=8,
         )
     add("W08", "hb_return", "signal", 1.5, (111, 90, 46), (111, 84, 81), (134, 60, 81), (137, 59, 54), (130.6, 53, 54))
-    add("W23", "coil", "signal", 2.5, (130, 47, 61), (140, 47, 61), (143, 54, 62), (152.5, 54, 62))
+    # Separate runs to the two shared module terminals. Include socket pigtail spans.
+    add("W23", "coil_86", "signal", 1.6, (103,30.8,60),(103,24,60),(140,24,60),(144,54,62),(152.5,54,62),radius=4)
+    add("W23", "coil_85", "black", 1.6, (74.5,30.8,45),(74.5,24,45),(133,24,43),(133,49,43),(133,64,55),(142,64,57),(147,59,60),(152.5,59,60),radius=4)
     add("W24", "relay_output", "red", 3.7, (152.5, 49, 51), (146, 49, 51), (141, 37, 50), (130, 37, 50))
     for k, x in enumerate((45, 75), 1):
         add(
@@ -661,14 +657,34 @@ def route_review(groups, output):
 
     def estimate(tag):
         items = {n: d for n, d in lengths.items() if tag in n.split("_")}
-        if tag in ("W05", "W06", "W07", "W20"):
+        if tag in ("W05", "W06", "W07", "W20", "W23"):
             return max(items.values())
         if tag == "W09":
-            return sum(d for n, d in items.items() if not n.endswith("_black"))
+            return max(sum(d for n,d in items.items() if not n.endswith("_"+other)) for other in ("red","black"))
         if tag == "W22":
-            # Return branches at the module, before the common feed reaches the controller.
-            return sum(d for n, d in items.items() if not n.endswith("cutoff_return"))
+            # One leg continues to HB, the other branches to the module.
+            return max(sum(d for n,d in items.items() if not n.endswith(other))
+                       for other in ("_cutoff_return","_sensors"))
         return sum(items.values())
+
+    # Prototype blanks only. Each jumper has a different path. Catalog leads
+    # and USB must be checked against the purchased parts before trimming.
+    with SCHEDULE.open(encoding="utf-8-sig") as f, output.with_name("cut_plan.csv").open(
+        "w", newline="", encoding="utf-8"
+    ) as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["ID", "Gauge", "Conductors", "Path_mm", "Blank_each_mm", "Disposition"])
+        for row in csv.DictReader(f):
+            tag = row["Wire_ID"]
+            paths = [(tag, estimate(tag))]
+            if tag == "W05":
+                paths = sorted((n, d) for n, d in lengths.items() if n.startswith("W05_"))
+            for label, d in paths:
+                blank = max(int(row["Cut_Length_mm"]), math.ceil((d + 60) / 10) * 10)
+                note = "measure supplied lead" if tag in ("W20", "W21", "W24") else "dry fit before cutting"
+                if tag == "W21":
+                    note = "external USB tail omitted"
+                writer.writerow([label, row["Gauge"], row["Conductors"], round(d, 2), blank, note])
 
     with SCHEDULE.open(encoding="utf-8-sig") as f, output.open("w", newline="", encoding="utf-8") as out:
         writer = csv.writer(out, lineterminator="\n")

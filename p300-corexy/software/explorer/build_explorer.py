@@ -71,6 +71,25 @@ def build():
     data = fetch()
     # Load Studio from the local cache. Part cards and release files retain their public links.
     motion = json.loads((HERE.parents[1] / "cad/exports/wired/motion.json").read_text(encoding="utf-8"))
+    # Add hardware absent from the cached release meshes to the searchable
+    # mechanical tree, including isolation, explosion and visibility.
+    by_name = {p["name"]: p for p in data["parts"]}
+    for mesh in motion["mounts"]:
+        name = mesh["name"]
+        if not name.startswith(("front_tensioner_nut_", "klicky_probe_screw_")):
+            continue
+        mesh["mechanical"] = True
+        gantry = name.startswith("front_")
+        key = "XY_Gantry" if gantry else "Toolhead"
+        if name not in by_name:
+            part = dict(name=name, sub=key, mat="steel", printed=False, bom="FAS-08" if gantry else "FAS-28", step="—")
+            data["parts"].append(part)
+            by_name[name] = part
+            next(s for s in data["subsystems"] if s["key"] == key)["parts"] += 1
+    for name, mesh in {**motion["replacements"], "toolhead_backplate": motion["plate"],
+                       **{m["name"]: m for m in motion["mounts"] if m.get("mechanical")}}.items():
+        coords = [mesh["xyz"][i::3] for i in range(3)]
+        by_name[name]["size"] = [round(max(v) - min(v), 2) for v in coords]
     for sub in data["subsystems"]:
         sub["file"] = uri(asset(data["modelBase"] + sub["file"]), "model/gltf-binary")
     data["modelBase"] = ""
@@ -98,6 +117,19 @@ def build():
     imports["g0-flex"] = module((HERE / "flex.mjs").read_text(encoding="utf-8"))
     imports["g0-motion"] = module((HERE / "motion.js").read_text(encoding="utf-8"))
     viewer = source("studio/viewer.js")
+    marker = "  scene.updateMatrixWorld(true);"
+    if marker not in viewer:
+        raise RuntimeError("Studio scene initialization changed")
+    viewer = viewer.replace(marker, """  for(const record of data.motion.mounts.filter(m=>m.mechanical)) {
+    if(meshes.some(m=>m.userData.part.name===record.name)) continue;
+    const part=info.get(record.name), group=subs.get(part.sub);
+    const o=new THREE.Mesh(cadMesh(record),new THREE.MeshStandardMaterial({color:0x95a4b3,metalness:.55,roughness:.4}));
+    o.userData={part,home:o.position.clone(),offset:group.userData.offset.clone()};
+    o.castShadow=o.receiveShadow=true;
+    group.add(o);
+    meshes.push(o);
+  }
+""" + marker, 1)
     viewer = viewer.replace("faded = only &&", "faded = tracing || only &&")
     viewer = viewer.replace("edgesOn && !(only", "edgesOn && !tracing && !(only")
     viewer = viewer.replace("^(leadscrew|", "^(belt_[ab]_|leadscrew|")
@@ -127,7 +159,7 @@ def build():
             raise RuntimeError(f"Studio hook missing: {marker}")
         viewer = viewer.replace(marker, marker + "\n    syncMotion();")
     imports["g0-viewer"] = module(
-        "import { installMotion } from 'g0-motion';\n" + viewer.replace(anchor, install + anchor)
+        "import { installMotion, cadMesh } from 'g0-motion';\n" + viewer.replace(anchor, install + anchor)
     )
     explorer = source("studio/explorer.js").replace("./lib.js", "g0-lib").replace("./viewer.js", "g0-viewer")
     explorer = explorer.replace('href="#${D.id}/parts/', 'href="' + SITE + "/studio/#${D.id}/parts/")
@@ -141,7 +173,7 @@ def build():
     <path d="M16 2 29 9v14l-13 7-13-7V9zM3 9l13 7 13-7M16 16v14M9.5 5.5l13 7v7"/></svg>
     G0 <span>Studio</span></div>
     <div class="machine">G0-300 <span>CoreXY</span></div>
-    <div class="local">Local preview</div>
+    <div class="local" title="Unverified heater protection. Keep unpowered.">Build on hold</div>
     <a href="{SITE}/studio/#p300/explorer" target="_blank" rel="noopener">Open Studio ↗</a></div>"""
     data["motion"] = motion
     payload = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")

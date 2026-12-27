@@ -1,6 +1,6 @@
 # P300_CoreXY_Wired_Assembly: assembly tree
 
-`P300_CoreXY_Wired_Assembly.step`: 42 subassemblies, 619 parts, 619 solids, 8226.5 cm³.
+`P300_CoreXY_Wired_Assembly.step`: 42 subassemblies, 624 parts, 624 solids, 8226.5 cm³.
 
 ```text
 P300_CoreXY_Wired_Assembly
@@ -119,7 +119,7 @@ P300_CoreXY_Wired_Assembly
 │     ├─ z_upper_clamp_front_left  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_front.stl]
 │     ├─ z_upper_clamp_front_right  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_front.stl]
 │     └─ z_upper_clamp_rear  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_rear.stl]
-├─ 03_CoreXY_Gantry/  (61 parts)
+├─ 03_CoreXY_Gantry/  (63 parts)
 │  ├─ 03a_Rear_AB_Motor_Mounts/  (12 parts)
 │  │  ├─ ab_motor_mount_left  [MAKE · FDM P1S · ASA · stl: ab_motor_mount_left.stl]
 │  │  ├─ ab_motor_mount_right  [MAKE · FDM P1S · ASA · stl: ab_motor_mount_right.stl]
@@ -133,7 +133,7 @@ P300_CoreXY_Wired_Assembly
 │  │  ├─ motor_b_front_bell  [BUY · TwoTrees · $39.00 per order unit · BOM: MOT-01 · item: NEMA 17 stepper 17HS4401, 5-pack]
 │  │  ├─ motor_b_shaft  [BUY · TwoTrees · $39.00 per order unit · BOM: MOT-01 · item: NEMA 17 stepper 17HS4401, 5-pack]
 │  │  └─ drive_pulley_b  [BUY · eBay · $10.99 per order unit · BOM: XY-03 · item: GT2 20T drive pulley, 5 mm bore, 5-pack]
-│  ├─ 03b_Front_Tensioners_And_Idlers/  (16 parts)
+│  ├─ 03b_Front_Tensioners_And_Idlers/  (18 parts)
 │  │  ├─ front_idler_mount_left  [MAKE · FDM P1S · ASA · stl: front_idler_mount_left.stl]
 │  │  ├─ front_tensioner_block_left  [MAKE · FDM P1S · ASA · stl: front_tensioner_block.stl]
 │  │  ├─ front_idler_left_upper  [BUY · DIYCNCMart · $0.79 per order unit · BOM: XY-04 · item: GT2 20T toothed idler with bearings]
@@ -141,6 +141,7 @@ P300_CoreXY_Wired_Assembly
 │  │  ├─ front_spacer_left  [BUY · Walmart Business (uxcell) · $6.29 per order unit · BOM: XY-06 · item: Idler spacer 5x8x1.5 mm: three 5x8x0.5 mm shims each, 20-pack]
 │  │  ├─ front_shaft_left  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-05 · item: M5x40 socket-head screw, 10-pack, idler shafts]
 │  │  ├─ front_shaft_nut_left  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
+│  │  ├─ front_tensioner_nut_left  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
 │  │  ├─ tension_screw_left  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-07 · item: M5x18 socket-head screw, 20-pack]
 │  │  ├─ front_idler_mount_right  [MAKE · FDM P1S · ASA · stl: front_idler_mount_right.stl]
 │  │  ├─ front_tensioner_block_right  [MAKE · FDM P1S · ASA · stl: front_tensioner_block_right.stl]
@@ -149,6 +150,7 @@ P300_CoreXY_Wired_Assembly
 │  │  ├─ front_spacer_right  [BUY · Walmart Business (uxcell) · $6.29 per order unit · BOM: XY-06 · item: Idler spacer 5x8x1.5 mm: three 5x8x0.5 mm shims each, 20-pack]
 │  │  ├─ front_shaft_right  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-05 · item: M5x40 socket-head screw, 10-pack, idler shafts]
 │  │  ├─ front_shaft_nut_right  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
+│  │  ├─ front_tensioner_nut_right  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
 │  │  └─ tension_screw_right  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-07 · item: M5x18 socket-head screw, 20-pack]
 │  ├─ 03c_Linear_Rails_And_Carriages/  (6 parts)
 │  │  ├─ y_rail_left  [BUY · DIYCNCMart · $63.67 per order unit · BOM: XY-01 · item: MGN12H linear rails + carriages, 2 x 400 mm and 1 x 350 mm]
@@ -186,7 +188,7 @@ P300_CoreXY_Wired_Assembly
 │  └─ 03e_Dual_Plane_Belts/  (2 parts)
 │     ├─ belt_a_upper  [BUY · eBay · $9.00 per order unit · BOM: XY-02 · item: GT2 open belt, 5 m]
 │     └─ belt_b_lower  [BUY · eBay · $9.00 per order unit · BOM: XY-02 · item: GT2 open belt, 5 m]
-├─ 04_Direct_Drive_Toolhead/  (71 parts)
+├─ 04_Direct_Drive_Toolhead/  (73 parts)
 │  ├─ 04a_Backplate_And_Belt_Clamps/  (6 parts)
 │  │  ├─ toolhead_backplate  [CONCEPT · Wired backplate with lead passages]
 │  │  ├─ m3_carriage_0  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
@@ -241,7 +243,7 @@ P300_CoreXY_Wired_Assembly
 │  │  ├─ m2p5_fan_1  [BUY · AliExpress · $1.58 per order unit · BOM: FAS-27 · item: M2.5x16 self-tapping screw for plastic, 100-pack]
 │  │  ├─ m3_duct_0  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
 │  │  └─ m3_duct_1  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
-│  ├─ 04e_Klicky_Probe_And_Dock/  (13 parts)
+│  ├─ 04e_Klicky_Probe_And_Dock/  (15 parts)
 │  │  ├─ klicky_toolhead_mount  [MAKE · FDM P1S · ASA · stl: klicky_toolhead_mount.stl]
 │  │  ├─ klicky_mount_magnet_0  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_mount_magnet_1  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
@@ -249,6 +251,8 @@ P300_CoreXY_Wired_Assembly
 │  │  ├─ klicky_probe_body  [MAKE · FDM P1S · ASA · stl: klicky_probe_body.stl]
 │  │  ├─ klicky_d2f_switch  [BUY · DigiKey · $1.44 per order unit · BOM: TH-05 · item: Omron D2F-01L microswitch]
 │  │  ├─ klicky_d2f_lever  [BUY · DigiKey · $1.44 per order unit · BOM: TH-05 · item: Omron D2F-01L microswitch]
+│  │  ├─ klicky_probe_screw_0  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-28 · item: M2x10 socket-head screw, 20-pack]
+│  │  ├─ klicky_probe_screw_1  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-28 · item: M2x10 socket-head screw, 20-pack]
 │  │  ├─ klicky_probe_magnet_0  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_probe_magnet_1  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_probe_magnet_2  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
@@ -556,15 +560,15 @@ P300_CoreXY_Wired_Assembly
 │     ├─ earth_ring_washer_21  [BUY · Zoro · $6.19 per order unit · BOM: FAS-12 · item: M5 serrated star washer, 100-pack]
 │     ├─ earth_screw_m5x6_22  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-11 · item: M5x6 socket-head screw, 20-pack]
 │     └─ earth_ring_washer_22  [BUY · Zoro · $6.19 per order unit · BOM: FAS-12 · item: M5 serrated star washer, 100-pack]
-└─ 08_Wiring/  (102 parts)
+└─ 08_Wiring/  (103 parts)
    ├─ 08a_Inlet_And_PE/  (21 parts)
    │  ├─ W01a_switch_link  [WIRE · circuits: ['W01a'] · od_mm: 2.2 · path_mm: 55.86]
-   │  ├─ W01b_switch_out  [WIRE · circuits: ['W01b'] · od_mm: 2.2 · path_mm: 49.27]
-   │  ├─ W02_neutral  [WIRE · circuits: ['W02'] · od_mm: 2.2 · path_mm: 38.26]
-   │  ├─ W01b_W02_mains_sleeve  [WIRE · circuits: ['W01b', 'W02'] · od_mm: 6.5 · path_mm: 139.77]
-   │  ├─ W01b_psu  [WIRE · circuits: ['W01b'] · od_mm: 2.2 · path_mm: 135.84]
-   │  ├─ W02_psu  [WIRE · circuits: ['W02'] · od_mm: 2.2 · path_mm: 123.34]
-   │  ├─ W04_psu  [WIRE · circuits: ['W04'] · od_mm: 2.2 · path_mm: 110.34]
+   │  ├─ W01b_switch_out  [WIRE · circuits: ['W01b'] · od_mm: 2.2 · path_mm: 45.27]
+   │  ├─ W02_neutral  [WIRE · circuits: ['W02'] · od_mm: 2.2 · path_mm: 34.26]
+   │  ├─ W01b_W02_mains_sleeve  [WIRE · circuits: ['W01b', 'W02'] · od_mm: 6.5 · path_mm: 147.77]
+   │  ├─ W01b_psu  [WIRE · circuits: ['W01b'] · od_mm: 2.2 · path_mm: 131.84]
+   │  ├─ W02_psu  [WIRE · circuits: ['W02'] · od_mm: 2.2 · path_mm: 119.34]
+   │  ├─ W04_psu  [WIRE · circuits: ['W04'] · od_mm: 2.2 · path_mm: 106.34]
    │  ├─ W03_inlet_earth  [WIRE · circuits: ['W03'] · od_mm: 2.2 · path_mm: 100.65]
    │  ├─ W04_star  [WIRE · circuits: ['W04'] · od_mm: 2.2 · path_mm: 134.49]
    │  ├─ W05_bond_01  [WIRE · circuits: ['W05'] · od_mm: 2.2 · path_mm: 69.13]
@@ -579,13 +583,14 @@ P300_CoreXY_Wired_Assembly
    │  ├─ W05_bond_10  [WIRE · circuits: ['W05'] · od_mm: 2.2 · path_mm: 75.66]
    │  ├─ W05_bond_11  [WIRE · circuits: ['W05'] · od_mm: 2.2 · path_mm: 55.98]
    │  └─ W05_bond_12  [WIRE · circuits: ['W05'] · od_mm: 2.2 · path_mm: 53.64]
-   ├─ 08b_Power_And_Control/  (10 parts)
-   │  ├─ W06_black  [WIRE · circuits: ['W06'] · od_mm: 3.2 · path_mm: 518.48]
-   │  ├─ W06_red  [WIRE · circuits: ['W06'] · od_mm: 3.2 · path_mm: 567.83]
+   ├─ 08b_Power_And_Control/  (11 parts)
+   │  ├─ W06_black  [WIRE · circuits: ['W06'] · od_mm: 3.2 · path_mm: 551.54]
+   │  ├─ W06_red  [WIRE · circuits: ['W06'] · od_mm: 3.2 · path_mm: 562.34]
    │  ├─ W07_black  [WIRE · circuits: ['W07'] · od_mm: 3.2 · path_mm: 403.54]
    │  ├─ W07_red  [WIRE · circuits: ['W07'] · od_mm: 3.2 · path_mm: 553.54]
    │  ├─ W08_hb_return  [WIRE · circuits: ['W08'] · od_mm: 1.5 · path_mm: 96.2]
-   │  ├─ W23_coil  [WIRE · circuits: ['W23'] · od_mm: 2.5 · path_mm: 25.46]
+   │  ├─ W23_coil_86  [WIRE · circuits: ['W23'] · od_mm: 1.6 · path_mm: 78.73]
+   │  ├─ W23_coil_85  [WIRE · circuits: ['W23'] · od_mm: 1.6 · path_mm: 127.09]
    │  ├─ W24_relay_output  [WIRE · circuits: ['W24'] · od_mm: 3.7 · path_mm: 28.55]
    │  ├─ W20_fan_1  [WIRE · circuits: ['W20'] · od_mm: 1.9 · path_mm: 21.2]
    │  ├─ W20_fan_2  [WIRE · circuits: ['W20'] · od_mm: 1.9 · path_mm: 32.58]

@@ -8,67 +8,67 @@
   {
    "name": "parts",
    "pass": true,
-   "detail": "Frame 198, Spool 13, Z_Stage 134, XY_Gantry 101, Toolhead 71; 517 valid single solids, names unique"
+   "detail": "Frame 198, Spool 13, Z_Stage 134, XY_Gantry 103, Toolhead 73; 521 valid single solids, names unique"
   },
   {
    "name": "interference [nominal print centre]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1305 with overlapping boxes (0 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1318 with overlapping boxes (0 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed top, front left]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1385 with overlapping boxes (687 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1397 with overlapping boxes (701 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed top, front right]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1373 with overlapping boxes (988 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1386 with overlapping boxes (1002 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed top, rear left]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1374 with overlapping boxes (874 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1386 with overlapping boxes (888 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed top, rear right]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1359 with overlapping boxes (986 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1372 with overlapping boxes (1000 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed bottom, centre]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1312 with overlapping boxes (980 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1325 with overlapping boxes (993 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [Y max home, X min]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1392 with overlapping boxes (687 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1406 with overlapping boxes (701 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [Y max home, X max]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1376 with overlapping boxes (998 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1391 with overlapping boxes (1014 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [X min on bumper]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1349 with overlapping boxes (964 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1361 with overlapping boxes (978 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [X max on bumper]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1338 with overlapping boxes (964 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1352 with overlapping boxes (978 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [bed on Z bumpers]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1312 with overlapping boxes (980 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1325 with overlapping boxes (993 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "interference [probe pick-up at dock]",
    "pass": true,
-   "detail": "517 parts, 133386 pairs, 1351 with overlapping boxes (863 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
+   "detail": "521 parts, 135460 pairs, 1369 with overlapping boxes (868 unchanged from an earlier pose), 0 clashes ; 18 intended tooth-mesh contacts"
   },
   {
    "name": "spool, holder and guide to anything that moves, all poses",
@@ -78,7 +78,7 @@
   {
    "name": "nothing floats",
    "pass": true,
-   "detail": "517 parts joined through contacts under 0.3 mm; rotors running clear inside their housings: ['blower_5015_impeller', 'fan_3010_rotor']; loose groups: []"
+   "detail": "521 parts joined through contacts under 0.3 mm; rotors running clear inside their housings: ['blower_5015_impeller', 'fan_3010_rotor']; loose groups: []"
   },
   {
    "name": "PTFE tube bend radius",
@@ -88,7 +88,7 @@
   {
    "name": "P300_CoreXY_Full_Assembly.step re-import",
    "pass": true,
-   "detail": "517 solids (expected 517), all valid=True, volume 7852.3 vs 7852.3 cm3, size 573.0 x 498.0 x 746.9 mm (model 573.0 x 498.0 x 746.9)"
+   "detail": "521 solids (expected 521), all valid=True, volume 7850.9 vs 7850.9 cm3, size 573.0 x 498.0 x 746.9 mm (model 573.0 x 498.0 x 746.9)"
   },
   {
    "name": "STL files",
@@ -98,9 +98,9 @@
  ],
  "poses": {
   "nominal print centre": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1305,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1318,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -196,9 +196,9 @@
    ]
   },
   "bed top, front left": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1385,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1397,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -294,9 +294,9 @@
    ]
   },
   "bed top, front right": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1373,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1386,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -392,9 +392,9 @@
    ]
   },
   "bed top, rear left": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1374,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1386,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -490,9 +490,9 @@
    ]
   },
   "bed top, rear right": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1359,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1372,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -588,9 +588,9 @@
    ]
   },
   "bed bottom, centre": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1312,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1325,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -686,9 +686,9 @@
    ]
   },
   "Y max home, X min": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1392,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1406,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -784,9 +784,9 @@
    ]
   },
   "Y max home, X max": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1376,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1391,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -882,9 +882,9 @@
    ]
   },
   "X min on bumper": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1349,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1361,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -980,9 +980,9 @@
    ]
   },
   "X max on bumper": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1338,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1352,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -1078,9 +1078,9 @@
    ]
   },
   "bed on Z bumpers": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1312,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1325,
    "clashes": [],
    "intended_mesh_contacts": [
     [
@@ -1176,9 +1176,9 @@
    ]
   },
   "probe pick-up at dock": {
-   "parts": 517,
-   "pairs": 133386,
-   "candidates": 1351,
+   "parts": 521,
+   "pairs": 135460,
+   "candidates": 1369,
    "clashes": [],
    "intended_mesh_contacts": [
     [

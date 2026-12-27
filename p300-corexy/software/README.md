@@ -53,8 +53,12 @@ the safety checks unless `--force` is given.
    Generic 3950 thermistors, `driver_SGTHRS` 90, and all PID values.
 4. **Klicky dock.** Homing Z and `PRINT_START` refuse to run until the dock position has been
    checked and `variable_dock_calibrated: True` is set in `macros.cfg`.
-   `G28 X` and `G28 Y` work before that. The first one lowers the bed by 15 mm, repeats do not:
-   `_HOMING_STATE` remembers it until Z is homed, `M84`, `M18`, the idle timeout or a restart.
+   After restart, M84, M18 or idle, manually verify the probe is docked, the work area
+   is clear and the bed has at least 20 mm of unobstructed downward travel. Enter the
+   measured travel in mm on the first home, e.g. `G28 C100` for 100 mm or `G28 X C100`
+   for X commissioning. The first home lowers the bed 15 mm once. Never bake C into a
+   slicer. An open probe wire can mimic docking. Home Z before starting a print.
+   Even `G28 Y` seeks X first to clear the probe pickup lane. Use `MESH=0` only with a saved default mesh.
    `tests/test_homing_macros.py` runs these macros on a small model of Klipper.
 5. **Tune:** `driver_SGTHRS`, PID (`PID_CALIBRATE`), probe `z_offset` (`PROBE_CALIBRATE`),
    extruder `rotation_distance`, input shaper (the shipped frequencies are estimates).

@@ -274,7 +274,7 @@ def purge_line_gcode() -> list[str]:
 
 def expand_print_start(bed: float, nozzle: float) -> list[str]:
     """Plain G-code equivalent of the PRINT_START Klipper macro."""
-    return ["G90", "M83", f"M140 S{bed:g}", "M104 S150", f"M190 S{bed:g}", "G28", "G29",
+    return ["G90", "M83", "M104 S0", f"M140 S{bed:g}", f"M190 S{bed:g}", "M104 S150", "G28", "G29",
             f"M109 S{nozzle:g}", *purge_line_gcode()]
 
 

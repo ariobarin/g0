@@ -179,8 +179,11 @@ def register(stem: str, mesh: trimesh.Trimesh, step: Step) -> Placement | None:
     sizes = {n: np.abs(np.sort(s.size) - ext).max() for n, s in step.solids.items()}
     near = sorted((n for n in step.solids if sizes[n] < 0.5), key=lambda n: (not n.startswith(base), n))
     named = [n for n in step.solids if n.startswith(base) or base.startswith(n)]
+    # The angled trim has a shorter STEP name than its STL. A partial
+    # match to the neighbouring fascia must not exclude the trim itself.
+    angled = list(dict.fromkeys(named + [s.name for s in step.match("accent")]))
     best = None
-    for names, rots, vote in ((near, ROT, False), (named, ROT, True), (named or [s.name for s in step.match("accent")], ROT45, True)):
+    for names, rots, vote in ((near, ROT, False), (named, ROT, True), (angled, ROT45, True)):
         for n in names:
             v = step.solids[n].verts
             for r in rots:

@@ -1,4 +1,4 @@
-"""Additional cable checks across the 0..300 mm command grid, docked probe.
+"""Additional cable checks across the print and Y homing ranges, docked probe.
 
 Same-motion pairs are checked in the nominal assembly. For independent translations,
 subtract the range of the other part. Intervals with enough separation are discarded
@@ -50,7 +50,7 @@ def candidates(machine, groups, bed, dock):
             continue
         window = []
         for i, ((l, r), (u, v)) in enumerate(zip(bb, cc)):
-            lo, hi = [(-150, 150), (-150, 150), (-240, 60)][i]
+            lo, hi = [(-150.2, 150.2), (-150, 161), (-240, 60)][i]
             if i not in axes[g] ^ axes[h]:
                 lo = hi = 0
             elif i in axes[h]:
@@ -127,11 +127,11 @@ def other_sweeps(machine, groups, bed, dock):
 
     # Below Z=551.5, the moving elbow + upright translate with the head. The
     # opposite upright is fixed. The crown and flare stay above this plane.
-    elbow = box(-175.5, 135.4, -150.5, 190.4, 475.5, 551.5)
+    elbow = box(-175.7, 135.6, -150.5, 201.4, 475.5, 551.5)
     mast = cq.Solid.makeCylinder(3.5, 6.5, cq.Vector(-8, 223, 545), cq.Vector(0, 0, 1))
     # The moving front/rear length changes only inside this Y band. Remaining
     # runs and drive arcs are covered by the nominal test.
-    belt_band = box(-198, 198, -198, 150, 443, 459)
+    belt_band = box(-198, 198, -198, 161, 443, 459)
     problems = []
 
     def check(label, shape, name, other):
@@ -150,7 +150,7 @@ def other_sweeps(machine, groups, bed, dock):
             if peak >= 551.5:
                 problems.append(["crown height", name])
             if g == "head":
-                if Y + 150 >= 219.5 and peak >= 545:
+                if Y + 161 >= 219.5 and peak >= 545:
                     problems.append(["mast approach", name])
             elif g == "fixed":
                 check("moving elbow", elbow, name, part)
@@ -163,10 +163,10 @@ def other_sweeps(machine, groups, bed, dock):
                 # The two straight runs to the clamps lie on Y=nozzle+2. As
                 # long as a lead stays inboard of both joint turns, that local
                 # geometry is invariant in XY and was tested at nominal.
-                if max(abs(x), abs(X)) + 150 >= G.S1[0] - G.BELT_TEETH:
+                if max(abs(x), abs(X)) + 150.2 >= G.S1[0] - G.BELT_TEETH:
                     problems.append(["joint turn", name])
                 # Also test both longest spans with the actual clamp arcs.
-                for dx in (-150, 150):
+                for dx in (-150.2, 150.2):
                     for which in ("A", "B"):
                         beam = P.NOMINAL_NOZZLE_Y - P.NOZZLE_OFFSET_Y_FROM_BEAM
                         belt = G.belt_solid(dx, beam, which).val()

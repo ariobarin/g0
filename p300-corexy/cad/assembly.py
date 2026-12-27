@@ -39,7 +39,7 @@ OUT = Path(__file__).resolve().parent / "exports"
 STL, REN = OUT / "stl", OUT / "renders"
 FULL_STEP = "P300_CoreXY_Full_Assembly"
 SUBSYSTEMS = ("Frame", "Spool", "Z_Stage", "XY_Gantry", "Toolhead")
-Y_MAX = G.X_BEAM_Y_MAX + P.NOZZLE_OFFSET_Y_FROM_BEAM            # nozzle Y with the beam at its +174 home, = 133
+Y_MAX = 311.0 + P.BED_CENTER_Y - P.BUILD_Y / 2                # firmware Y limit, nozzle at CAD Y134
 
 # --------------------------------------------------------------------------- reverse-Bowden tube
 TUBE_FREE_LEN = 670.0                                           # guide top to collet, same tube in every pose
@@ -609,8 +609,17 @@ def wired_assembly(export: bool, render: bool, verify_routes: bool) -> int:
         if r["mates_not_found_in_geometry"] or r["verification"]["solids"] != len(parts) + len(leads):
             raise RuntimeError("Wired assembly mate or solid count mismatch")
         motion = dict(
-            bed=[p[0] for p in Z._carriage_parts()], dock=T.STATIC_PARTS, wires=preview, **W.extras(wiring, plate)
+            bed=[p[0] for p in Z._carriage_parts()], dock=T.STATIC_PARTS, wires=preview,
+            replacements={n: W.mesh_data(w) for n, w, _, _ in parts if n.startswith((
+                "bed_yoke_front_", "bed_yoke_rear", "toolhead_tension_lever", "skr_pico_power_terminal",
+                "tension_thumbscrew", "klicky_probe_body", "klicky_d2f_switch", "front_tensioner_block_", "front_idler_", "front_spacer_", "front_shaft_",
+                "ab_motor_mount_", "motor_a_", "motor_b_", "m3_motor_", "drive_pulley_", "tension_screw_",
+                "xy_joint_", "xy_idler_", "xy_shaft_", "xy_spacer_", "belt_a_", "belt_b_",
+            ))},
+            **W.extras(wiring, plate)
         )
+        motion["mounts"].extend(dict(name=n, **W.mesh_data(w)) for n, w, _, _ in parts
+                                if n.startswith(("front_tensioner_nut_", "klicky_probe_screw_")))
         W.route_review(wiring, out / "route_review.csv")
         (out / "motion.json").write_text(json.dumps(motion, separators=(",", ":")), encoding="utf-8")
         print(r, flush=True)

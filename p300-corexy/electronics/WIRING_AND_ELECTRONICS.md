@@ -1,5 +1,9 @@
 # P300 CoreXY: wiring and electronics
 
+> **G0-300 build hold. Keep the machine unpowered.** The heater fault analysis, mains protection and mechanical fit checks still have open findings. See the [build review](../docs/BUILD_REVIEW.md) before buying, printing or assembling. Published v1.0 files predate this revision.
+
+Use the [wired cut plan](../cad/exports/wired/cut_plan.csv) for preliminary length estimates. The base schedule below identifies endpoints. Recalculate drop for actual lengths and crimps.
+
 ![Wiring diagram](wiring_diagram.png)
 
 Vector version: [wiring_diagram.svg](wiring_diagram.svg). Both are drawn by [generate_wiring_diagram.py](generate_wiring_diagram.py), which reads the GPIO numbers and motor currents from [printer.cfg](../software/firmware/printer.cfg).
@@ -22,7 +26,7 @@ Vector version: [wiring_diagram.svg](wiring_diagram.svg). Both are drawn by [gen
 | ELE-07 | 25 A bed MOSFET module | W07-W09, runs at 37% |
 | ELE-08, ELE-17 | 115 C manual-reset bimetal cut-off and thermal pad, held by the printed `bed_cutoff_clamp` | In the 24 V control wire (0.1 A), not in the heater wire. Clamped to the underside of the plate |
 | ELE-18 | 24 V relay, 40 A, with socket and diode | Cuts the bed supply when the cut-off opens |
-| ELE-09 | 18 AWG 3-core lead, 3 m | W01a to W05: mains and earth jumpers. The jacket you pull off it is the sleeve over L and N. **No 24 V in this wire:** its black and white are mains colours here |
+| ELE-09 | 18 AWG 3-core lead, 3 m | W01a to W05: mains and earth jumpers. Use documented solid insulating tubing over L and N. **No 24 V in this wire:** its black and white are mains colours here |
 | ELE-10 | M5 ring terminals | 26: 12 earth jumpers and the star point |
 | FAS-11, FAS-12 | M5x6 screws, M5 serrated washers | 22 bare-metal earth points |
 | ELE-11, 12, 13 | Spades, 18 AWG forks, 14 AWG forks | 5 on the inlet and 2 on the cut-off disc, 3 and 4 on the PSU |
@@ -38,9 +42,9 @@ Vector version: [wiring_diagram.svg](wiring_diagram.svg). Both are drawn by [gen
 | Hotend heater | 60 W | 2.50 A |
 | 4 steppers with drivers | 30 W | 1.25 A |
 | 4 fans and board | 10 W | 0.42 A |
-| **Total, all on** | **320 W** | **13.33 A** |
+| **Nominal, all on** | **320 W** | **13.33 A** |
 
-The LRS-350-24 delivers 14.6 A (350 W), so peak load is 91%. Its datasheet gives 6.8 A input at 115 V, 3.4 A at 230 V, 60 A inrush and overload cut-off at 110-140%. Full output holds up to 50 C ambient and down to 100 V input.
+The LRS-350-24 delivers 14.6 A (350 W), so nominal load is 91%. With 220 W specified hot, the estimated cold all-on load rises to 387 W. Hold until actual cold resistance, supply derating, fuse coordination and overlap are validated. Its datasheet gives 6.8 A input at 115 V, 3.4 A at 230 V, 60 A inrush and hiccup overload protection at 110-140%. Full output holds up to 50 C ambient and down to 100 V input.
 
 With the bed on an external module, the SKR Pico carries about 4.1 A. With the bed on `HB`, it carries all 13.33 A. The board's own input fuse is 20 A.
 
@@ -130,13 +134,13 @@ Upper and lower in this table mean **the board held with the motor sockets at th
 
 ## 4. Wire harness
 
-Lengths are cut lengths, computed by [harness.py](harness.py) from the CAD parameters of the 460 x 480 x 440 mm frame and including 60 mm of slack. Also as [WIRE_SCHEDULE.csv](WIRE_SCHEDULE.csv). They are calculated, not measured on a machine: **hold each run in place before cutting.**
+The table below and [WIRE_SCHEDULE.csv](WIRE_SCHEDULE.csv) are the base estimates from [harness.py](harness.py). **For the wired variant use the [individual blank lengths](../cad/exports/wired/cut_plan.csv)** and dry-fit all runs. Its longer paths require fresh voltage-drop calculations.
 
 <!-- harness:start -->
 | ID | Circuit | From (end) | To (end) | Wire | Cut length | Current | Drop | Route |
 |---|---|---|---|---|---:|---:|---:|---|
 | W01a | Mains L link (black) | IEC inlet, fused L tab (insulated spade) | IEC inlet, switch tab 1 (insulated spade) | 18 AWG, black | 90 mm | 6.8 A | 0.03 V | behind the inlet, inside its closed cover |
-| W01b | Mains L, switched (black) | IEC inlet, switch tab 2 (insulated spade) | PSU 1 (L) (fork) | 18 AWG, black | 350 mm | 6.8 A | 0.10 V | left end of the PSU. With W02 in one insulating sleeve, 130 mm long, both ends inside the covers |
+| W01b | Mains L, switched (black) | IEC inlet, switch tab 2 (insulated spade) | PSU 1 (L) (fork) | 18 AWG, black | 350 mm | 6.8 A | 0.10 V | left end of the PSU. With W02 in one insulating sleeve, 150 mm long, both ends inside the covers |
 | W02 | Mains N (white) | IEC inlet, N tab (insulated spade) | PSU 2 (N) (fork) | 18 AWG, white | 320 mm | 6.8 A | 0.09 V | with W01b, in the same sleeve |
 | W03 | PE (green) | IEC inlet, PE tab (insulated spade) | PE star point (M5 ring) | 18 AWG, green | 140 mm | fault only | - | direct, longest slack of the three |
 | W04 | PE (green) | PE star point (M5 ring) | PSU 3 (FG) (fork) | 18 AWG, green | 310 mm | fault only | - | beside the sleeve of W01b and W02, through the rear slot of psu_terminal_cover |
@@ -170,20 +174,21 @@ Totals: 14 AWG 2.15 m per colour, 18 AWG 2.6 m, 22 AWG 36.1 m of single conducto
 |---|---|
 | Bed power, both sections | 14 AWG silicone, 200 C, fine strand |
 | Mains and PE | 18 AWG, 300 V or better, 105 C. Black L, white N, green PE |
-| 24 V to the board | 14 AWG silicone, **red +24 V, black 0 V**, with a 7.5 A fuse. The same wire serves if you fit no module, but then it carries 13.33 A and needs a 15 A fuse |
+| 24 V to the board | 14 AWG silicone, **red +24 V, black 0 V**, with a 7.5 A fuse. Direct bed drive is excluded. |
 | Hotend heater | 18 AWG, or two 22 AWG per pole. Never a single 22 AWG |
 | Motors, fans, sensors, cut-off loop | 22 AWG silicone, fine strand, 200 C. **Not PVC** in the umbilical or the bed loop |
 
 ### Routing
 
 - **Mains** stays at the left end of the PSU, between the inlet and terminals 1-3, under the printed `psu_terminal_cover`. Its barrier wall stands between screw 3 (earth) and screw 4 (-V). The screws are 9.5 mm apart and the wall sits midway between the two. The inlet's live tabs sit inside the closed box of `iec_inlet_mount`. Keep mains 10 mm away from all 24 V wiring.
-- **Double insulation on the open run.** Between the inlet cover and the PSU cover, L and N cross about 95 mm of open machine. Pull a **130 mm outer sleeve** over W01b and W02 together before you crimp the second end. Use smooth, solid PVC or silicone tube rated 300 V or more, at most 7 mm outside. The outer jacket you strip from the ELE-09 lead is exactly that and costs nothing. Braided or split sleeve does not count: it is no insulation.
+- **Insulation between covers.** Reserve 150 mm of smooth, solid mains-rated tubing (at least 300 V, at most 7 mm OD) over W01b and W02. The wired model shows 148 mm including about 123 mm between inner faces. Verify the actual wall, temperature, abrasion and cable fit. Braid, split loom and an undocumented salvaged jacket cannot serve this function.
   - Both ends of the sleeve reach at least 10 mm inside a cover. No basic insulation may be visible from outside.
-  - Fit a cable tie tightly around the sleeve just inside each cover, so a pull on it cannot reach the terminals. PE runs beside the sleeve, with more slack than L and N.
+  - Use qualified strain relief and verify retention, edge protection and no contact load under pull. A cable tie alone is insufficient. Give PE more slack than L and N.
 - **PSU position:** centred at X -85, Y 85 over the base crossmember, clear of the rear leadscrew.
 - **Bed MOSFET module:** on `mosfet_mount`, front face of the base crossmember, centred at X 95, Y 47, Z 52.
 - **Bed cut-off relay:** on the printed `bed_relay_mount`, front slot of the base crossmember, right of the module, at X 152-210. Two M5x8 with T-nuts hold the mount, one M5x10 with a nyloc nut holds the relay by its tab, and two rails stop it from turning. The socket points left, toward the module. Tie the wires to the two pairs of slots in the mount, so that the splices do not hang on the socket. The CAD models a common 28 mm cube relay: measure yours, and check that a loaded spool and the Z belt stay clear.
-- **Bed loop:** run W09, W10 and W22 along the right bottom beam to the rear-right column. Clamp them there with `bed_cable_clamp` at (215, 215, 210). The free loop runs to a second clamp on the **bed spine**, about 70 mm behind the frame centre. Leave a slack bend between that clamp and the solder pads, so the joints never flex.
+- **Wired variant.** The 24-link carrier concept replaces the free span with about 295 mm on a 35 mm radius. The free-loop instructions and 370 mm estimate apply only to the base design. Qualify actual wire bend limits, anchors and articulation before use.
+- **Base bed loop.** Run W09, W10 and W22 along the right bottom beam to the rear-right column. Clamp them there with `bed_cable_clamp` at (215, 215, 210). The free loop runs to a second clamp on the **bed spine**, about 70 mm behind the frame centre. Leave a slack bend between that clamp and the solder pads, so the joints never flex.
 - **Test the bed loop:** move the bed 0-300-0 mm fifty times by hand. The loop may not rest on the board or its fan at the bottom, or touch the rear leadscrew. Then check the bed resistance while you flex the loop.
 - **Umbilical:** clamp it with `umbilical_mast_clamp` at the middle of the rear top beam and tie it to the post on `toolhead_backplate`. Bend radius at least 30 mm.
 - Twist the heater wires together. Run the `TH0` and `PROBE` pairs on the other side of the sleeve.
@@ -222,9 +227,9 @@ cord PE pin ---------------> PE tab --W03--> star point on the frame --W04------
 - The other two tabs beep to each other with the rocker on, and to nothing with it off. They are switch 1 and switch 2, and either way round is fine.
 - If your inlet has only three tabs, or the switch tabs beep to L or N, it is wired differently inside. Stop and work out the switch path first. If a tab lights the lamp of the rocker, it needs N as well: follow the maker's drawing.
 
-1. **Fuse:** 10 A slow-blow in the inlet: ELE-19, marked `T10A 250V` or `T10AL250V`, 5x20 mm. Throw away a supplied fuse that is not marked like that. A fast fuse (`F10A`) blows at switch-on. It passes the 60 A inrush and protects 18 AWG wire. Do not go higher.
+1. **Fuse selection is open.** ELE-19 is a candidate only. A qualified reviewer must verify interrupt rating at the installation, fuse curve against measured inrush, holder rating, conductor protection and fault clearing before use. A T10A marking alone cannot establish these.
 2. **Switch the live wire.** Fit W01a from the fused L tab to switch tab 1, and W01b from switch tab 2 to PSU screw 1. **Never run a wire from the fused L tab straight to the PSU:** the machine would run, but the rocker would not switch it off. Check with a meter from the L pin of the cord to PSU screw 1: closed with the switch on, open with it off.
-3. **Voltage selector:** set the slide switch on the side of the PSU to **115 V in North America, 230 V in Europe**. At 115 V on a 230 V supply the PSU is destroyed at once.
+3. **Voltage selector.** With the unit isolated and verified dead, have a qualified person match the switch and actual PSU input ranges to the measured local supply. Record the setting before closing the enclosure.
 4. **PE star point:** an M5 screw on the rear bottom beam. Scrape the anodising to bare metal and use a serrated washer. The inlet's earth wire goes here first, then one wire to PSU screw 3.
 5. **Bond every bar:** 12 green jumpers with M5 ring terminals link the 12 outer bars and the crossmember at **22 bare-metal points**. At each point scrape a 12 mm circle on the inner face of the bar, 40-50 mm from the corner, to bare aluminium. Stack an **M5x6** screw, the ring, a **serrated washer** and the bar, with a T-nut in the slot. Two rings may share a screw. Never clamp a ring against a printed part: the plastic insulates it and creeps loose.
 6. **Target:** below 0.1 ohm from the earth pin of the cord to every bar and the PSU case. Subtract the resistance of your meter leads.
@@ -250,37 +255,32 @@ SKR Pico HB - pin (switched) ---------------------------- IN-
 - Load: 9.17 A on a 25 A module is 37%. If 220 W turns out to be the bed's hot rating, it draws about 12 A cold, or 48%.
 - Terminal names differ between modules. Follow the marking on yours.
 - Mount it on `mosfet_mount`, on the front of the crossmember, with clear air around the heatsink. Many heatsinks are live, so keep them off the frame.
-- **Fuse:** 15 A blade fuse in the +V wire, close to the PSU. It protects the 14 AWG wire against a short circuit. **It does not protect against a MOSFET that is stuck on:** the bed then still draws its normal 9.2 A, and the fuse never blows.
+- **Fuses.** The proposed 15 A branch fuse sees only 9.2 A under a stuck-on bed fault. Verify both DC branches against actual fault currents and the [LRS-350 hiccup response](https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF). Neither clearing time nor wire protection has been established.
 - **Thermal cut-off:** 115 C, normally closed, manual reset, in series with the +24 V control wire from `HB`. When it opens, it removes the MOSFET input and the relay coil together.
-- **Why the relay is needed:** a MOSFET usually fails switched on. Its input then no longer matters, so a cut-off in the control wire alone would do nothing. The relay contact opens the bed supply itself. A stuck-on plate settles at 92-124 C (calculated), so a 130 C part would never open.
-- **Why the disc is not in the heater wire:** the disc has a mains rating. I found no rating for breaking 9.2 A at 24 V direct current. Here it breaks about 0.1 A.
-- **Relay:** 24 V coil, normally open contact, 30 A or more **at 24 V DC**, diode across the coil. The diode is required: without it the coil sends a voltage spike into IN+ each time the disc opens. With a diode the coil has a polarity, normally 86 plus and 85 minus. Go by the drawing on the relay. If the two are swapped, the diode shorts the 24 V and blows the 7.5 A fuse. A meter cannot show this, because the coil is in parallel. A 9 V battery can: touched briefly to 86 (+) and 85 (-) it keeps about 9 V, the wrong way round it collapses to about 1 V.
-  - A lost coil supply, a broken wire in the loop or a pulled disc all open the bed circuit.
-  - In normal use the contact closes while the MOSFET is off, so it does not switch the bed current and should not weld.
-  - Remaining gap: a welded relay contact together with a shorted MOSFET. Repeat the relay test in section 7 every few months.
-  - Press it against the bare underside of the plate with the printed clamp on the bed spine and a 1 mm silicone pad. Print that clamp in ASA or ABS, never PETG, and check its pressure after the first hot run: plastic relaxes in the heat. Without firm contact it never sees the plate temperature.
-  - Klipper limits the bed to 100 C and shuts down at 110 C, both below the trip point.
-  - At the weakest case, an uninsulated bed, the plate may settle below 115 C. The cut-off then stays closed, and the plate stays below about 107 C.
+- **Open hazard.** Even the insulated plate can settle below the disc threshold (about 103.6 C with copper PTC). A shorted MOSFET bypasses firmware control. Require independent, validated disconnection for both heaters.
+- **DC switching is a hold.** Require documented DC breaking capacity for the actual disc, including the inductive coil and suppression. The AC rating does not establish this even at 0.1 A.
+- **Relay.** Verify actual 24 V DC contact rating, socket rating and coil suppression polarity from the part drawing before any power is applied. Reverse polarity can short the supply through the diode. Do not use a battery to test for a short.
+  - A broken coil circuit should release the relay. A mechanically detached but connected disc can remain closed.
+  - Account for welded contacts and switching a live load during a fault.
+  - Validate an independent heater disconnect with fault evidence before commissioning.
+  - Require evidence for cap temperature, pad compression and clamp preload after hot soak and cycling. Plastic relaxation can isolate the sensor.
+  - The firmware limit of 110 C coincides with the low end of the assumed 115 ±5 C disc range.
+  - Plate equilibrium does not bound local hot spots or establish disc temperature.
   - A one-shot 115 C alloy fuse is not a substitute. Typical ones may only be held at about 85 C, so a 100 C bed ages them until they open.
 - No change to printer.cfg is needed: `heater_pin: gpio21` stays.
 
-### Alternative: bed straight on `HB`
+### Direct bed drive excluded
 
-This is untested and has no published rating behind it. If you do it anyway:
+No documented rating was found to qualify the board terminals and switching path for this load. Do not bypass the module.
 
-- Keep the disc and relay. Put the relay contact in the bed +24 V wire and feed the disc and coil from the `HB` +24 V pin.
-- Use the 220 W bed only. 250 W draws 10.4 A.
-- Use 14 AWG for both `POWER` and `HB`, with 2.5 mm² ferrules.
-- Keep `FAN3` blowing across the board. BTT also asks for a fan when motors run above 0.8 A.
-- Heat the bed to 60 C for 10 minutes and measure the `HB` and `POWER` terminals and the MOSFET. **Above 70 C, stop and fit the module.**
-- Heat rises with the square of current: at 9.2 A, each milliohm in a joint gives 0.08 W. A loose screw is the usual cause of a burnt terminal.
+## 7. Proposed commissioning checklist
 
-## 7. Commissioning checklist
+**Blocked.** Do not energize this prototype. The [release gates](../docs/BUILD_REVIEW.md) require a qualified review of the installed equipment and a safe commissioning procedure.
 
 ### A. Unplugged, cord out of the wall
 
 - [ ] PSU selector matches your mains voltage
-- [ ] T10A 250 V slow-blow fuse (ELE-19) fitted, marking read
+- [ ] Inlet fuse and holder verified for actual supply, interrupt rating, inrush, conductor protection and fault current
 - [ ] Link W01a fitted from the fused L tab to switch tab 1. No wire runs from the fused L tab to the PSU
 - [ ] L and N in their outer sleeve, both ends inside the covers, no black or white insulation in sight
 - [ ] PSU screw 4 empty. Red and black only on the 24 V side
@@ -303,7 +303,7 @@ This is untested and has no published rating behind it. If you do it anyway:
 | Bed heater, unplugged from module | about 2.6 ohm |
 | Cut-off loop W22, both ends unplugged | below 1 ohm. Open means the disc has tripped |
 | Relay 30 to 87, no power | open |
-| 9 V battery touched to relay 86 (+) and 85 (-) | stays near 9 V. A collapse to about 1 V means the diode is the other way round |
+| Relay suppression and harness polarity | Exact part drawing matches socket pinout and intended polarity. Reject uncertain or conflicting markings. |
 | Heater wires to hotend block, bed wires to bed plate | open |
 | Hotend and bed NTC at 25 C | about 100 kohm |
 | Each motor cable at the board plug, order 2B-1B-1A-2A | pins 1-2 and pins 3-4 about 2-5 ohm, every other pair open |

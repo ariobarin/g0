@@ -1,10 +1,12 @@
 # P300 CoreXY: assembly and commissioning manual, Rev 3.2
 
+> **G0-300 build hold. Keep the machine unpowered.** The heater fault analysis, mains protection and mechanical fit checks still have open findings. See the [build review](BUILD_REVIEW.md) before buying, printing or assembling. Published v1.0 files predate this revision.
+
 This manual covers the **G0-300 (P300-Pro)** build: [BOM.csv](../bom/BOM.csv), [CAD parameters](../cad/params.py), [full assembly STEP](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step), [printer.cfg](../software/firmware/printer.cfg). P300-Eco has no CAD and cannot be built from it.
 
-The design has been checked by calculation and CAD interference tests. Dry-fit each subassembly before final tightening. Keep [P300_CoreXY_Full_Assembly.step](https://github.com/ariobarin/g0/releases/download/v1.0/P300_CoreXY_Full_Assembly.step) open in a CAD viewer while you build: it shows every part, screw and bearing in place.
+Use matching local exports from `python cad/assembly.py --export` and `python cad/assembly.py --wired`. The steps below are a draft for review.
 
-> **Danger: mains voltage.** Section 7 wires 115/230 V AC. Unplug the cord and wait 5 minutes before you open the electronics bay. If you have not wired mains before, have a qualified person check it before power-on.
+> **Danger.** Mains voltage and stored energy can be lethal. A qualified person must isolate and verify the equipment is dead before access. A fixed delay alone cannot establish that.
 
 ![Complete P300](images/full_iso_front_right.webp)
 
@@ -58,7 +60,7 @@ These are general workshop values. The project analysis does not cover them. Sto
 - [ ] Mitre saw or hacksaw with a guide, flat file, deburring tool
 - [ ] Drill, 3.4 mm and 4.0 mm bits, 8 mm hole punch, eye protection
 - [ ] Scraper or abrasive pad to remove anodising at earth points
-- [ ] 9 V battery, for the relay polarity test
+- [ ] Manufacturer drawings for the relay coil, suppression diode and socket
 
 ### Materials to add to the BOM order
 
@@ -247,8 +249,8 @@ All 58 files are in [cad/exports/stl/](../cad/exports/stl). **They are already i
 | `ab_motor_mount_right.stl` | 1 | Top face | 90×60×49 |
 | `front_idler_mount_left.stl` | 1 | Top face. **Solid** | 96×35×34 |
 | `front_idler_mount_right.stl` | 1 | Top face. **Solid** | 96×35×34 |
-| `front_tensioner_block.stl` | 1 | Flat outboard side. Left side. **Solid** | 39×22×30 |
-| `front_tensioner_block_right.stl` | 1 | Flat outboard side. **Solid** | 39×22×30 |
+| `front_tensioner_block.stl` | 1 | Flat outboard side. Left side. **Solid** | 39×25×30 |
+| `front_tensioner_block_right.stl` | 1 | Flat outboard side. **Solid** | 39×25×30 |
 | `xy_joint_left.stl` | 1 | Top face | 90×76×27 |
 | `xy_joint_right.stl` | 1 | Top face | 90×76×27 |
 | `xy_joint_plate_left.stl` | 1 | Underside | 64×62×11 |
@@ -422,7 +424,7 @@ One NEMA 17 motor turns three TR8×2 leadscrews through one closed belt.
 
 ### Lower mounts
 
-1. Lay an 8×12×0.5 mm shim in the centre of each lower mount. Press **two** 608ZZ bearings in from above, one on the other, until the lower one sits on the ledge. Push on the outer race only. They occupy Z = 24 to 38.
+1. Press **two** 608ZZ bearings in from above, one on the other, until the lower one sits on the ledge. Push on the outer race only. They occupy Z = 24 to 38. The 12 mm shim would fall through the 18 mm opening. Fit it from below in step 6 of the screw installation.
 2. Place `z_lower_mount_fl` and `z_lower_mount_fr` on the bottom Y beams, and `z_lower_mount_rear` on the rear bottom beam. Use 3 × **M5×10** each. Leave them just loose.
 3. Set the rod centres from the table above, within 0.5 mm.
 
@@ -465,7 +467,7 @@ Install rods and screws from above, before the gantry.
 3. Wipe the rods clean and put a thin film of grease on them. Slide each 8×400 mm rod down through the upper clamp, LM8LUU and lower mount. The rod spans Z = 20 to 420, so its lower end is flush with the underside of the mount. **Before the leadscrews go in, slide the H-frame up and down by hand.** It must move freely on all three rods.
 4. Degrease the leadscrews with isopropyl alcohol. Put on a thin film of **NLGI #2 grease**, never PTFE spray or oil. Thread each one down through its brass nut.
 5. Before the screw enters the bearing, slide on a **T8 lock collar, 8×14×7 mm**.
-6. Put an 8×12×0.5 mm shim on the upper bearing. Push the screw through both 608ZZ bearings and both shims. Fit a 20T **8 mm bore** pulley on the lower end, hub up.
+6. Seat an 8×12×0.5 mm shim on the upper inner race. Pass the screw through this shim and both bearings. From below, slip the second shim over the shaft against the lower inner race and hold it while fitting the 20T **8 mm bore** pulley, hub up.
 7. Set the lower end of the screw at **Z = 4**.
 8. Seat the collar on the upper shim, at Z = 38.5 to 45.5, and tighten it. The collar carries the bed load. It must not touch the outer race.
 9. Centre the pulley teeth at **Z = 12**, with about 0.5 mm between hub and bearing. Tighten both set screws with thread-locker.
@@ -533,7 +535,7 @@ Three rods with three LM8LUU bearings bind if one rod leans. Let the bed itself 
 
 **After the first hot run**, let the bed cool, unplug, and repeat step 11. The printed arm can relax beside a 100 °C plate. Without firm contact the cut-off does nothing.
 
-The cut-off covers one fault: a MOSFET that fails switched on, with the bed insulated. When it opens, it switches off the MOSFET input **and** the bed relay. The relay then opens the 9.2 A bed supply, which a shorted MOSFET cannot do. The 15 A fuse does not help here, because the bed draws only its normal current. Without the insulation the plate may settle below 115 °C and the cut-off stays closed. See the [wiring guide](../electronics/WIRING_AND_ELECTRONICS.md).
+**Thermal protection remains unverified.** The disc is intended to drop the relay and MOSFET input. Even with insulation the copper-PTC model reaches only 103.6 °C at the plate. A 115 °C disc may stay closed indefinitely. A 15 A fuse cannot detect normal bed current through a shorted switch. Keep the machine unpowered pending the [build review](BUILD_REVIEW.md).
 
 **Check before Section 4:** full Z travel by hand without a tight spot, all nuts float, bed holds 1 kg unpowered, all four feet fitted, rear yoke and rear clamps tight.
 
@@ -560,7 +562,7 @@ The cut-off covers one fault: a MOSFET that fails switched on, with the bed insu
 
 The left and right mounts are different parts. Both motors hang at the same height.
 
-1. Bolt motor A to `ab_motor_mount_left` and motor B to `ab_motor_mount_right`, with 4 × **M3×8 button head** each. The screws go 4.0 mm into the motor, and its holes are 4.5 mm deep. Do not use longer screws. Socket heads do not clear the X beam.
+1. Bolt motor A to `ab_motor_mount_left` and motor B to `ab_motor_mount_right`, with 4 × **M3×8 button head** each. The front pair enters 4.2 mm and the rear pair 4.0 mm into nominal 4.5 mm holes. Measure actual under-head length, seat thickness and available thread depth before fitting. Reject bottoming or any loss of clamp. Do not use longer screws. Socket heads do not clear the X beam.
 2. Fit a 20T 5 mm bore pulley to each shaft.
 
 | Motor | Position | Hub | Belt centre |
@@ -575,8 +577,8 @@ The left and right mounts are different parts. Both motors hang at the same heig
 
 1. Bolt `front_idler_mount_left` and `front_idler_mount_right` to the front corners, 3 × **M5×8** each. An M5×10 meets the slot floor before it clamps.
 2. In `front_tensioner_block` (left) and `front_tensioner_block_right`, stack a lower idler, a 1.5 mm spacer and an upper idler. **Use toothed idlers (XY-04) here, four in all.** The belt teeth touch them. Fit an **M5×40** from above and an M5 nyloc below.
-3. **Tighten that nut until the whole stack is clamped solid**, then check that both idlers still spin. The shaft braces the block. With a loose nut the calculated creep factor falls from 1.51 to 0.77, and the block will slowly open.
-4. Put an M5 nyloc in the pocket at the front of each block, nylon ring to the rear. Slide each block into its mount. Fit an **M5×18** from the front into this nut. At the slack end the screw holds by only a few threads, so make sure that it bites, and use a drop of thread-locker.
+3. **Tighten that nut until the whole stack is clamped solid**, then check that both idlers still spin. The shaft braces the block. With a loose nut the calculated creep factor falls from 1.45 to 0.81, and the block may slowly open. The finer local stress check also misses its target with a tight shaft. Validation remains open.
+4. Insert the M5 nyloc from above, flats toward the slot sides and nylon ring to the rear. Slide each block into its mount and fit the M5×18 from the front. Limit travel to −1.9 to +0.5 mm from nominal. Confirm at least one full thread through the locking ring throughout. Check for screw bottoming before loading.
 5. Set both blocks fully to the rear. This is the slack position.
 
 Spacers are 5 mm bore, 8 mm outside diameter. The 1.5 mm and 10 mm lengths assume idlers 8.5 mm high. Measure yours and correct the spacer to keep the belt centres at Z = 446 and 456.
@@ -638,19 +640,19 @@ The frequency depends on the free length you pluck. **110 Hz means 40 to 45 N on
 
 | Free span | Frequency for about 43 N |
 |---|---:|
-| **413 mm: full outer run, motor to front idler** | **90 Hz** |
+| **412.5 mm: full outer run, motor to front idler** | **90 Hz** |
 | 340 mm: outer run with the belt held 340 mm from one end | 110 Hz |
 
-At 110 Hz on the full 413 mm run, the tension is about 64 N. That overloads the mounts.
+At 110 Hz on the full 412.5 mm run, the tension is about 64 N. That overloads the mounts.
 
 The values assume a belt of 7.7 g/m. For another belt, use `T = 4 × m × L² × f²`, with T in N, m in kg/m, L in m and f in Hz.
 
 1. Turn both M5×18 screws clockwise in equal steps of a quarter turn. One turn moves the block 0.8 mm. Tightening travel is 1.9 mm. If it runs out, back off and pull the belt one tooth further through its clamp.
 2. Pluck the outer run of belt A on the left. Read it with a phone tuner or spectrum app.
-3. Pluck the outer run of belt B on the right. Match the two within **3 Hz**.
+3. Pluck the outer run of belt B on the right. At 412.5 mm and 7.7 g/m, target 90 Hz on each. Both must be inside 40–45 N (about 87.4–92.6 Hz) and within **3 Hz** of each other. For example 90/93 Hz fails the force limit. Both screws affect both loops. If one loop is tighter, unload both and re-index that belt at the clamp before retensioning.
 4. Slide the gantry through its full travel ten times. Measure again.
 5. Check beam squareness again. Unequal belts pull the beam out of square.
-6. Trim each belt tail to about 10 mm.
+6. Trim each belt tail to about 10 mm only after both tension limits and squareness pass again.
 
 **Check before Section 5:** smooth XY travel, belts matched, beam square, belts not rubbing on flanges, joints or the beam.
 
@@ -703,8 +705,8 @@ The gearbox is open at the rear. **Bolt the empty body to the toolhead first:** 
 
 ### Klicky probe and dock
 
-1. Fit the Omron **D2F-01L** into `klicky_probe_body`, lever down, with 2 × M2×10.
-2. Wire **COM** and **NC** to the two outer magnets. The centre magnet has no wire. Do not solder to a magnet: heat ruins it. Use a thin tab or a screw contact.
+1. Check the [Omron D2F-01L straight PCB drawing, pp. 3–4](https://omronfs.omron.com/en_US/ecb/products/pdf/en-d2f.pdf) against the part. With the lever down, confirm the two outer contacts are COM and NC by continuity. The model allows 3.5 mm outer terminals and a centre terminal shortened to 0.8 mm. Do not modify the switch until pin assignment, permitted lead trimming and insulation from the middle magnet have been confirmed. Reject any switch that cannot seat flat. Before inserting the switch, clear the two front holes to Ø2.1 mm and tap the rear Ø1.6 mm pilots M2×0.4. Insert 2 × M2×10 socket screws from the front. Verify thread retention on a coupon of the actual material, check there is no switch movement, and verify docking with the heads and tips installed. The rear plastic thread is only 1.88 mm deep. Reject stripped, loose or cracked parts.
+2. Wire **COM** and **NC** to the two outer magnets. The centre magnet has no wire. Do not solder to a magnet: heat ruins it. The two shallow slots are for separate contact tabs. Their retention and electrical continuity still require a sample test.
 3. Wire the two matching magnets on the toolhead side to cable W19.
 4. Measure at the cable end. The circuit is **closed** with the probe attached, and **open** when the switch is pressed or the probe is removed.
 5. Bolt `klicky_dock` to the inner face of the rear top beam, left of centre, with 2 × M5×10 at X = -134 and -102. The dock centre is at **(-118, 156)**.
@@ -745,11 +747,11 @@ With the braced spool holder a full spool barely changes the first frame mode: 2
 
 Full pinout: [WIRING_AND_ELECTRONICS.md](../electronics/WIRING_AND_ELECTRONICS.md). Wire list: [WIRE_SCHEDULE.csv](../electronics/WIRE_SCHEDULE.csv). Vector drawing: [wiring_diagram.svg](../electronics/wiring_diagram.svg).
 
-Keep the mains cord out of the wall until step 7.6.
+**Hold before cutting or powering.** For the wired variant use the [individual prototype blanks](../cad/exports/wired/cut_plan.csv) in place of every length below. The base schedule identifies terminals and wire types. Check all [open safety items](BUILD_REVIEW.md).
 
 ### 7.1 Mount the parts
 
-1. **Set the PSU voltage selector now: 115 V in North America, 230 V in Europe.** The 115 V setting on a 230 V supply destroys the PSU at once.
+1. **Isolate and verify dead.** Have a qualified person match the PSU selector to the measured local supply and the input ranges on the actual unit. Stop if either is unknown. Record the setting before closing the bay.
 2. Check the hold point at the end of [Align the axis](#align-the-axis). The rear yoke and rear clamps must be tight **before** the tray goes in.
 3. On the bench, bolt the Mean Well LRS-350-24 to `electronics_tray` with 2 × M4×8 from below, **one 0.8 mm washer under each head**. They then enter the PSU by 2.2 mm. The limit is 3 mm. The terminals face left.
 4. Bolt the tray to the crossmember with 2 × M5×8, and to the rear bottom beam with 2 × M5×10. Use a ball-end key at the front left screw. Check the PSU centre: **X = -85, Y = 85**.
@@ -763,7 +765,7 @@ Keep the mains cord out of the wall until step 7.6.
 
 | Wire | From | To | Size |
 |---|---|---|---|
-| **W01a, black, 90 mm** | Inlet, fused L tab | Inlet, **switch tab 1** | 18 AWG |
+| **W01a, black** | Inlet, fused L tab | Inlet, **switch tab 1** | 18 AWG |
 | **W01b, black** | Inlet, **switch tab 2** | PSU 1 (L) | 18 AWG |
 | W02, white | Inlet N | PSU 2 (N) | 18 AWG |
 | W03, green | Inlet PE | PE star point | 18 AWG |
@@ -777,7 +779,7 @@ The inlet has **five tabs**: L, N and PE of the socket, and two of the rocker sw
    - The other two beep to each other only with the rocker on. They are switch 1 and switch 2, in either order.
    - Three tabs instead of five, or a switch tab that beeps to L or N: stop, and work out the inside of your inlet first.
 2. Cut all mains wire from the 18 AWG lead ELE-09. Use insulated spades at the inlet and forks at the PSU. Fit W01a first.
-3. **Sleeve L and N.** Pull 130 mm of the empty outer jacket of ELE-09, or a solid PVC or silicone tube rated 300 V, over W01b and W02 together. Do this before you crimp the second ends. It covers the open 95 mm between the two covers and must end at least 10 mm inside each. Braided or split sleeve is not insulation. Fit a tight cable tie around the sleeve just inside each cover.
+3. **Sleeve L and N.** Reserve 150 mm of documented solid insulating tubing suitable for the actual mains voltage, temperature and abrasion exposure. Dry-fit W01b and W02 together before termination. The CAD path is about 148 mm with about 123 mm between inner faces. Verify at least 10 mm beyond each inner face after strain relief and a pull test. Reject gaps, braid, split loom and unverified salvaged jacket.
 4. Keep mains wires apart from all 24 V wiring. **Black in the mains harness is Live. Black in the 14 AWG silicone pair is 0 V.** Never mix the two wire types.
 5. Connect the 24 V wires W06 and W07 to the PSU as well, before you fit the cover. **Leave PSU screw 4 empty:** it is the one next to the mains barrier.
 6. Lay the wires in `psu_terminal_cover`: mains through the rear slot into the **upper** duct, 24 V through the **lower** duct to the front. The slot is 11.5 × 8.4 mm: the sleeve with L and N lies at its outer end, toward the left side of the printer, and the green earth wire **W04** beside it. Never lead W04 through the 24 V side. Leave its slack inside the cover, so that earth comes tight last. Set it over the terminals. Its barrier must drop **between screw 3 (FG) and screw 4 (-V)** and touch no screw or fork. Fit 2 × **M3×10** from below, through the tray.
@@ -792,7 +794,7 @@ Anodising and printed brackets both insulate. None of the 13 frame bars is earth
 The jumpers need **22 bare-metal points**, listed with coordinates as `EARTH_POINTS` in [frame.py](../cad/frame.py).
 
 1. Make the **PE star point** on the rear bottom beam: an M5×6 screw, a serrated washer and bare metal. Connect W03 first, then W04, which runs through the rear slot of `psu_terminal_cover` to PSU screw 3.
-2. Make **12 green 18 AWG jumpers**, 120 mm long, with an M5 ring at each end.
+2. Dry-fit 12 separate green 18 AWG jumpers with M5 rings. Use the numbered W05 blanks in the [wired cut plan](../cad/exports/wired/cut_plan.csv). Jumper 4 has a 164 mm nominal path and a 230 mm blank. Check every bar individually before trimming.
 3. Fit them on the inner faces of the bars, 40 to 50 mm from the corner:
 
 | # | From | To |
@@ -821,7 +823,7 @@ Do not apply power until all 14 readings pass.
 | Circuit | Connection |
 |---|---|
 | Board supply, W06 | **Red:** PSU +V 7, **7.5 A fuse**, `POWER` **+** pin: square pad, at the board corner. **Black:** PSU -V 5 to `POWER` **-** pin: round pad, next to `HB`. 14 AWG silicone |
-| Bed supply, W07 and W24 | PSU +V 9, **15 A fuse**, relay contact 30. Relay contact 87 to MOSFET `V+`. PSU -V 6 to MOSFET `V-`. 14 AWG, red and black |
+| Bed supply, W07 and W24 | PSU +V 9, **15 A fuse**, relay contact 30. Relay contact 87 to MOSFET `V+`. PSU -V 6 to MOSFET `V-`. W07 is 14 AWG red and black. W24 is the red **12 AWG socket pigtail** with a 4 mm² ferrule at V+ |
 | Bed output, W09 | MOSFET output straight to the bed. 14 AWG |
 | Bed cut-off loop, W22 | `HB` +24 V pin (`+` under the board), **115 °C cut-off**, back to MOSFET `IN+`. Two 22 AWG wires, about 0.1 A |
 | Bed control, W08 | `HB` switched pin (`-` under the board) to MOSFET `IN-` |
@@ -838,9 +840,9 @@ Do not apply power until all 14 readings pass.
    - Pins 1-2 (2B-1B) and pins 3-4 (1A-2A) are the two coils: 2 to 5 Ω each.
    - Pins 1-3, 1-4, 2-3 and 2-4 must all be **open**.
    - Any other result means that two wires are in the wrong place. Move the crimps in the plug. Do not trust wire colours: they vary between makers. A split coil makes the motor buzz without turning and can destroy the driver.
-4. **Bed cable.** Fit the second `bed_cable_clamp` to the front face of the rear-right column at Z = 210, 1 × M5×10. Tie W09, W10 and W22 into this clamp and into the one on the bed spine, two cable ties each. Leave a free loop between the clamps and a slack bend before the solder pads.
+4. **Bed cable, base design only.** The wired concept instead uses a 35 mm radius carrier with a 295 mm moving span. Its brackets and pivots have no fabrication release. Do not substitute the following free loop for that geometry. For the base design, fit the second `bed_cable_clamp` to the front face of the rear-right column at Z = 210, 1 × M5×10. Tie W09, W10 and W22 into this clamp and into the one on the bed spine, two cable ties each. Leave a free loop between the clamps and a slack bend before the solder pads.
 5. **Toolhead cable.** Bolt `umbilical_mast_clamp` to the top of the rear top beam with 2 × M5×10, at X = 8 and 26. Tie the cable into its groove and to the post at the rear of `toolhead_backplate`. Keep bends above 30 mm radius.
-6. **Check the relay polarity.** The coil has a diode, so it matters which side is +. Follow the drawing on the relay. Touch a 9 V battery briefly to 86 (+) and 85 (-): it stays near 9 V. If it collapses to about 1 V, the diode is the other way round. Swap the two coil wires.
+6. **Verify relay polarity from the part drawing.** Confirm the socket pinout and suppression diode orientation without energizing the circuit. Reject unknown or contradictory markings. Never test polarity by shorting a battery through a diode.
 7. Move the toolhead to all four corners and the bed through its full travel, fifty times for the bed. No cable may pull tight, rub, or reach a belt, a fan or the rear leadscrew.
 
 ### 7.5 Checks before power
@@ -848,7 +850,7 @@ Do not apply power until all 14 readings pass.
 **Ferrules and crimps**
 
 - [ ] Every wire under a screw has a ferrule or a fork. **Never tin a wire for a screw terminal**
-- [ ] Ferrule sizes: 0.5 mm² for 22 AWG, 1.0 mm² for two 22 AWG, 2.5 mm² for 14 AWG
+- [ ] Ferrule sizes: 0.5 mm² for 22 AWG, 1.0 mm² for two 22 AWG, 2.5 mm² for 14 AWG and 4 mm² for the W24 12 AWG lead. Confirm crimp and terminal approval for every combination, especially shared W07/W23 and W22/W23 ends, before assembly.
 - [ ] Every crimp passes a firm tug test. No loose strands
 - [ ] `POWER` polarity checked twice: red at the board corner (`+` printed under the board), black next to `HB` (`-`). The board has no margin for a swap
 - [ ] Link W01a fitted. No wire runs from the fused L tab to the PSU. PSU screw 4 is empty
@@ -875,9 +877,11 @@ Do not apply power until all 14 readings pass.
 
 ### 7.6 Smoke test
 
-Unplug the cord and wait 5 minutes before each wiring change. If you see smoke or sparks, smell burning, or hear the PSU click, switch off and unplug.
+**STOP. These are proposed commissioning procedures. The [safety holds](BUILD_REVIEW.md) remain open.**
 
-1. **PSU alone.** Take out both blade fuses, so that no 24 V load is connected. Keep the terminal cover on. Switch on. The green LED lights. Switch off with the rocker and leave the cord in: the LED must go out. If it stays on, unplug and check W01a and W01b. Switch on again. Measure at the supply side of a fuse holder: 23.5 to 24.5 V is fine. The adjuster sits beside the live terminals, under the cover. If you must turn it, have a qualified person do it.
+Have qualified personnel isolate and verify absence of hazardous voltage before each wiring change. If you see smoke or sparks, smell burning, or hear the PSU click, switch off and unplug.
+
+1. **Qualified commissioning only, after release.** Require a documented inspection and safe test procedure for the actual protected assembly. A power LED cannot establish isolation. Do not expose or adjust live mains terminals.
 2. **Board only.** Unplug the cord. Fit the 7.5 A fuse. Leave the heaters, motors, fans and the 15 A bed fuse out. Switch on for 5 minutes. Nothing may get hot.
 3. **One load at a time.** Continue in Section 8.2, after flashing Klipper.
 
@@ -947,28 +951,28 @@ If Z or the extruder turns the wrong way, change `!` on its own `dir_pin`.
 
 X homes right, against the bumper. Y homes to the rear.
 
-1. Move the toolhead to the centre and the bed to mid-height by hand, with power off. The first `G28 X` or `G28 Y` lowers the bed by 15 mm, because its height is unknown. Repeats do not lower it again. After `M84`, `RESTART` or the idle timeout the next one does.
+1. With power isolated, clear the bed, centre the head, dock the probe by hand and position the bed near mid-height. Measure unobstructed **downward travel** to the first obstruction. After restart, M84, M18 or idle, the first home requires `C` followed by that measured distance in mm (20–300). It lowers the bed once by 15 mm. Stop if clearance is uncertain. Never automate this acknowledgement. An open probe circuit can also mean a broken wire.
 2. Switch on. Keep a hand on the power switch.
 3. `SET_TMC_FIELD STEPPER=stepper_x FIELD=SGTHRS VALUE=255`. This is the most sensitive setting.
-4. Send `G28 X`. It should stop almost at once. If the head moves the wrong way, switch off and use the table in [8.2](#82-test-one-load-at-a-time).
+4. Send `G28 X C<mm>` using the measured value, for example `G28 X C100` only with 100 mm of verified travel. It should stop almost at once. If the head moves the wrong way, switch off and use the table in [8.2](#82-test-one-load-at-a-time).
 5. Return the head to the centre. Lower the value in steps of 10 until X travels the whole way and stops with one light touch. This value is the **maximum**.
-6. Keep lowering it until X hits hard or grinds. The last value that still gave one light touch is the **minimum**.
+6. Stop at the first unreliable result. Never drive into a hard impact to find the threshold. Use the lowest setting that still gives repeatable light contact as the **minimum**.
 7. Calculate minimum + (maximum - minimum) / 3. Write it to `driver_SGTHRS` in `[tmc2209 stepper_x]`. The shipped value of 90 is only a starting point.
-8. Repeat with `stepper_y` and `G28 Y`. Send `RESTART`.
-9. Home X and Y ten times. The position must repeat within 0.1 mm.
+8. Repeat with `stepper_y` and `G28 Y`. Y homing also homes X and backs off to X290 before moving toward the rear. Send `RESTART`.
+9. Repeat the clearance measurement and include `C` on the first home. Home X and Y ten times. The position must repeat within 0.1 mm.
 10. Send the head to X150 Y150 and measure to the bed edges. If the nozzle is off centre, correct `position_endstop` and `position_max` together.
 
 ### 8.4 Calibrate the Klicky dock
 
 Z does not home until this is done.
 
-1. Put the probe in the dock by hand. Lower the bed at least 20 mm below the nozzle. Send `G28 X`, then `G28 Y`.
+1. Put the probe in the dock by hand. Lower the bed at least 20 mm below the nozzle. Repeat the downward clearance measurement in 8.3 and send `G28 X C<mm>`, then `G28 Y`.
 2. Approach from the front: `G90`, then `G1 X32 Y268.6 F3000`.
 3. Move back in small steps toward **X32 Y308.6**. Stop when the magnets meet squarely. The Y limit is 311.
 4. Read the position with `GET_POSITION`.
 5. In [macros.cfg](../software/firmware/macros.cfg), write it to `variable_dock_x` and `variable_dock_y`. Set **`variable_dock_calibrated: True`**. Send `RESTART`.
-6. Home X and Y. Run `KLICKY_ATTACH` and `KLICKY_DOCK` ten times. Every cycle must work.
-7. Send `G28` with a hand on the power switch. The head picks up the probe, homes Z and docks the probe.
+6. Check the probe is back in its dock and repeat the clearance measurement. Home X and Y with `G28 X Y C<mm>`. Run `KLICKY_ATTACH` and `KLICKY_DOCK` ten times. Every cycle must work.
+7. Send `G28` with a hand on the power switch. The head picks up the probe, homes Z and docks the probe. After any restart repeat the clearance check and use `G28 C<mm>`. Complete Z homing before PRINT_START.
 
 ### 8.5 PID
 
@@ -986,15 +990,15 @@ SAVE_CONFIG
 The shipped `z_offset: 5.0` is too small on purpose. It keeps the nozzle high until you calibrate.
 
 1. Clean the nozzle. Hold the bed at 60 °C for 10 minutes.
-2. Send `G28`, then `PROBE_CALIBRATE`.
+2. After a restart or motor release, recheck docking, head position and downward clearance per 8.3. Use `G28 C<mm>` with the measured value. Otherwise use `G28`. Then send `PROBE_CALIBRATE`.
 3. **Pull the probe off by hand** before you lower the nozzle.
 4. Lower with `TESTZ Z=-0.5`, then `TESTZ Z=-0.1`, until paper just drags.
-5. Send `ACCEPT`, then `SAVE_CONFIG`. CAD predicts 5.8 to 8.1.
+5. Send `ACCEPT`, then `SAVE_CONFIG`. The static lever model is illustrative. The specified maximum free position gives 10.8 mm below the nozzle at the modeled mounting height. Measure the actual trigger point and overtravel. Stop if the housing can contact the bed.
 6. Put the probe back in the dock.
 
 ### 8.7 Bed screws and 7×7 mesh
 
-1. With the bed at 60 °C, send `G28`, then `SCREWS_TILT_CALCULATE`.
+1. After `SAVE_CONFIG` restarts the controller, repeat the clearance check and `G28 C<mm>` before heating. Once homed and stable at 60 °C, send `G28`, then `SCREWS_TILT_CALCULATE`.
 2. Set the bed heater to 0 and let it cool enough to touch. Lift off the PEI sheet, turn the screws as reported, and refit the sheet. Heat and repeat until the corners agree within 0.05 mm.
 3. If one side is off by more than 0.3 mm, do not use the screws. Match the three Z stations again: [Z motor and 1310 mm belt](#z-motor-and-1310-mm-belt), step 4.
 4. Send `BED_MESH_CALIBRATE`, then `SAVE_CONFIG`. It probes **7 × 7 = 49 points** from (15, 30) to (285, 285).

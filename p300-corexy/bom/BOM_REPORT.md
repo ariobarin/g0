@@ -1,18 +1,20 @@
 # P300 CoreXY: procurement report, Rev 3.2
 
+> **G0-300 build hold. Keep the machine unpowered.** The heater fault analysis, mains protection and mechanical fit checks still have open findings. See the [build review](../docs/BUILD_REVIEW.md) before buying, printing or assembling. Published v1.0 files predate this revision.
+
 Prices captured 2026-12-25 and 26. Data: [BOM.csv](BOM.csv), [component_specs.json](component_specs.json). Check: [verify_bom.py](verify_bom.py).
 
-## Result: Pro costs $787.09, Eco costs $297.78
+## Result: Pro costs $787.09, Eco costs $301.42
 
 | | Total (USD) |
 |---|---|
 | **P300-Pro, as listed in BOM.csv** | **$787.09** |
 | Same parts at the lowest price seen anywhere, including teaser prices | $719.12 |
 | Pro built around a used Ender 3 Max seen at $90 | $514.15 |
-| **P300-Eco, a simpler design: [BOM_BUDGET_300.csv](BOM_BUDGET_300.csv)** | **$297.78** |
+| **P300-Eco, a simpler design: [BOM_BUDGET_300.csv](BOM_BUDGET_300.csv)** | **$301.42** |
 | Cap | $300.00 |
 
-**The Pro does not fit the $300 cap; it is $487.09 over.** Only the Eco meets it, and Eco is a different printer with no CAD yet. See [BUDGET_OPTIONS.md](BUDGET_OPTIONS.md).
+**The Pro does not fit the $300 cap; it is $487.09 over.** Eco also exceeds it, before safety provisions, and has no CAD. See [BUDGET_OPTIONS.md](BUDGET_OPTIONS.md).
 
 `verify_bom.py` passes 46 of 46 checks. The Pro total is printed as information; the check is that a build within the cap exists.
 
@@ -83,7 +85,7 @@ Amazon, eBay, AliExpress, BIQU and most small shops refused automated page reads
 
 1. **Build the Pro for $787.09 plus shipping.** Keeps the full specification, and its CAD exists.
 2. **Use a donor printer, about $514.** A used Ender 3 Max supplies motors, bed, board, PSU, hotend and wiring. You lose direct drive, sensorless homing and the TZ-V6. This rests on one $90 used listing, and a donor's condition is a gamble.
-3. **Build the Eco for $297.78 plus shipping.** It uses wheels, a Bowden extruder and TR8x8 screws, which do not hold the bed without power.
+3. **Eco is a $301.42 concept subtotal before safety provisions.** It uses wheels, a Bowden extruder and TR8x8 screws, which do not hold the bed without power.
 
 For comparison, the search also showed the assembled Sovol SV08 from about $549 (search-index figure, not checked on a vendor page).
 
@@ -224,12 +226,12 @@ Counted from the CAD model. The full schedule, with every screw length, is under
 - **Order TR8x2, not TR8x8.** They look alike. TR8x2 has one thread start and moves 2 mm per turn. It holds the bed without power; TR8x8 does not.
 - **The bed MOSFET module and mains wire are unbranded.** The module runs at 9.17 A of 25 A. Inspect both before use.
 - **Bed screw heads.** The listing for the wafer-head M3x25 screws gives a 6 mm head but no height. They must be 0.9 mm high or less to stay under the PEI sheet. Measure one before fitting.
-- **Bed cut-off.** It is a mains-type disc, and I found no rating for breaking 9 A at 24 V DC. It therefore sits in the 0.1 A control wire and drops out a relay in the bed supply. Check the printed **DC** rating of the relay when it arrives, and run the relay test in the [wiring guide](../electronics/WIRING_AND_ELECTRONICS.md).
+- **Bed cut-off hold.** Require documented 24 V DC inductive switching capacity, measured thermal coupling and an independently validated means of interrupting each heater.
 - **Magnetic base.** Fit only one rated 110-120 °C or more.
 - **Hotend screws.** One seller's page gives M2.5 threads, 3.5 mm deep. The CAD and the parts list now follow it: M2.5x6 with a 0.5 mm washer goes 2.9 mm in. Measure your hotend before you print `toolhead_backplate`.
 - **Extruder kit.** The gearbox follows the vendor drawing and published CAD of the same kit, not a measured one. Do the caliper check in the [assembly manual](../docs/ASSEMBLY_MANUAL.md#caliper-qc-gate) before you print it.
 - **PTFE fitting.** The ECAS04 listing asks for an 8.3 mm hole. Fittings from other sellers can differ, so measure yours before you print `toolhead_extruder_body`.
-- **Set the PSU switch to 115 V** before first power-on in the US.
+- **Selector hold.** Isolate the unit. Have a qualified person match the selector to the actual supply and PSU input ranges.
 - **Nominal dimensions.** JSON entries tagged `nominal` are typical sizes. Measure those parts before printing mounts.
 
 ## Optional upgrades, not in the total

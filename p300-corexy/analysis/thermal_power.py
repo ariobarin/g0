@@ -160,6 +160,8 @@ def electrical(hold) -> dict:
     run = {r["Wire_ID"]: float(r["Cut_Length_mm"]) / 1e3 for r in WIRES}
     peak = sum(L.values())
     i_bed = L["bed"] / V
+    cold_bed = L["bed"] * (1 + TCR_CU * 78)
+    cold_all = peak - L["bed"] + cold_bed
     stages = {
         "Everything at once": dict(L),
         "Stage 1: bed heating": {"bed": L["bed"], "hotend": 0, "motors": 0, "fans_logic": L["fans_logic"]},
@@ -169,7 +171,10 @@ def electrical(hold) -> dict:
     }
     # LRS-350 derating curve: 100 % to 50 C, straight line to 60 % at 70 C
     amb = 50 + (1 - peak / psu) / 0.4 * 20
-    return {"psu_w": psu, "peak_w": peak, "peak_a": peak / V, "peak_pct": 100 * peak / psu,
+    return {"cold_all_on_if_hot_rating_w": cold_all,
+            "cold_without_motors_if_hot_rating_w": cold_all - L["motors"],
+            "cold_bed_only_with_logic_if_hot_rating_w": cold_bed + L["fans_logic"],
+            "psu_w": psu, "peak_w": peak, "peak_a": peak / V, "peak_pct": 100 * peak / psu,
             "margin_w": psu - peak, "max_psu_ambient_at_peak_c": amb,
             "low_line_90vac_capacity_w": 0.8 * psu,
             "stages_w": stages, "stage_pct": {k: 100 * sum(v.values()) / psu for k, v in stages.items()},
@@ -273,12 +278,14 @@ def main():
     check("Screw head clearance in the magnetic sheet, 100 C", None, ex["magnet_hole_margin_mm"], ">=", 0.1, "mm", was="Screw head clearance in counterbore, 100 C")
     check("Screw head still covers the hole edge, 100 C", None, ex["head_overlap_mm"], ">=", 0.3, "mm")
     trip, stuck = S["bed_thermal_cutoff"]["trip_c"], res["foam"]["max_plate_c"]
-    check("Bed cut-off opens below a stuck-on insulated bed", None, stuck - trip, ">=", 5, "C", rev2=REV2["thermal_power"]["bed_heating"]["foam"]["max_plate_c"] - 130)
-    check("Bed cut-off stays closed above the 110 C shutdown", None, trip - 110, ">=", 5, "C", rev2=130 - 110)
+    ptc = res["foam_copper_ptc"]["max_plate_c"]
+    print(f"BUILD HOLD: insulated stuck-on plate {stuck:.2f} C constant, {ptc:.2f} C copper PTC. Disc opening unverified.")
+    check("Constant 220 W only, insulated plate minus nominal disc setting", None, stuck - trip, ">=", 5, "C", rev2=REV2["thermal_power"]["bed_heating"]["foam"]["max_plate_c"] - 130)
+    check("Nominal disc setting minus firmware limit, tolerance excluded", None, trip - 110, ">=", 5, "C", rev2=130 - 110)
     check("Bed switch load", o1["electrical"]["mosfet_pct"], el["mosfet_pct"], "<=", 80, "%")
     check("Bed fuse load, coldest bed", None, el["bed_fuse_pct_cold_worst"], "<=", 100, "%")
-    check("24 V supply, everything on", o1["electrical"]["peak_pct"], el["peak_pct"], "<=", 100, "%")
-    check("24 V supply, staged heating", max(v for k, v in o1["electrical"]["stage_pct"].items() if "Stage" in k),
+    check("24 V supply, nominal all-on only", o1["electrical"]["peak_pct"], el["peak_pct"], "<=", 100, "%")
+    check("24 V supply, nominal staged averages", max(v for k, v in o1["electrical"]["stage_pct"].items() if "Stage" in k),
           max(v for k, v in el["stage_pct"].items() if "Stage" in k), "<=", 80, "%")
     check("Bed maximum with foam, constant 220 W", o1["bed_heating"]["foam"]["max_plate_c"], res["foam"]["max_plate_c"], ">=", 100, "C")
     check("Longest wire voltage drop", max(w["v_drop_pct"] for w in o1["electrical"]["wires"][:3]),

@@ -3,9 +3,9 @@ W01a,Mains L link (black),90,55.9,120,allow more
 W01b,"Mains L, switched (black)",350,324.9,390,allow more
 W02,Mains N (white),320,301.4,370,allow more
 W03,PE (green),140,100.7,170,allow more
-W04,PE (green),310,244.8,310,check on build
+W04,PE (green),310,240.8,310,check on build
 W05,"PE jumpers, 12 pcs",120,164.0,230,allow more
-W06,24 V to board,570,567.8,630,allow more
+W06,24 V to board,570,562.3,630,allow more
 W07,24 V to bed module,570,553.5,620,allow more
 W08,Bed switch signal,120,96.2,160,allow more
 W09,Bed power,1010,1149.7,1210,allow more
@@ -22,5 +22,5 @@ W19,Klicky probe,1540,1450.1,1520,check on build
 W20,Board fans 2 x 3010,150,32.6,100,check on build
 W21,USB data,1500,279.9,,external tail omitted
 W22,"Bed cut-off loop, +24 V",1050,1287.8,1350,allow more
-W23,Relay coil,120,25.5,90,check on build
+W23,Relay coil,120,127.1,190,allow more
 W24,Bed +24 V after the relay,120,28.6,90,check on build

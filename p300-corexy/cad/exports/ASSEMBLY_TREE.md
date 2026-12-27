@@ -1,6 +1,6 @@
 # P300_CoreXY_Full_Assembly: assembly tree
 
-`P300_CoreXY_Full_Assembly.step`: 35 subassemblies, 517 parts, 517 solids, 7851.6 cm³.
+`P300_CoreXY_Full_Assembly.step`: 35 subassemblies, 521 parts, 521 solids, 7850.9 cm³.
 
 ```text
 P300_CoreXY_Full_Assembly
@@ -119,7 +119,7 @@ P300_CoreXY_Full_Assembly
 │     ├─ z_upper_clamp_front_left  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_front.stl]
 │     ├─ z_upper_clamp_front_right  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_front.stl]
 │     └─ z_upper_clamp_rear  [MAKE · FDM P1S · ASA · stl: z_upper_clamp_rear.stl]
-├─ 03_CoreXY_Gantry/  (61 parts)
+├─ 03_CoreXY_Gantry/  (63 parts)
 │  ├─ 03a_Rear_AB_Motor_Mounts/  (12 parts)
 │  │  ├─ ab_motor_mount_left  [MAKE · FDM P1S · ASA · stl: ab_motor_mount_left.stl]
 │  │  ├─ ab_motor_mount_right  [MAKE · FDM P1S · ASA · stl: ab_motor_mount_right.stl]
@@ -133,7 +133,7 @@ P300_CoreXY_Full_Assembly
 │  │  ├─ motor_b_front_bell  [BUY · TwoTrees · $39.00 per order unit · BOM: MOT-01 · item: NEMA 17 stepper 17HS4401, 5-pack]
 │  │  ├─ motor_b_shaft  [BUY · TwoTrees · $39.00 per order unit · BOM: MOT-01 · item: NEMA 17 stepper 17HS4401, 5-pack]
 │  │  └─ drive_pulley_b  [BUY · eBay · $10.99 per order unit · BOM: XY-03 · item: GT2 20T drive pulley, 5 mm bore, 5-pack]
-│  ├─ 03b_Front_Tensioners_And_Idlers/  (16 parts)
+│  ├─ 03b_Front_Tensioners_And_Idlers/  (18 parts)
 │  │  ├─ front_idler_mount_left  [MAKE · FDM P1S · ASA · stl: front_idler_mount_left.stl]
 │  │  ├─ front_tensioner_block_left  [MAKE · FDM P1S · ASA · stl: front_tensioner_block.stl]
 │  │  ├─ front_idler_left_upper  [BUY · DIYCNCMart · $0.79 per order unit · BOM: XY-04 · item: GT2 20T toothed idler with bearings]
@@ -141,6 +141,7 @@ P300_CoreXY_Full_Assembly
 │  │  ├─ front_spacer_left  [BUY · Walmart Business (uxcell) · $6.29 per order unit · BOM: XY-06 · item: Idler spacer 5x8x1.5 mm: three 5x8x0.5 mm shims each, 20-pack]
 │  │  ├─ front_shaft_left  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-05 · item: M5x40 socket-head screw, 10-pack, idler shafts]
 │  │  ├─ front_shaft_nut_left  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
+│  │  ├─ front_tensioner_nut_left  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
 │  │  ├─ tension_screw_left  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-07 · item: M5x18 socket-head screw, 20-pack]
 │  │  ├─ front_idler_mount_right  [MAKE · FDM P1S · ASA · stl: front_idler_mount_right.stl]
 │  │  ├─ front_tensioner_block_right  [MAKE · FDM P1S · ASA · stl: front_tensioner_block_right.stl]
@@ -149,6 +150,7 @@ P300_CoreXY_Full_Assembly
 │  │  ├─ front_spacer_right  [BUY · Walmart Business (uxcell) · $6.29 per order unit · BOM: XY-06 · item: Idler spacer 5x8x1.5 mm: three 5x8x0.5 mm shims each, 20-pack]
 │  │  ├─ front_shaft_right  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-05 · item: M5x40 socket-head screw, 10-pack, idler shafts]
 │  │  ├─ front_shaft_nut_right  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
+│  │  ├─ front_tensioner_nut_right  [BUY · DIYCNCMart · $0.99 per order unit · BOM: FAS-08 · item: M5 nyloc nut, 20-pack]
 │  │  └─ tension_screw_right  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-07 · item: M5x18 socket-head screw, 20-pack]
 │  ├─ 03c_Linear_Rails_And_Carriages/  (6 parts)
 │  │  ├─ y_rail_left  [BUY · DIYCNCMart · $63.67 per order unit · BOM: XY-01 · item: MGN12H linear rails + carriages, 2 x 400 mm and 1 x 350 mm]
@@ -186,7 +188,7 @@ P300_CoreXY_Full_Assembly
 │  └─ 03e_Dual_Plane_Belts/  (2 parts)
 │     ├─ belt_a_upper  [BUY · eBay · $9.00 per order unit · BOM: XY-02 · item: GT2 open belt, 5 m]
 │     └─ belt_b_lower  [BUY · eBay · $9.00 per order unit · BOM: XY-02 · item: GT2 open belt, 5 m]
-├─ 04_Direct_Drive_Toolhead/  (71 parts)
+├─ 04_Direct_Drive_Toolhead/  (73 parts)
 │  ├─ 04a_Backplate_And_Belt_Clamps/  (6 parts)
 │  │  ├─ toolhead_backplate  [MAKE · FDM P1S · ASA · stl: toolhead_backplate.stl]
 │  │  ├─ m3_carriage_0  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
@@ -241,7 +243,7 @@ P300_CoreXY_Full_Assembly
 │  │  ├─ m2p5_fan_1  [BUY · AliExpress · $1.58 per order unit · BOM: FAS-27 · item: M2.5x16 self-tapping screw for plastic, 100-pack]
 │  │  ├─ m3_duct_0  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
 │  │  └─ m3_duct_1  [BUY · DIYCNCMart · $0.39 per order unit · BOM: FAS-13 · item: M3x8 socket-head screw, 20-pack]
-│  ├─ 04e_Klicky_Probe_And_Dock/  (13 parts)
+│  ├─ 04e_Klicky_Probe_And_Dock/  (15 parts)
 │  │  ├─ klicky_toolhead_mount  [MAKE · FDM P1S · ASA · stl: klicky_toolhead_mount.stl]
 │  │  ├─ klicky_mount_magnet_0  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_mount_magnet_1  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
@@ -249,6 +251,8 @@ P300_CoreXY_Full_Assembly
 │  │  ├─ klicky_probe_body  [MAKE · FDM P1S · ASA · stl: klicky_probe_body.stl]
 │  │  ├─ klicky_d2f_switch  [BUY · DigiKey · $1.44 per order unit · BOM: TH-05 · item: Omron D2F-01L microswitch]
 │  │  ├─ klicky_d2f_lever  [BUY · DigiKey · $1.44 per order unit · BOM: TH-05 · item: Omron D2F-01L microswitch]
+│  │  ├─ klicky_probe_screw_0  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-28 · item: M2x10 socket-head screw, 20-pack]
+│  │  ├─ klicky_probe_screw_1  [BUY · DIYCNCMart · $0.49 per order unit · BOM: FAS-28 · item: M2x10 socket-head screw, 20-pack]
 │  │  ├─ klicky_probe_magnet_0  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_probe_magnet_1  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]
 │  │  ├─ klicky_probe_magnet_2  [BUY · PWN CNC · $9.99 per order unit · BOM: TH-06 · item: 6x3 mm neodymium magnets, 50-pack]

@@ -48,24 +48,32 @@ export function umbilical(x,y) {
   return pts;
 }
 
-// Vertical end tangents. Solve the cubic's rise for 670 mm of reverse Bowden tube.
+// Fixed-length reverse Bowden. Blend the short-span arch into the long-span
+// cubic over 60 mm of travel. Solve the rise again after blending so neither
+// length nor shape jumps at the transition.
 export function bowden(x,y) {
-  const dx=287.5-x, dy=186-y, dz=450-550, span=hypot(dx,dy);
-  let lo=0, hi=560;
-  for(let k=0;k<20;k++) {
+  const dx=287.5-x, dy=186-y, span=hypot(dx,dy), r=span/2;
+  const w=max(0,min(1,(span-290)/60)), mix=w*w*(3-2*w);
+  const rise=(570-PI*r)/2, steps=160, curve=[];
+  for(let i=0;i<=steps;i++) {
+    const t=i/steps, s=670*t-rise, angle=max(0,min(PI,s/r));
+    const f=t*t*(3-2*t);
+    const u=(1-mix)*(1-cos(angle))/2+mix*f;
+    const z=(1-mix)*(rise+r*sin(angle)+min(0,s)-max(0,s-PI*r))-mix*100*f;
+    curve.push([u,z,3*t*(1-t)]);
+  }
+  let lo=0,hi=560;
+  for(let k=0;k<21;k++) {
     const h=(lo+hi)/2;
     let length=0;
-    for(let j=0;j<96;j++) {
-      const t=(j+.5)/96, a=6*t*(1-t);
-      length+=Math.sqrt((span*a)**2+(dz*a+3*h*(1-2*t))**2);
+    for(let i=1;i<=steps;i++) {
+      const a=curve[i-1], b=curve[i];
+      length+=Math.sqrt(((b[0]-a[0])*span)**2+(b[1]-a[1]+h*(b[2]-a[2]))**2);
     }
-    if(length<670*96) lo=h; else hi=h;
+    if(length<670) lo=h; else hi=h;
   }
   const pts=[[x,y,524]];
-  for(let i=0;i<=120;i++) {
-    const t=i/120, f=t*t*(3-2*t);
-    pts.push([x+dx*f,y+dy*f,550+dz*f+3*(lo+hi)/2*t*(1-t)]);
-  }
+  for(const [u,z,k] of curve) pts.push([x+u*dx,y+u*dy,550+z+k*lo]);
   pts.push([287.5,186,429.05]);
   return pts;
 }

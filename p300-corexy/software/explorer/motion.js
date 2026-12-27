@@ -41,7 +41,7 @@ function flexible(mesh) {
   };
 }
 
-function cadMesh(record, inverse) {
+export function cadMesh(record, inverse) {
   const xyz = [];
   for(let i=0;i<record.xyz.length;i+=3) {
     const p=point(record.xyz.slice(i,i+3));
@@ -131,7 +131,7 @@ function harness(view, motion) {
   for(const w of motion.wires) {
     const isHead=w.name.endsWith('_free_umbilical'), isBed=w.name.endsWith('_service_loop');
     const diagnostic=material(new THREE.Color(...w.rgb).convertSRGBToLinear());
-    const finish=w.diameter>=3 || w.name.startsWith('W05_') ? sleeve : rubber;
+    const finish=!w.name.endsWith('_mains_sleeve') && (w.diameter>=3 || w.name.startsWith('W05_')) ? sleeve : rubber;
     const cable=new THREE.Mesh(new THREE.BufferGeometry(),finish);
     finishes.push({cable,finish,diagnostic});
     cable.name=w.name;
@@ -142,6 +142,7 @@ function harness(view, motion) {
     else sweep(cable,w.points.map(point),w.diameter/2000);
   }
   for(const mount of motion.mounts) {
+    if(mount.mechanical) continue;
     const name=mount.name;
     const panel=name.startsWith('cover_'), boot=name.startsWith('boot_');
     const mat=name==='cover_inlay'?cyan:panel?housing:boot?rubber:graphite;
@@ -266,6 +267,10 @@ export function installMotion(view, motion) {
       m.material=m.material.clone();
       m.material.color.setHex(0x555d63);
       m.material.roughness=.58;
+    }
+    if(motion.replacements?.[name]) {
+      m.geometry=cadMesh(motion.replacements[name],m.matrixWorld.clone().invert());
+      m.userData.part={...m.userData.part,stl:null,note:'Revised geometry. Use the matching branch exports.'};
     }
     if(name==='toolhead_backplate') {
       m.geometry=cadMesh(motion.plate,m.matrixWorld.clone().invert());

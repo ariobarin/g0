@@ -9,7 +9,7 @@ function length(path) {
   return l;
 }
 const report={xy:0,z:0,hits:[],minTubeGap:Infinity, maxTubeChordError:0, maxHeadChordError:0,maxBedError:0,
-              minCrownZ:Infinity, minLinkGap:Infinity};
+              maxTubeStep:0, minTubeRadius:Infinity, minCrownZ:Infinity, minLinkGap:Infinity};
 // Use a 3 mm maximum chord interval along long straight sections. The spacing error is
 // subtracted from the measured separation so a near miss never gets rounded into a pass.
 function points(line) {
@@ -36,8 +36,38 @@ for(let z=0;z<=300;z++) {
   }
   report.z++;
 }
-for(let x=-150;x<=150;x++) for(let y=-177;y<=123;y++) {
+// Compare points at a fixed distance along the tube across consecutive
+// 1 mm head positions on both axes. A discontinuity can pass static tests.
+function stations(p) {
+  let left=0, next=10;
+  const out=[];
+  for(let i=2;i<p.length-1;i++) {
+    const a=p[i-1],b=p[i],d=dist(a,b);
+    while(next<left+d && next<670) {
+      const t=(next-left)/d;
+      out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]);
+      next+=10;
+    }
+    left+=d;
+  }
+  return out;
+}
+const prevX=new Map();
+let prevY;
+for(let x=-150;x<=150;x++) for(let y=-177;y<=134;y++) {
   const head=umbilical(x,y), tube=bowden(x,y);
+  for(let i=1;i<tube.length-1;i++) {
+    const a=dist(tube[i-1],tube[i]), b=dist(tube[i],tube[i+1]), c=dist(tube[i-1],tube[i+1]);
+    const s=(a+b+c)/2;
+    const area=sqrt(max(0,s*(s-a)*(s-b)*(s-c)));
+    if(area>1e-7) report.minTubeRadius=min(report.minTubeRadius,a*b*c/(4*area));
+  }
+  const fixed=stations(tube);
+  for(const prev of [prevX.get(y),y>-177 && prevY]) if(prev) {
+    for(let i=0;i<fixed.length;i++) report.maxTubeStep=max(report.maxTubeStep,dist(prev[i],fixed[i]));
+  }
+  prevX.set(y,fixed);
+  prevY=fixed;
   const tubeError=abs(length(tube.slice(1,-1))-670);
   report.maxTubeChordError=max(report.maxTubeChordError,tubeError);
   const error=abs(length(head)-570);
@@ -67,6 +97,8 @@ for(let x=-150;x<=150;x++) for(let y=-177;y<=123;y++) {
   if(gap<report.minTubeGap) { report.minTubeGap=gap;report.closestXY=[x+150,y+177]; }
   report.xy++;
 }
+if(!(report.maxTubeStep<3)) report.hits.push({issue:"PTFE discontinuity"});
+if(!Number.isFinite(report.minTubeRadius) || report.minTubeRadius<40) report.hits.push({issue:"PTFE bend"});
 if(!(report.minTubeGap>0) || !(report.minLinkGap>0)) report.hits.push({issue:'clearance'});
 if(process.argv[2]) writeFileSync(process.argv[2],JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify(report).slice(0,650));

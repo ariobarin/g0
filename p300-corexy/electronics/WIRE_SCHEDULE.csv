@@ -1,6 +1,6 @@
 Wire_ID,Circuit,From,End_A,To,End_B,Gauge,Conductors,Cut_Length_mm,Current_A,Voltage_Drop_V,Color,Route
 W01a,Mains L link (black),"IEC inlet, fused L tab",insulated spade,"IEC inlet, switch tab 1",insulated spade,18 AWG,1,90,6.8,0.03,black,"behind the inlet, inside its closed cover"
-W01b,"Mains L, switched (black)","IEC inlet, switch tab 2",insulated spade,PSU 1 (L),fork,18 AWG,1,350,6.8,0.10,black,"left end of the PSU. With W02 in one insulating sleeve, 130 mm long, both ends inside the covers"
+W01b,"Mains L, switched (black)","IEC inlet, switch tab 2",insulated spade,PSU 1 (L),fork,18 AWG,1,350,6.8,0.10,black,"left end of the PSU. With W02 in one insulating sleeve, 150 mm long, both ends inside the covers"
 W02,Mains N (white),"IEC inlet, N tab",insulated spade,PSU 2 (N),fork,18 AWG,1,320,6.8,0.09,white,"with W01b, in the same sleeve"
 W03,PE (green),"IEC inlet, PE tab",insulated spade,PE star point,M5 ring,18 AWG,1,140,0,0.00,green,"direct, longest slack of the three"
 W04,PE (green),PE star point,M5 ring,PSU 3 (FG),fork,18 AWG,1,310,0,0.00,green,"beside the sleeve of W01b and W02, through the rear slot of psu_terminal_cover"

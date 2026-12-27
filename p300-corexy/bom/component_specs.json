@@ -503,12 +503,12 @@
     "x_beam_center_z": 450,
     "ab_motor_xy": [
       [
-        -189,
-        199
+        -188.6,
+        198.5
       ],
       [
-        189,
-        199
+        188.6,
+        198.5
       ]
     ],
     "ab_motor_body_z": [
@@ -1515,12 +1515,12 @@
       "W01b",
       "W02"
     ],
-    "length_mm": 130,
-    "open_run_mm": 95,
+    "length_mm": 150,
+    "open_run_mm": 123,
     "min_inside_each_cover_mm": 10,
     "rating_v": 300,
     "max_od_mm": 7.0,
     "material": "PVC or silicone rubber, smooth and solid, not braided",
-    "source": "design: the outer jacket pulled off the ELE-09 lead, or bought tube of the same size"
+    "source": "CAD wire path. Require documented insulation suitability and measured cover overlap."
   }
 }

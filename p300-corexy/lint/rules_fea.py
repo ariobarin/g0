@@ -44,6 +44,15 @@ def orthotropic(L, p):
     s, fea = allowables(p), p.metrics["fea_structural"]
     sf, lc, sp = fea["safety"], fea["lc1"], fea["spool_holder"]
 
+    mesh = fea["printed_solids"]["mesh_check"]
+    creep = mesh["same_0p5mm_mesh_1p5mm_average"]
+    peak = mesh["same_1p5mm_average_fos_peak"]
+    L.add("LINT-FEA-TENSIONER:local", "P0", creep >= 1.38 and peak >= 3.0,
+          "tensioner margins hold at the smaller stress averaging length", F,
+          f"0.5 mm elements, 1.5 mm average, creep {creep:.3f}, peak {peak:.3f}",
+          "creep >= 1.38 and peak >= 3.0",
+          "Resolve local stress and demonstrate creep life in the printed orientation.", "Belt clevis sensitivity")
+
     def lc1(part):
         k = f"{part}_vm_mpa"
         return lc["preload"][k], max(lc[c][k] for c in ("preload", "combined"))

@@ -1,15 +1,17 @@
 {
-  "xy": 90601,
+  "xy": 93912,
   "z": 301,
   "hits": [],
-  "minTubeGap": 29.936842983177613,
-  "maxTubeChordError": 0.013343699143774757,
-  "maxHeadChordError": 0.06097909802599588,
+  "minTubeGap": 23.17654525616369,
+  "maxTubeChordError": 0.00038127870334392355,
+  "maxHeadChordError": 0.06974408779478836,
   "maxBedError": 0,
+  "maxTubeStep": 1.1644957910197693,
+  "minTubeRadius": 52.98053909244221,
   "minCrownZ": 555,
   "minLinkGap": 1.1167051308476843,
   "closestXY": [
-    174,
-    300
+    170,
+    311
   ]
 }

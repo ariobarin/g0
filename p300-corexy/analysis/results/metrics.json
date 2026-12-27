@@ -20,57 +20,57 @@
       "beam_elements": 366,
       "free_dof": 2150,
       "belt_segment_lengths_mm": [
-        396.0,
-        1152.0,
-        396.0,
-        1152.0
+        395.1,
+        1150.3,
+        395.1,
+        1150.3
       ],
-      "model_mass_kg": 12.475
+      "model_mass_kg": 12.476
     },
     "lc1": {
       "preload": {
-        "max_frame_disp_mm": 0.066417,
-        "corner_sway_mm": 0.011587,
-        "tool_disp_mm": 0.050733,
-        "extrusion_vm_mpa": 4.1503,
-        "ab_mount_vm_mpa": 2.1656,
+        "max_frame_disp_mm": 0.066433,
+        "corner_sway_mm": 0.011545,
+        "tool_disp_mm": 0.050537,
+        "extrusion_vm_mpa": 4.1685,
+        "ab_mount_vm_mpa": 2.1658,
         "idler_mount_vm_mpa": 2.8312,
-        "xy_joint_vm_mpa": 0.57536,
-        "z_clamp_vm_mpa": 0.18578,
-        "bed_bracket_vm_mpa": 0.025033
+        "xy_joint_vm_mpa": 0.57761,
+        "z_clamp_vm_mpa": 0.18693,
+        "bed_bracket_vm_mpa": 0.02524
       },
       "accel": {
-        "max_frame_disp_mm": 0.04076,
-        "corner_sway_mm": 0.04076,
-        "tool_disp_mm": 0.1532,
-        "extrusion_vm_mpa": 0.85526,
-        "ab_mount_vm_mpa": 0.087759,
-        "idler_mount_vm_mpa": 0.065473,
-        "xy_joint_vm_mpa": 0.060669,
+        "max_frame_disp_mm": 0.040766,
+        "corner_sway_mm": 0.040766,
+        "tool_disp_mm": 0.15298,
+        "extrusion_vm_mpa": 0.85531,
+        "ab_mount_vm_mpa": 0.087647,
+        "idler_mount_vm_mpa": 0.065449,
+        "xy_joint_vm_mpa": 0.060557,
         "z_clamp_vm_mpa": 0.042923,
-        "bed_bracket_vm_mpa": 0.012305
+        "bed_bracket_vm_mpa": 0.012292
       },
       "combined": {
-        "max_frame_disp_mm": 0.082355,
-        "corner_sway_mm": 0.050676,
-        "tool_disp_mm": 0.12404,
-        "extrusion_vm_mpa": 4.2044,
+        "max_frame_disp_mm": 0.082824,
+        "corner_sway_mm": 0.05063,
+        "tool_disp_mm": 0.12421,
+        "extrusion_vm_mpa": 4.2254,
         "ab_mount_vm_mpa": 2.2159,
         "idler_mount_vm_mpa": 2.7659,
-        "xy_joint_vm_mpa": 0.57488,
-        "z_clamp_vm_mpa": 0.19357,
-        "bed_bracket_vm_mpa": 0.033911
+        "xy_joint_vm_mpa": 0.57669,
+        "z_clamp_vm_mpa": 0.19462,
+        "bed_bracket_vm_mpa": 0.034134
       },
       "combined_daf2": {
-        "max_frame_disp_mm": 0.11901,
-        "corner_sway_mm": 0.09124,
-        "tool_disp_mm": 0.27412,
-        "extrusion_vm_mpa": 4.267,
-        "ab_mount_vm_mpa": 2.2663,
-        "idler_mount_vm_mpa": 2.7005,
-        "xy_joint_vm_mpa": 0.60128,
-        "z_clamp_vm_mpa": 0.20413,
-        "bed_bracket_vm_mpa": 0.043745
+        "max_frame_disp_mm": 0.11946,
+        "corner_sway_mm": 0.091199,
+        "tool_disp_mm": 0.27406,
+        "extrusion_vm_mpa": 4.2908,
+        "ab_mount_vm_mpa": 2.2661,
+        "idler_mount_vm_mpa": 2.7006,
+        "xy_joint_vm_mpa": 0.60315,
+        "z_clamp_vm_mpa": 0.20508,
+        "bed_bracket_vm_mpa": 0.044011
       },
       "tool_force_n": [
         2.8341,
@@ -78,92 +78,92 @@
       ]
     },
     "lc2": {
-      "beam_gravity": -0.017231,
-      "beam_15N": -0.036144,
-      "beam_total": -0.053375,
-      "beam_total_abs": -0.068179,
-      "nozzle_gravity": -0.034675,
+      "beam_gravity": -0.017232,
+      "beam_15N": -0.036145,
+      "beam_total": -0.053377,
+      "beam_total_abs": -0.068181,
+      "nozzle_gravity": -0.034676,
       "nozzle_15N": -0.10367,
       "extrusion_vm_mpa": 2.2821,
       "xy_joint_vm_mpa": 0.30215,
       "traverse_sag_gravity": -0.010273,
       "traverse_sag_total": -0.036733,
-      "no_rail_beam_total": -0.066063,
+      "no_rail_beam_total": -0.066065,
       "no_rail_nozzle_total": -0.25791,
-      "beam_net_print": 0.018913,
+      "beam_net_print": 0.018914,
       "nozzle_net_print": 0.068991,
       "limit_mm": 0.05
     },
     "lc2a_print": {
       "nozzle_force_n": 2.0,
-      "beam_sag_mm": -0.02205,
+      "beam_sag_mm": -0.022051,
       "nozzle_give_mm": -0.013822,
       "nozzle_height_change_over_x_mm": -0.010273,
-      "nozzle_movement_mm": -0.048497,
+      "nozzle_movement_mm": -0.048498,
       "limit_mm": 0.05
     },
     "lc2b_crash": {
       "nozzle_force_n": 15.0,
-      "beam_sag_mm": -0.053375,
+      "beam_sag_mm": -0.053377,
       "nozzle_movement_mm": -0.13834,
       "extrusion_vm_mpa": 2.2821,
       "xy_joint_vm_mpa": 0.43615,
-      "extrusion_fos_yield": 63.538,
-      "xy_joint_fos_across_layers": 7.909
+      "extrusion_fos_yield": 63.537,
+      "xy_joint_fos_across_layers": 7.8914
     },
     "lc3": {
       "bare angle brackets": {
-        "sway_x_mm": 0.40776,
-        "stiffness_x_n_per_mm": 122.62,
-        "vm_x_mpa": 5.5451,
-        "sway_y_mm": 0.35186,
-        "stiffness_y_n_per_mm": 142.1,
-        "vm_y_mpa": 5.0832
+        "sway_x_mm": 0.40774,
+        "stiffness_x_n_per_mm": 122.63,
+        "vm_x_mpa": 5.5447,
+        "sway_y_mm": 0.35196,
+        "stiffness_y_n_per_mm": 142.06,
+        "vm_y_mpa": 5.0838
       },
       "printed gussets": {
-        "sway_x_mm": 0.29391,
-        "stiffness_x_n_per_mm": 170.12,
-        "vm_x_mpa": 4.85,
-        "sway_y_mm": 0.24057,
-        "stiffness_y_n_per_mm": 207.84,
-        "vm_y_mpa": 4.2234
+        "sway_x_mm": 0.29386,
+        "stiffness_x_n_per_mm": 170.15,
+        "vm_x_mpa": 4.8482,
+        "sway_y_mm": 0.24059,
+        "stiffness_y_n_per_mm": 207.82,
+        "vm_y_mpa": 4.2231
       },
       "gussets + 3 panels": {
-        "sway_x_mm": 0.13213,
-        "stiffness_x_n_per_mm": 378.4,
-        "vm_x_mpa": 2.7676,
+        "sway_x_mm": 0.13205,
+        "stiffness_x_n_per_mm": 378.63,
+        "vm_x_mpa": 2.7643,
         "sway_y_mm": 0.027729,
         "stiffness_y_n_per_mm": 1803.2,
-        "vm_y_mpa": 2.6292
+        "vm_y_mpa": 2.6262
       }
     },
     "lc4": {
-      "frame_sag_mm": -0.14494,
-      "station_settle_mm": -0.10638,
-      "hframe_relative_sag_mm": -0.089491,
-      "plate_centre_mm": -0.3101,
+      "frame_sag_mm": -0.14493,
+      "station_settle_mm": -0.10636,
+      "hframe_relative_sag_mm": -0.089483,
+      "plate_centre_mm": -0.31009,
       "plate_flatness_pv_mm": 0.16318,
-      "gravity_tilt_mm_per_m": 0.33648,
+      "gravity_tilt_mm_per_m": 0.33644,
       "extrusion_vm_mpa": 1.4793,
-      "bed_bracket_vm_mpa": 0.16451,
+      "bed_bracket_vm_mpa": 0.1645,
       "probe_centre_deflection_mm": 0.18767,
-      "probe_centre_tilt_mm_per_m": 0.10684,
-      "probe_centre_hframe_mm": 0.045015,
-      "probe_corner_deflection_mm": 0.76508,
+      "probe_centre_tilt_mm_per_m": 0.10682,
+      "probe_centre_hframe_mm": 0.045011,
+      "probe_corner_deflection_mm": 0.76507,
       "probe_corner_tilt_mm_per_m": 1.7331,
-      "probe_corner_hframe_mm": 0.29287,
+      "probe_corner_hframe_mm": 0.29286,
       "spacer_axial_stiffness_n_per_mm": 47.124
     },
     "modal": {
       "base": {
         "beam_elements": 366,
         "freq_hz": [
-          24.47,
+          24.471,
           25.923,
           31.529,
-          37.915,
-          39.698,
-          41.127
+          37.916,
+          39.709,
+          41.146
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -191,7 +191,7 @@
           },
           {
             "frame": 0.07,
-            "bed": 0.89
+            "bed": 0.9
           },
           {
             "frame": 0.39,
@@ -203,7 +203,7 @@
             "frame": 0.13,
             "gantry": 0.27,
             "bed": 0.39,
-            "tool": 0.19
+            "tool": 0.2
           }
         ],
         "shaper_peak_hz": {
@@ -211,19 +211,19 @@
           "y": 40.7
         },
         "peak_gain": {
-          "x": 5.6107,
-          "y": 5.3553
+          "x": 5.5965,
+          "y": 5.3576
         }
       },
       "panels": {
         "beam_elements": 366,
         "freq_hz": [
-          31.387,
-          32.717,
-          37.731,
-          38.446,
-          43.37,
-          50.85
+          31.388,
+          32.723,
+          37.758,
+          38.447,
+          43.374,
+          50.851
         ],
         "mode": [
           "Bed bounce, Z",
@@ -257,23 +257,23 @@
           }
         ],
         "shaper_peak_hz": {
-          "x": 61.3,
+          "x": 61.4,
           "y": 37.6
         },
         "peak_gain": {
-          "x": 7.2542,
-          "y": 8.7659
+          "x": 7.262,
+          "y": 8.7582
         }
       },
       "bare": {
         "beam_elements": 366,
         "freq_hz": [
           21.221,
-          22.32,
-          31.22,
-          33.894,
+          22.317,
+          31.221,
+          33.898,
           38.173,
-          40.602
+          40.628
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -318,8 +318,8 @@
           "y": 40.5
         },
         "peak_gain": {
-          "x": 5.3027,
-          "y": 6.0746
+          "x": 5.2889,
+          "y": 6.0741
         }
       },
       "pinned_feet": {
@@ -327,10 +327,10 @@
         "freq_hz": [
           20.03,
           22.533,
-          31.45,
-          34.263,
-          38.156,
-          40.791
+          31.451,
+          34.27,
+          38.157,
+          40.816
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -375,8 +375,8 @@
           "y": 40.7
         },
         "peak_gain": {
-          "x": 5.2482,
-          "y": 5.7696
+          "x": 5.2334,
+          "y": 5.7707
         }
       },
       "rubber_feet": {
@@ -384,10 +384,10 @@
         "freq_hz": [
           12.048,
           12.769,
-          21.829,
+          21.834,
           26.062,
-          34.709,
-          36.549
+          34.71,
+          36.556
         ],
         "mode": [
           "Frame + bed sway, X",
@@ -423,7 +423,7 @@
             "bed": 0.48
           },
           {
-            "frame": 0.64,
+            "frame": 0.65,
             "gantry": 0.13,
             "bed": 0.09,
             "tool": 0.11
@@ -434,19 +434,19 @@
           "y": 40.9
         },
         "peak_gain": {
-          "x": 4.1166,
-          "y": 4.9608
+          "x": 4.1121,
+          "y": 4.9699
         }
       },
       "joint_x0.5": {
         "beam_elements": 366,
         "freq_hz": [
           23.341,
-          24.603,
-          31.429,
-          37.157,
-          38.545,
-          40.827
+          24.601,
+          31.43,
+          37.162,
+          38.547,
+          40.85
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -489,22 +489,22 @@
         ],
         "shaper_peak_hz": {
           "x": 56.2,
-          "y": 40.7
+          "y": 40.8
         },
         "peak_gain": {
-          "x": 5.4905,
-          "y": 5.6481
+          "x": 5.4768,
+          "y": 5.6502
         }
       },
       "joint_x2": {
         "beam_elements": 366,
         "freq_hz": [
           25.27,
-          26.9,
+          26.901,
           31.598,
           38.052,
-          40.475,
-          41.847
+          40.496,
+          41.858
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -540,7 +540,7 @@
             "tool": 0.21
           },
           {
-            "frame": 0.37,
+            "frame": 0.36,
             "gantry": 0.12,
             "bed": 0.42,
             "tool": 0.06
@@ -551,19 +551,19 @@
           "y": 40.5
         },
         "peak_gain": {
-          "x": 5.703,
-          "y": 5.5252
+          "x": 5.689,
+          "y": 5.5249
         }
       },
       "belt_low": {
         "beam_elements": 366,
         "freq_hz": [
-          24.412,
-          24.936,
+          24.413,
+          24.94,
           31.527,
-          35.519,
-          37.934,
-          40.132
+          35.539,
+          37.935,
+          40.138
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -592,7 +592,7 @@
           {
             "frame": 0.12,
             "gantry": 0.3,
-            "bed": 0.36,
+            "bed": 0.35,
             "tool": 0.21
           },
           {
@@ -606,22 +606,22 @@
         ],
         "shaper_peak_hz": {
           "x": 50.6,
-          "y": 35.5
+          "y": 35.6
         },
         "peak_gain": {
-          "x": 7.6753,
-          "y": 4.9718
+          "x": 7.6711,
+          "y": 4.9807
         }
       },
       "belt_high": {
         "beam_elements": 366,
         "freq_hz": [
           24.495,
-          26.273,
+          26.271,
           31.53,
-          37.937,
-          40.03,
-          44.27
+          37.938,
+          40.036,
+          44.29
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -664,22 +664,22 @@
         ],
         "shaper_peak_hz": {
           "x": 75.2,
-          "y": 44.0
+          "y": 44.1
         },
         "peak_gain": {
-          "x": 4.8766,
-          "y": 5.1567
+          "x": 4.8833,
+          "y": 5.149
         }
       },
       "fine_mesh": {
         "beam_elements": 558,
         "freq_hz": [
-          24.47,
+          24.471,
           25.923,
           31.529,
-          37.915,
-          39.698,
-          41.127
+          37.916,
+          39.709,
+          41.146
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -707,7 +707,7 @@
           },
           {
             "frame": 0.07,
-            "bed": 0.89
+            "bed": 0.9
           },
           {
             "frame": 0.39,
@@ -719,7 +719,7 @@
             "frame": 0.13,
             "gantry": 0.27,
             "bed": 0.39,
-            "tool": 0.19
+            "tool": 0.2
           }
         ],
         "shaper_peak_hz": {
@@ -727,19 +727,19 @@
           "y": 40.7
         },
         "peak_gain": {
-          "x": 5.6107,
-          "y": 5.3553
+          "x": 5.5965,
+          "y": 5.3576
         }
       },
       "nozzle_front": {
         "beam_elements": 366,
         "freq_hz": [
           24.497,
-          25.642,
+          25.643,
           31.521,
-          37.135,
-          38.492,
-          39.736
+          37.141,
+          38.504,
+          39.744
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -774,7 +774,7 @@
           {
             "frame": 0.06,
             "gantry": 0.22,
-            "bed": 0.55,
+            "bed": 0.54,
             "tool": 0.16
           },
           {
@@ -785,23 +785,23 @@
           }
         ],
         "shaper_peak_hz": {
-          "x": 58.4,
-          "y": 38.4
+          "x": 58.5,
+          "y": 38.5
         },
         "peak_gain": {
-          "x": 6.7892,
-          "y": 5.1095
+          "x": 6.7786,
+          "y": 5.1127
         }
       },
       "nozzle_rear": {
         "beam_elements": 362,
         "freq_hz": [
           24.384,
-          26.258,
+          26.257,
           31.543,
           38.092,
-          38.666,
-          44.537
+          38.673,
+          44.565
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -846,8 +846,8 @@
           "y": 44.3
         },
         "peak_gain": {
-          "x": 3.9563,
-          "y": 5.0166
+          "x": 3.9659,
+          "y": 5.0037
         }
       },
       "spool_full": {
@@ -856,9 +856,9 @@
           24.35,
           25.909,
           31.528,
-          37.894,
-          38.739,
-          40.722
+          37.896,
+          38.743,
+          40.743
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -885,39 +885,39 @@
             "bed": 0.99
           },
           {
-            "frame": 0.11,
-            "bed": 0.85
+            "frame": 0.1,
+            "bed": 0.86
           },
           {
-            "frame": 0.62,
+            "frame": 0.63,
             "gantry": 0.05,
             "bed": 0.29
           },
           {
             "frame": 0.18,
-            "gantry": 0.31,
+            "gantry": 0.3,
             "bed": 0.27,
             "tool": 0.23
           }
         ],
         "shaper_peak_hz": {
-          "x": 56.4,
-          "y": 40.6
+          "x": 56.5,
+          "y": 40.7
         },
         "peak_gain": {
-          "x": 5.6584,
-          "y": 5.5656
+          "x": 5.6447,
+          "y": 5.5675
         }
       },
       "rev1_mounts": {
         "beam_elements": 366,
         "freq_hz": [
-          24.44,
-          25.899,
+          24.441,
+          25.9,
           31.516,
-          37.915,
-          39.637,
-          41.062
+          37.917,
+          39.648,
+          41.08
         ],
         "mode": [
           "Bed + frame sway, X",
@@ -948,7 +948,7 @@
             "bed": 0.89
           },
           {
-            "frame": 0.4,
+            "frame": 0.41,
             "gantry": 0.14,
             "bed": 0.35,
             "tool": 0.07
@@ -965,8 +965,8 @@
           "y": 40.7
         },
         "peak_gain": {
-          "x": 5.4429,
-          "y": 5.3612
+          "x": 5.4242,
+          "y": 5.3642
         }
       }
     },
@@ -985,9 +985,9 @@
       },
       "panels": {
         "x": {
-          "zv": 14644.0,
-          "mzv": 11070.0,
-          "ei": 6842.7
+          "zv": 14692.0,
+          "mzv": 11106.0,
+          "ei": 6865.0
         },
         "y": {
           "zv": 5443.1,
@@ -997,14 +997,14 @@
       },
       "nozzle_front": {
         "x": {
-          "zv": 13291.0,
-          "mzv": 10047.0,
-          "ei": 6210.5
+          "zv": 13337.0,
+          "mzv": 10082.0,
+          "ei": 6231.8
         },
         "y": {
-          "zv": 5705.3,
-          "mzv": 4344.0,
-          "ei": 2685.1
+          "zv": 5738.5,
+          "mzv": 4366.6,
+          "ei": 2699.1
         }
       },
       "nozzle_rear": {
@@ -1026,21 +1026,21 @@
           "ei": 4662.4
         },
         "y": {
-          "zv": 4783.8,
-          "mzv": 3712.6,
-          "ei": 2294.9
+          "zv": 4814.3,
+          "mzv": 3733.6,
+          "ei": 2307.8
         }
       },
       "spool_full": {
         "x": {
-          "zv": 12397.0,
-          "mzv": 9370.9,
-          "ei": 5792.4
+          "zv": 12441.0,
+          "mzv": 9404.1,
+          "ei": 5813.0
         },
         "y": {
-          "zv": 6423.9,
-          "mzv": 4856.0,
-          "ei": 3001.6
+          "zv": 6455.6,
+          "mzv": 4879.9,
+          "ei": 3016.4
         }
       }
     },
@@ -1061,10 +1061,10 @@
         "fos_insert_creep_service": 20.719
       },
       "mesh_check": {
-        "tensioner_block_fos_creep": 1.5138,
-        "same_0p5mm_mesh_2p5mm_average": 1.4667,
-        "same_0p5mm_mesh_1p5mm_average": 1.231,
-        "same_1p5mm_average_fos_peak": 2.7633,
+        "tensioner_block_fos_creep": 1.4483,
+        "same_0p5mm_mesh_2p5mm_average": 1.5023,
+        "same_0p5mm_mesh_1p5mm_average": 1.2839,
+        "same_1p5mm_average_fos_peak": 2.8821,
         "tip_deflection_error_pct": -0.022381,
         "bending_stress_error_pct": -7.8283e-05
       },
@@ -1092,222 +1092,222 @@
       "bolt_tension_n": 93.75,
       "bolt_shear_n": 0.0,
       "frame_drop_at_spool_mm": 0.11314,
-      "column_top_sway_mm": 0.033361,
+      "column_top_sway_mm": 0.033362,
       "extrusion_vm_mpa": 2.1706
     },
     "safety": {
-      "extrusion_peak_vm_mpa": 5.5451,
-      "extrusion_fos_yield": 26.149,
+      "extrusion_peak_vm_mpa": 5.5447,
+      "extrusion_fos_yield": 26.151,
       "ab_mount": {
-        "sustained_vm_mpa": 2.1656,
-        "peak_vm_mpa": 2.2663,
+        "sustained_vm_mpa": 2.1658,
+        "peak_vm_mpa": 2.2661,
         "Kt": 2.5,
-        "fos_creep": 1.847,
-        "fos_peak_in_layer": 7.0601,
-        "fos_peak_across_layers": 3.5301,
+        "fos_creep": 1.8469,
+        "fos_peak_in_layer": 7.0607,
+        "fos_peak_across_layers": 3.5303,
         "plate_mm": 8.5
       },
       "xy_joint": {
-        "sustained_vm_mpa": 0.57536,
-        "peak_vm_mpa": 0.90343,
+        "sustained_vm_mpa": 0.57761,
+        "peak_vm_mpa": 0.9053,
         "Kt": 2.5,
-        "fos_creep": 6.9522,
-        "fos_peak_in_layer": 17.71,
-        "fos_peak_across_layers": 8.8552
+        "fos_creep": 6.9251,
+        "fos_peak_in_layer": 17.674,
+        "fos_peak_across_layers": 8.8369
       },
       "idler_mount": {
         "sustained_vm_mpa": 2.8312,
-        "peak_vm_mpa": 2.7005,
+        "peak_vm_mpa": 2.7006,
         "Kt": 2.5,
         "fos_creep": 1.4128,
-        "fos_peak_in_layer": 5.9247,
-        "fos_peak_across_layers": 2.9624
+        "fos_peak_in_layer": 5.9246,
+        "fos_peak_across_layers": 2.9623
       },
       "ab_mount_rev1_4p4mm_plate": {
-        "sustained_vm_mpa": 4.364,
-        "fos_creep": 0.91658
+        "sustained_vm_mpa": 4.3829,
+        "fos_creep": 0.91263
       },
       "tensioner_block": {
         "build_axis": "X",
-        "elements": 27228,
+        "elements": 28980,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 6.1931,
-          "in_layer_compression": 4.6141,
-          "across_tension": 2.8167,
-          "across_compression": 4.2938,
-          "layer_shear": 2.0091
+          "in_layer_tension": 5.6123,
+          "in_layer_compression": 4.7558,
+          "across_tension": 2.722,
+          "across_compression": 4.4879,
+          "layer_shear": 1.8626
         },
-        "fos_creep_in_layer": 1.6147,
-        "fos_creep_across_layers": 1.5138,
-        "fos_peak_in_layer": 3.6246,
-        "fos_peak_across_layers": 3.3981,
-        "fos_creep": 1.5138,
-        "fos_peak": 3.3981,
-        "movement_mm": 0.19041,
+        "fos_creep_in_layer": 1.7818,
+        "fos_creep_across_layers": 1.4483,
+        "fos_peak_in_layer": 3.9997,
+        "fos_peak_across_layers": 3.2511,
+        "fos_creep": 1.4483,
+        "fos_peak": 3.2511,
+        "movement_mm": 0.1792,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.4772,
-        "peak_vm_mpa": 4.4143,
-        "across_sustained_mpa": 1.1267,
-        "across_peak_mpa": 2.0076
+        "sustained_vm_mpa": 2.2449,
+        "peak_vm_mpa": 4.0003,
+        "across_sustained_mpa": 1.0888,
+        "across_peak_mpa": 1.9401
       },
       "tensioner_block_loose_shaft": {
         "build_axis": "X",
-        "elements": 24202,
+        "elements": 25859,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 12.149,
-          "in_layer_compression": 7.9435,
-          "across_tension": 6.4626,
-          "across_compression": 4.5982,
-          "layer_shear": 3.3267
+          "in_layer_tension": 11.91,
+          "in_layer_compression": 8.0232,
+          "across_tension": 6.2103,
+          "across_compression": 4.8354,
+          "layer_shear": 3.406
         },
-        "fos_creep_in_layer": 0.82309,
-        "fos_creep_across_layers": 0.77368,
-        "fos_peak_in_layer": 1.8476,
-        "fos_peak_across_layers": 1.7367,
-        "fos_creep": 0.77368,
-        "fos_peak": 1.7367,
-        "movement_mm": 1.0823,
+        "fos_creep_in_layer": 0.83964,
+        "fos_creep_across_layers": 0.80512,
+        "fos_peak_in_layer": 1.8848,
+        "fos_peak_across_layers": 1.8073,
+        "fos_creep": 0.80512,
+        "fos_peak": 1.8073,
+        "movement_mm": 1.0872,
         "Kt": 2.5,
-        "sustained_vm_mpa": 5.1701,
-        "peak_vm_mpa": 9.2127,
-        "across_sustained_mpa": 2.585,
-        "across_peak_mpa": 4.6064
+        "sustained_vm_mpa": 4.9682,
+        "peak_vm_mpa": 8.8531,
+        "across_sustained_mpa": 2.4841,
+        "across_peak_mpa": 4.4265
       },
       "tensioner_block_40pct_infill": {
         "build_axis": "X",
-        "elements": 27228,
+        "elements": 28980,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 7.2519,
-          "in_layer_compression": 4.5978,
-          "across_tension": 2.914,
-          "across_compression": 5.5584,
-          "layer_shear": 2.4088
+          "in_layer_tension": 6.6604,
+          "in_layer_compression": 4.7721,
+          "across_tension": 2.9346,
+          "across_compression": 5.7014,
+          "layer_shear": 2.2817
         },
-        "fos_creep_in_layer": 1.3789,
-        "fos_creep_across_layers": 1.1694,
-        "fos_peak_in_layer": 3.0954,
-        "fos_peak_across_layers": 2.625,
-        "fos_creep": 1.1694,
-        "fos_peak": 2.625,
-        "movement_mm": 0.22356,
+        "fos_creep_in_layer": 1.5014,
+        "fos_creep_across_layers": 1.1401,
+        "fos_peak_in_layer": 3.3703,
+        "fos_peak_across_layers": 2.5592,
+        "fos_creep": 1.1401,
+        "fos_peak": 2.5592,
+        "movement_mm": 0.21296,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.9008,
-        "peak_vm_mpa": 5.169,
-        "across_sustained_mpa": 1.1656,
-        "across_peak_mpa": 2.077
+        "sustained_vm_mpa": 2.6642,
+        "peak_vm_mpa": 4.7474,
+        "across_sustained_mpa": 1.1738,
+        "across_peak_mpa": 2.0917
       },
       "idler_ear": {
         "build_axis": "Z",
-        "elements": 111536,
+        "elements": 108404,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 5.1152,
-          "in_layer_compression": 3.8796,
-          "across_tension": 2.4109,
-          "across_compression": 2.857,
-          "layer_shear": 2.1002
+          "in_layer_tension": 4.519,
+          "in_layer_compression": 4.5659,
+          "across_tension": 2.4305,
+          "across_compression": 2.7413,
+          "layer_shear": 2.2526
         },
-        "fos_creep_in_layer": 1.955,
-        "fos_creep_across_layers": 1.7855,
-        "fos_peak_in_layer": 4.3884,
-        "fos_peak_across_layers": 4.0081,
-        "fos_creep": 1.7855,
-        "fos_peak": 4.0081,
-        "movement_mm": 0.19614,
+        "fos_creep_in_layer": 2.2129,
+        "fos_creep_across_layers": 1.6647,
+        "fos_peak_in_layer": 4.9674,
+        "fos_peak_across_layers": 3.7369,
+        "fos_creep": 1.6647,
+        "fos_peak": 3.7369,
+        "movement_mm": 0.22244,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.0461,
-        "peak_vm_mpa": 3.646,
-        "across_sustained_mpa": 0.96434,
-        "across_peak_mpa": 1.7184
+        "sustained_vm_mpa": 1.9444,
+        "peak_vm_mpa": 3.4648,
+        "across_sustained_mpa": 0.97219,
+        "across_peak_mpa": 1.7324
       },
       "idler_ear_40pct_infill": {
         "build_axis": "Z",
-        "elements": 111536,
+        "elements": 108404,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 6.4021,
-          "in_layer_compression": 4.4747,
-          "across_tension": 3.1143,
-          "across_compression": 3.699,
-          "layer_shear": 2.5085
+          "in_layer_tension": 5.0427,
+          "in_layer_compression": 5.1738,
+          "across_tension": 3.2431,
+          "across_compression": 3.5434,
+          "layer_shear": 2.8434
         },
-        "fos_creep_in_layer": 1.562,
-        "fos_creep_across_layers": 1.4949,
-        "fos_peak_in_layer": 3.5063,
-        "fos_peak_across_layers": 3.3558,
-        "fos_creep": 1.4949,
-        "fos_peak": 3.3558,
-        "movement_mm": 0.27918,
+        "fos_creep_in_layer": 1.9831,
+        "fos_creep_across_layers": 1.3188,
+        "fos_peak_in_layer": 4.4515,
+        "fos_peak_across_layers": 2.9604,
+        "fos_creep": 1.3188,
+        "fos_peak": 2.9604,
+        "movement_mm": 0.31172,
         "Kt": 2.5,
-        "sustained_vm_mpa": 2.5608,
-        "peak_vm_mpa": 4.5632,
-        "across_sustained_mpa": 1.2457,
-        "across_peak_mpa": 2.2198
+        "sustained_vm_mpa": 2.5945,
+        "peak_vm_mpa": 4.6232,
+        "across_sustained_mpa": 1.2972,
+        "across_peak_mpa": 2.3116
       },
       "ab_mount_left": {
         "build_axis": "Z",
-        "elements": 96996,
+        "elements": 96156,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 2.1906,
-          "in_layer_compression": 1.4604,
-          "across_tension": 1.041,
-          "across_compression": 1.1372,
-          "layer_shear": 1.2712
+          "in_layer_tension": 2.2703,
+          "in_layer_compression": 1.5339,
+          "across_tension": 0.99253,
+          "across_compression": 1.1368,
+          "layer_shear": 1.3281
         },
-        "fos_creep_in_layer": 4.565,
-        "fos_creep_across_layers": 2.95,
-        "fos_peak_in_layer": 10.247,
-        "fos_peak_across_layers": 6.622,
-        "fos_creep": 2.95,
-        "fos_peak": 6.622,
-        "movement_mm": 0.20007,
+        "fos_creep_in_layer": 4.4047,
+        "fos_creep_across_layers": 2.8237,
+        "fos_peak_in_layer": 9.8874,
+        "fos_peak_across_layers": 6.3385,
+        "fos_creep": 2.8237,
+        "fos_peak": 6.3385,
+        "movement_mm": 0.20783,
         "Kt": 2.5,
-        "sustained_vm_mpa": 0.87622,
-        "peak_vm_mpa": 1.5614,
-        "across_sustained_mpa": 0.4164,
-        "across_peak_mpa": 0.74199
+        "sustained_vm_mpa": 0.90813,
+        "peak_vm_mpa": 1.6182,
+        "across_sustained_mpa": 0.39701,
+        "across_peak_mpa": 0.70745
       },
       "ab_mount_right": {
         "build_axis": "Z",
-        "elements": 95412,
+        "elements": 94821,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.7819,
         "local_stress_mpa": {
-          "in_layer_tension": 2.2861,
-          "in_layer_compression": 1.8203,
-          "across_tension": 0.41761,
-          "across_compression": 0.37551,
-          "layer_shear": 0.63859
+          "in_layer_tension": 2.3857,
+          "in_layer_compression": 1.8252,
+          "across_tension": 0.4806,
+          "across_compression": 0.37344,
+          "layer_shear": 0.67311
         },
-        "fos_creep_in_layer": 4.3742,
-        "fos_creep_across_layers": 5.8723,
-        "fos_peak_in_layer": 9.8191,
-        "fos_peak_across_layers": 13.182,
-        "fos_creep": 4.3742,
-        "fos_peak": 9.8191,
-        "movement_mm": 0.049816,
+        "fos_creep_in_layer": 4.1916,
+        "fos_creep_across_layers": 5.5712,
+        "fos_peak_in_layer": 9.4092,
+        "fos_peak_across_layers": 12.506,
+        "fos_creep": 4.1916,
+        "fos_peak": 9.4092,
+        "movement_mm": 0.060137,
         "Kt": 2.5,
-        "sustained_vm_mpa": 0.91445,
-        "peak_vm_mpa": 1.6295,
-        "across_sustained_mpa": 0.16704,
-        "across_peak_mpa": 0.29766
+        "sustained_vm_mpa": 0.95428,
+        "peak_vm_mpa": 1.7005,
+        "across_sustained_mpa": 0.19224,
+        "across_peak_mpa": 0.34256
       },
       "bed_yoke_cap": {
         "build_axis": "X",
@@ -1337,24 +1337,24 @@
       },
       "bed_yoke_front": {
         "build_axis": "X",
-        "elements": 128931,
+        "elements": 128619,
         "element_mm": 0.75,
         "averaging_mm": 2.25,
         "peak_factor": 1.0,
         "local_stress_mpa": {
           "in_layer_tension": 4.2303,
-          "in_layer_compression": 5.8855,
+          "in_layer_compression": 5.8856,
           "across_tension": 3.5955,
-          "across_compression": 6.5195,
+          "across_compression": 6.5196,
           "layer_shear": 2.2755
         },
         "fos_creep_in_layer": 2.2088,
-        "fos_creep_across_layers": 0.99702,
-        "fos_peak_in_layer": 8.8352,
-        "fos_peak_across_layers": 3.9881,
-        "fos_creep": 0.99702,
-        "fos_peak": 3.9881,
-        "movement_mm": 0.16762,
+        "fos_creep_across_layers": 0.997,
+        "fos_peak_in_layer": 8.8351,
+        "fos_peak_across_layers": 3.988,
+        "fos_creep": 0.997,
+        "fos_peak": 3.988,
+        "movement_mm": 0.16734,
         "Kt": 2.5,
         "sustained_vm_mpa": 2.8764,
         "peak_vm_mpa": 2.8764,
@@ -1402,7 +1402,7 @@
         "rev1_pass": true,
         "rev2": 26.499,
         "rev2_pass": true,
-        "rev3": 26.149,
+        "rev3": 26.151,
         "rev3_pass": true
       },
       {
@@ -1413,7 +1413,7 @@
         "rev1_pass": false,
         "rev2": 1.4572,
         "rev2_pass": true,
-        "rev3": 1.847,
+        "rev3": 1.8469,
         "rev3_pass": true
       },
       {
@@ -1435,7 +1435,7 @@
         "rev1_pass": null,
         "rev2": 0.72862,
         "rev2_pass": false,
-        "rev3": 2.95,
+        "rev3": 2.8237,
         "rev3_pass": true
       },
       {
@@ -1446,7 +1446,7 @@
         "rev1_pass": null,
         "rev2": 2.7446,
         "rev2_pass": false,
-        "rev3": 6.622,
+        "rev3": 6.3385,
         "rev3_pass": true
       },
       {
@@ -1457,7 +1457,7 @@
         "rev1_pass": null,
         "rev2": 0.19048,
         "rev2_pass": false,
-        "rev3": 1.7855,
+        "rev3": 1.6647,
         "rev3_pass": true
       },
       {
@@ -1468,7 +1468,7 @@
         "rev1_pass": null,
         "rev2": 0.74074,
         "rev2_pass": false,
-        "rev3": 4.0081,
+        "rev3": 3.7369,
         "rev3_pass": true
       },
       {
@@ -1479,7 +1479,7 @@
         "rev1_pass": null,
         "rev2": null,
         "rev2_pass": null,
-        "rev3": 1.5138,
+        "rev3": 1.4483,
         "rev3_pass": true
       },
       {
@@ -1490,7 +1490,7 @@
         "rev1_pass": null,
         "rev2": null,
         "rev2_pass": null,
-        "rev3": 3.3981,
+        "rev3": 3.2511,
         "rev3_pass": true
       },
       {
@@ -1523,7 +1523,7 @@
         "rev1_pass": null,
         "rev2": 0.72727,
         "rev2_pass": false,
-        "rev3": 3.9881,
+        "rev3": 3.988,
         "rev3_pass": true
       },
       {
@@ -1567,7 +1567,7 @@
         "rev1_pass": true,
         "rev2": 0.022126,
         "rev2_pass": true,
-        "rev3": 0.02205,
+        "rev3": 0.022051,
         "rev3_pass": true
       },
       {
@@ -1578,7 +1578,7 @@
         "rev1_pass": true,
         "rev2": 0.048833,
         "rev2_pass": true,
-        "rev3": 0.048497,
+        "rev3": 0.048498,
         "rev3_pass": true
       },
       {
@@ -1589,7 +1589,7 @@
         "rev1_pass": true,
         "rev2": 63.482,
         "rev2_pass": true,
-        "rev3": 63.538,
+        "rev3": 63.537,
         "rev3_pass": true
       },
       {
@@ -1600,7 +1600,7 @@
         "rev1_pass": null,
         "rev2": null,
         "rev2_pass": null,
-        "rev3": 7.909,
+        "rev3": 7.8914,
         "rev3_pass": true
       },
       {
@@ -1633,7 +1633,7 @@
         "rev1_pass": null,
         "rev2": 1.0413,
         "rev2_pass": false,
-        "rev3": 0.98988,
+        "rev3": 0.98475,
         "rev3_pass": true
       },
       {
@@ -2162,7 +2162,7 @@
         "rev3_pass": true
       },
       {
-        "check": "Bed cut-off opens below a stuck-on insulated bed",
+        "check": "Constant 220 W only, insulated plate minus nominal disc setting",
         "unit": "C",
         "limit": ">= 5",
         "rev1": null,
@@ -2173,7 +2173,7 @@
         "rev3_pass": true
       },
       {
-        "check": "Bed cut-off stays closed above the 110 C shutdown",
+        "check": "Nominal disc setting minus firmware limit, tolerance excluded",
         "unit": "C",
         "limit": ">= 5",
         "rev1": null,
@@ -2206,24 +2206,24 @@
         "rev3_pass": true
       },
       {
-        "check": "24 V supply, everything on",
+        "check": "24 V supply, nominal all-on only",
         "unit": "%",
         "limit": "<= 100",
         "rev1": 90.753,
         "rev1_pass": true,
-        "rev2": 90.753,
-        "rev2_pass": true,
+        "rev2": null,
+        "rev2_pass": null,
         "rev3": 91.324,
         "rev3_pass": true
       },
       {
-        "check": "24 V supply, staged heating",
+        "check": "24 V supply, nominal staged averages",
         "unit": "%",
         "limit": "<= 80",
         "rev1": 65.068,
         "rev1_pass": true,
-        "rev2": 65.068,
-        "rev2_pass": true,
+        "rev2": null,
+        "rev2_pass": null,
         "rev3": 65.639,
         "rev3_pass": true
       },
@@ -2350,6 +2350,9 @@
       "through_thickness_bow_mm": 0.0092065
     },
     "electrical": {
+      "cold_all_on_if_hot_rating_w": 386.92,
+      "cold_without_motors_if_hot_rating_w": 356.92,
+      "cold_bed_only_with_logic_if_hot_rating_w": 296.92,
       "psu_w": 350.4,
       "peak_w": 320,
       "peak_a": 13.333,

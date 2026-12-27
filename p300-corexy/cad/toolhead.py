@@ -12,11 +12,12 @@ the outer ones, which is what lets the nozzle reach the full +/-150 mm in X.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import cadquery as cq
 
 from hw_lib import B, CX, CY, CZ, HEXY, P, PX, PY, PZ, TEAR, Part, bhcs, carve, fuse, mirror_x
-from xy_gantry import BELT_BACK, BELT_TEETH, BELT_Y_FROM_BEAM, CLAMP_TURN_R, CLAMP_U
+from xy_gantry import BELT_BACK, BELT_TEETH, BELT_Y_FROM_BEAM, CLAMP_TURN_R, CLAMP_U, S1, X_STOP
 
 NZ = P.NOZZLE_Z
 BEAM_W = -P.NOZZLE_OFFSET_Y_FROM_BEAM                 # +41
@@ -93,7 +94,7 @@ TIE_W = (22.5, 30.0)                                  # its two cable-tie notche
 DOCK_X, DOCK_Y = -118.0, 156.0
 
 STATIC_PARTS = ("klicky_dock", "klicky_probe_body", "klicky_probe_magnet_0", "klicky_probe_magnet_1",
-                "klicky_probe_magnet_2", "klicky_d2f_switch", "klicky_d2f_lever", "m5_dock_0", "m5_dock_1")
+                "klicky_probe_magnet_2", "klicky_d2f_switch", "klicky_d2f_lever", "klicky_probe_screw_0", "klicky_probe_screw_1", "m5_dock_0", "m5_dock_1")
 
 
 # --------------------------------------------------------------------------- backplate
@@ -160,6 +161,11 @@ def backplate() -> cq.Workplane:
             quad = B(*sorted((cx, cx - s * 6)), cy, cy + 6, z0, z1)
             entry = B(*sorted((cx, s * 40)), BELT_WLINE - BELT_TEETH - .12, BELT_WLINE + BELT_BACK + .15, z0, z1)
             cuts += [leg, ring.intersect(quad), entry]
+    # Keep the clamp roots intact. Relieve only the flange envelope at
+    # each carriage stop, including 0.6 mm nominal radial clearance.
+    for s in (-1, 1):
+        cuts.append(CZ(s * (S1[0] - X_STOP), S1[1] - P.NOZZLE_OFFSET_Y_FROM_BEAM,
+                       P.IDLER_20T_FLANGE_D / 2 + .6, 435, 464))
     body = carve(body, *cuts)
     # GT2 mating ridges on the block side of each slot (2 mm pitch, sit between the belt teeth)
     for zc in (P.BELT_LOWER_Z, P.BELT_UPPER_Z):
@@ -276,7 +282,10 @@ def tension_lever() -> cq.Workplane:
                  CY(u, z, HOB_OD / 2 + 0.5, HOB_W[0] - 0.3, ws + .01), CY(u, z, SPUR_OD / 2 + 0.35, ws, SPUR_W[1] + 0.3),   # gear slot, open left and right
                  CY(u, z, SHAFT_D / 2 + .05, -10, 20), CY(*PIVOT, SHAFT_D / 2 + .1, -10, 20),
                  PY([(-20, 490), (0, 490), (0, 498.2), (-7.5, 498.2), (-20, 500.0)], EXTR_REAR[1][1] - 3.3, 20),       # slides and swings over the head of the rear body screw
-                 CX(*TS, 1.8, -20, 0), CX(*TS, 3.3, -20, -13.6))
+                 # Swept slot. The lever rotates while the installed M3 axis stays fixed.
+                 CX(*TS, 1.8, -20, 0), CX(TS[0], TS[1] + 1.45, 1.8, -20, 0),
+                 B(-20, 0, TS[0]-1.8, TS[0]+1.8, TS[1], TS[1]+1.45),
+                 CX(*TS, 3.3, -20, -13.6))
 
 
 # --------------------------------------------------------------------------- cooling
@@ -454,7 +463,7 @@ def drivetrain() -> list[Part]:
         ("gear_motor_pinion", _gear(*MOT, c1 - .1, c2 - .1, st1[1], 1.25), "brass", False),
         ("lever_pivot_pin", CY(*PIVOT, SHAFT_D / 2, PIVOT_W0, PIVOT_W0 + PIVOT_L), "steel", False),
         ("tension_spring", CX(*TS, 3.0, -21.4, -13.6).cut(CX(*TS, 2.2, -22, -13)), "steel", False),
-        ("tension_thumbscrew", knob.union(CX(*TS, 1.5, -21.5, -3.9)), "printed_accent", False),
+        ("tension_thumbscrew", knob.union(CX(*TS, 1.5, -21.9, -5.9)), "printed_accent", False),
     ]
     bi, bo, bw = MR63
     for i, w in enumerate((c0 - .05 - bw, c2 + .05)):
@@ -541,24 +550,41 @@ DOCK_DROP = 2.4                                        # probe rests this far be
 DOCK_TOP = KL_Z - 2.2                                  # highest point of the fork
 
 
+@lru_cache(maxsize=1)
 def klicky_probe() -> list[Part]:
     """Probe in its own frame: origin at the mating plane centre, switch pointing -Z."""
     sx, sy, sz = P.MICROSWITCH_SIZE
     hs = P.SPECS["microswitch"]["hole_spacing"] / 2
     top = -4.7                                                         # switch seat
+    # Omron D2F straight PCB type, drawing pp. 3-4. Outer terminal
+    # pockets reach the contact tabs. Only the unused centre pin is cut.
+    hole_z = top - 1.5
+    pins = (-5.08, 0, 5.08)
     c = 0.12
     body = fuse(B(-13.5, 13.5, -5.8, 5.6, PROBE_BOT, 0, 1.0, "|Z"),
                 PY([(-13.4, WING_Z), (13.4, WING_Z), (15.6, WING_Z - 2.2), (15.6, PROBE_BOT), (-15.6, PROBE_BOT), (-15.6, WING_Z - 2.2)], -5.2, 5.0),   # 45 deg wings
                 B(-8.4, 8.4, -4.9, 4.9, -9.6, -4.3, 0.8, "|Z"))
     body = carve(body, *[CZ(u, 0, MAG_R, -MAG_H, 1) for u in KL_MAG_U],
                  B(-sx / 2 - c, sx / 2 + c, -sy / 2 - c, sy / 2 + c, -20, top),
-                 *[CY(u, -8.0, 1.05, -8, 8) for u in (-hs, hs)])       # M2 cross screws
+                 *[B(x-.75, x+.75, -.65, .65, top-.1, top+(3.95 if x else 1.15)) for x in pins],
+                 *[B(*sorted((s*5, s*9.5)), -.65, .65, -3.55, -2.9) for s in (-1, 1)],
+                 *[CY(u, hole_z, 2.1, -8, -4.9) for u in (-hs, hs)],
+                 *[CY(u, hole_z, 1.05, -8, 0) for u in (-hs, hs)],  # front clearance
+                 *[CY(u, hole_z, .8, 0, 8) for u in (-hs, hs)])   # rear tap drill M2 x .4
     sw = B(-sx / 2, sx / 2, -sy / 2, sy / 2, top - sz, top, 0.3, "|Y").union(B(-2.0, -0.9, -1.4, 1.4, top - sz - 0.7, top - sz + .2))
-    sw = carve(sw, *[CY(u, -8.0, 1.0, -8, 8) for u in (-hs, hs)])
+    for x in pins:
+        sw = sw.union(B(x-.45, x+.45, -.2, .2, top-.1, top+(3.5 if x else .8)))
+    sw = carve(sw, *[CY(u, hole_z, 1.0, -8, 8) for u in (-hs, hs)])
     b = top - sz
     lever = PY([(-5.4, b - .35), (-5.4, b - .02), (-5.1, b - .02), (-4.9, b - .75), (6.6, b - 2.0), (6.6, b - 2.3), (-5.1, b - 1.05)], -1.7, 1.7)
     out: list[Part] = [("klicky_probe_body", body, "printed_accent", True), ("klicky_d2f_switch", sw, "motor", False),
                        ("klicky_d2f_lever", lever, "steel", False)]
+    # Socket heads face the open front. Represent the tapped overlap at
+    # minor diameter and retain the full screw length for dock clearance.
+    for i, u in enumerate((-hs, hs)):
+        screw = fuse(CY(u, hole_z, 1.9, -6.9, -4.9), CY(u, hole_z, 1, -4.9, sy / 2),
+                     CY(u, hole_z, .8, sy / 2, 5.1))
+        out.append((f"klicky_probe_screw_{i}", screw, "steel", False))
     out += [(f"klicky_probe_magnet_{i}", CZ(u, 0, 3.0, -3.0, 0), "steel", False) for i, u in enumerate(KL_MAG_U)]
     return out
 
@@ -567,6 +593,7 @@ def klicky_probe() -> list[Part]:
 PROBE_BODY_BELOW_NOZZLE = NZ - (KL_Z - 4.7 - P.MICROSWITCH_SIZE[2])
 
 
+@lru_cache(maxsize=1)
 def klicky_dock() -> cq.Workplane:
     """Fork that traps the probe's side wings; bolted to the rear top beam's inner face."""
     x, y = DOCK_X, DOCK_Y
@@ -592,8 +619,9 @@ def klicky_dock() -> cq.Workplane:
 
 
 # --------------------------------------------------------------------------- assembly
-def build_toolhead(nozzle_x: float = P.NOMINAL_NOZZLE_X, nozzle_y: float = P.NOMINAL_NOZZLE_Y, probe: str = "docked") -> list[Part]:
-    """probe = 'docked' (default) or 'attached' (picked up under the carriage, as during probing)."""
+@lru_cache(maxsize=1)
+def _head_at_origin() -> tuple[Part, ...]:
+    """Rigid toolhead geometry shared by every verification pose."""
     parts: list[Part] = []
 
     def add(n, w, c, pr=False):
@@ -634,8 +662,13 @@ def build_toolhead(nozzle_x: float = P.NOMINAL_NOZZLE_X, nozzle_y: float = P.NOM
     loop = B(t0 - 8.5, t1, w - 1.8, w + 1.8, 474.0, z + 1.2, 2.0, "|Y").cut(B(t0 - 7.3, t1 - 1.2, w - 3, w + 3, 475.2, z))
     add("toolhead_umbilical_cable_tie", loop, "printed_light")
 
+    return tuple(parts)
+
+
+def build_toolhead(nozzle_x: float = P.NOMINAL_NOZZLE_X, nozzle_y: float = P.NOMINAL_NOZZLE_Y, probe: str = "docked") -> list[Part]:
+    """Place the rigid head and the docked or attached probe independently."""
     at = (nozzle_x, nozzle_y, 0)
-    parts = [(n, w.translate(at), c, pr) for n, w, c, pr in parts]
+    parts = [(n, w.translate(at), c, pr) for n, w, c, pr in _head_at_origin()]
 
     ppos = (DOCK_X, DOCK_Y, KL_Z - DOCK_DROP) if probe == "docked" else (nozzle_x, nozzle_y + KLICKY_W, KL_Z)
     parts += [(n, w.translate(ppos), c, pr) for n, w, c, pr in klicky_probe()]

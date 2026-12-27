@@ -6,8 +6,8 @@
 .brand svg { color:var(--teal-hi); margin-right:6px }
 .brand span,.machine span,.mast a { color:var(--dim); font-weight:450 }
 .machine { border-left:1px solid var(--line2); padding-left:22px; gap:8px; font-weight:600 }
-.local { margin-left:auto; font:11px var(--mono); gap:8px; color:#adbfcc; text-transform:uppercase; letter-spacing:1px }
-.local:before { content:""; width:6px; height:6px; border-radius:50%; background:var(--teal-hi); box-shadow:0 0 9px #58e3ca66 }
+.local { margin-left:auto; font:11px var(--mono); gap:8px; color:#ffc690; text-transform:uppercase; letter-spacing:1px }
+.local:before { content:""; width:6px; height:6px; border-radius:50%; background:#ffb768; box-shadow:0 0 9px #ffb76855 }
 .mast a:hover,.link:hover { color:white }
 .explorer.work { grid-template-columns:minmax(0,1fr) 348px }
 .explorer .stage { background:radial-gradient(ellipse at 50% 40%,#2c3e4d,#17222e 61%,#101821) }
@@ -60,8 +60,9 @@
   :root { --head:52px }
   .mast { padding:0 14px; gap:12px }
   .machine { padding-left:12px }
-  .local,.machine span { display:none }
-  .mast a { margin-left:auto; font-size:11px }
+  .machine span,.mast a { display:none }
+  .local { font-size:10px; letter-spacing:.5px }
+  .machine { white-space:nowrap }
   .explorer .stage { height:61dvh; min-height:410px }
   .bar.up { left:8px; right:8px; top:8px; gap:4px }
   .bar.up .views { max-width:calc(100% - 82px) }

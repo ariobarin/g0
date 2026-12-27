@@ -24,7 +24,7 @@ RED, BLACK, GREEN, BROWN, BLUE, NEUT = (
 MOTOR = {"A": "#e07a00", "B": "#1668c4", "Z": "#7b2fb5", "E": "#0b8f7a"}
 SIG, FANC, USB = "#5b6b7a", "#b5338a", "#3a3a9c"
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path"})
+plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "path", "svg.hashsalt": "g0-300"})
 fig = plt.figure(figsize=(W / 10, H / 10), dpi=DPI)
 ax = fig.add_axes([0, 0, 1, 1])
 ax.set(xlim=(0, W), ylim=(0, H))
@@ -131,7 +131,7 @@ box(69, 172, 38, 24, "PE star point", "M5 + serrated washer\non bare aluminium,\
 box(7, 62, 100, 46, fc="#f4f5f7", ec="#444444")
 text(57, 96, "Mean Well LRS-350-24", 19, weight="bold", own=(7, 62, 107, 108))
 text(57, 90.2, "24 V DC, 14.6 A, 350 W", 14, own=(7, 62, 107, 108))
-box(20, 73.5, 74, 11.5, "Input selector: set 115 V (US) or 230 V\nBEFORE first power-on", fc="#fff3cd", ec="#a86b00", tsize=13)
+box(20, 73.5, 74, 11.5, "Isolate. Match selector to actual\nsupply before power-on", fc="#fff3cd", ec="#a86b00", tsize=13)
 text(57, 68, "4-6 are common (-V): leave 4 empty, next to the mains barrier. 7-9 are common (+V)", 12, "#555555", own=(7, 62, 107, 108))
 TERM = {1: ("L", BROWN), 2: ("N", NEUT), 3: ("FG", GREEN), 4: ("-V", BLACK), 5: ("-V", BLACK), 6: ("-V", BLACK),
         7: ("+V", RED), 8: ("+V", RED), 9: ("+V", RED)}
@@ -151,7 +151,7 @@ wire([(88, 172), (88, 147), (tx[3], 147), (tx[3], 110)], GREEN)
 text(16.5, 162.4, "W01a link:\nyou fit it", 11.5, BROWN, "bold")
 ax.add_patch(FancyBboxPatch((12.6, 121), 16.8, 24, boxstyle="round,pad=0,rounding_size=1.2", fc="#e9e4f5", ec="#6b4fa0", lw=2, ls=(0, (4, 2)), zorder=1.8))
 text(39, 140, "W01b  L  black, 18 AWG\nW02   N  white, 18 AWG\nPE  green, 18 AWG", 13.5, ha="left")
-text(39, 126.5, "Dashed: L and N in one outer PVC or\nsilicone sleeve, 130 mm, into both covers.\nInsulated spade at inlet, fork at PSU", 12, "#6b4fa0", ha="left")
+text(39, 126.5, "Dashed: L and N in one outer PVC or\nsilicone sleeve, 150 mm, into both covers.\nInsulated spade at inlet, fork at PSU", 12, "#6b4fa0", ha="left")
 text(92, 164.5, "PE to PSU FG", 12, GREEN, "bold", ha="left", va="center")
 wire([(100, 196), (100, 203)], GREEN)
 box(62, 203, 45, 11, "12 jumpers, 22 bare-metal points\nM5x6 + serrated washer, < 0.1 ohm", fc="#effaf0", ec=GREEN, tsize=11.5)
@@ -311,7 +311,9 @@ def run_checks():
 
 
 problems = run_checks()
-fig.savefig(HERE / "wiring_diagram.svg", facecolor="white")
+svg = HERE / "wiring_diagram.svg"
+fig.savefig(svg, facecolor="white", metadata={"Date": None})
+svg.write_text("\n".join(line.rstrip() for line in svg.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
 fig.savefig(HERE / "wiring_diagram.png", facecolor="white", dpi=DPI)
 size = plt.imread(HERE / "wiring_diagram.png").shape
 print(f"[{'FAIL' if bad else 'PASS'}] GPIO map: {len(BOARD)} functions in printer.cfg match the board {bad or ''}")

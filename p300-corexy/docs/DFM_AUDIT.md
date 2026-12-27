@@ -1,5 +1,7 @@
 # P300 CoreXY: FDM printability and manufacturing audit
 
+> Historical audit. See the [current build review](BUILD_REVIEW.md) and [current per-part results](dfm_metrics.json) for the revised geometry.
+
 Scope: the 45 STLs in `cad/exports/stl` (64 printed pieces) and every cut or machined part. Date: 2026-12-25.
 Checker: [`dfm_check.py`](dfm_check.py). Raw numbers: [`dfm_metrics.json`](dfm_metrics.json).
 
