@@ -87,7 +87,7 @@ All 12 built-in self-tests pass, all 45 meshes are single watertight bodies, and
 | `front_bezel_accent` | diagonal | 822 (100%) | 0 | none | ≥ 1.6 | **WARN** |
 | `front_idler_mount_left` | square | 1818 (56%) | 167 / 52 @ 4 | bridge 9.3 mm @ Z 4 | ≥ 1.6 | **FAIL** |
 | `front_idler_mount_right` | square | 1818 (56%) | 167 / 52 @ 4 | bridge 9.3 mm @ Z 4 | ≥ 1.6 | **FAIL** |
-| `front_logo_badge` | square | 418 (51%) | 0 | none | ≥ 1.6 | **PASS** |
+| `front_logo_badge` | square | 464 (53%) | 0 | none | ≥ 1.6 | **PASS** |
 | `front_tensioner_block` | square | 643 (52%) | 126 / 48 @ 18 | cantilever 1.7 mm, 7 mm² @ Z 2; bridge 8.7 mm @ Z 18 | 0.9 | **FAIL** |
 | `front_tensioner_block_right` | square | 643 (52%) | 126 / 48 @ 18 | cantilever 1.7 mm, 7 mm² @ Z 2; bridge 8.7 mm @ Z 18 | 0.9 | **FAIL** |
 | `front_top_bezel` | diagonal | 8646 (52%) | 1241 / 909 @ 1.4 | bridge 2.7 mm @ Z 1.4 | ≥ 1.6 | **WARN** |

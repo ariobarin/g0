@@ -1,6 +1,6 @@
 # P300_CoreXY_Full_Assembly: assembly tree
 
-`P300_CoreXY_Full_Assembly.step`: 35 subassemblies, 517 parts, 517 solids, 7852.3 cm³.
+`P300_CoreXY_Full_Assembly.step`: 35 subassemblies, 517 parts, 517 solids, 7851.6 cm³.
 
 ```text
 P300_CoreXY_Full_Assembly

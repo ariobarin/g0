@@ -1,0 +1,76 @@
+item,qty,how
+FRM-01,4,"112 cm, cut as 20x40 mm, 6 mm slot, natural anodised: 2 x 305, 1 x 310, 1 x 200 mm"
+FRM-02,1,pieces
+FRM-03,5,pieces
+FRM-03-TNUT,10,2 T-nuts in each bracket set
+MOT-01,3,"80 cm, cut as 2 x 250 mm, 1 x 300 mm"
+MOT-02,4,pieces
+MOT-03,2,"2 m, pieces of 688 mm with the clamped ends"
+MOT-04,2,pieces
+MOT-05,2,pieces
+MOT-06,1,"25 cm, one screw of 250 mm"
+MOT-07,1,pieces
+MOT-08,1,pieces
+MOT-09,1,pieces
+MOT-10,12,"3 bought, 4 CAD bodies each: stator, two bells, shaft"
+TH-01,4,"1 bought, 4 CAD bodies each: nozzle, heater, heatbreak, heatsink"
+TH-02,10,"1 bought, 10 CAD bodies each: housing, cover, motor, pinion, three gears, two shafts, knob"
+TH-03,1,pieces
+TH-07,1,pieces
+TH-04,1,pieces
+TH-05,1,pieces
+TH-06,1,pieces
+BED-01,1,pieces
+BED-02,1,pieces
+BED-03,1,pieces
+ELE-01,4,"1 bought, 4 CAD bodies each: board, heatsinks, connectors, USB"
+ELE-02,3,"1 bought, 3 CAD bodies each: case, terminal block, terminal screws"
+ELE-03,4,"1 bought, 4 CAD bodies each: body, pins, rocker, blades"
+ELE-04,1,pieces
+ELE-05,1,pieces
+ELE-06,1,pieces
+ELE-07,10,1 pack(s) of 10
+ELE-08,1,pieces
+ELE-09,1,pieces
+ELE-10,1,pieces
+ELE-11,10,1 pack(s) of 10
+ELE-12,10,1 pack(s) of 10
+FAS-01,50,5 pack(s) of 10
+FAS-02,20,2 pack(s) of 10
+FAS-03,60,3 pack(s) of 20
+FAS-04,20,1 pack(s) of 20
+FAS-05,20,1 pack(s) of 20
+FAS-06,10,1 pack(s) of 10
+FAS-07,20,1 pack(s) of 20
+FAS-08,20,1 pack(s) of 20
+FAS-09,50,1 pack(s) of 50
+FAS-11,60,3 pack(s) of 20
+FAS-12,20,1 pack(s) of 20
+FAS-13,20,1 pack(s) of 20
+FAS-14,20,1 pack(s) of 20
+FAS-15,20,1 pack(s) of 20
+FAS-16,20,1 pack(s) of 20
+FAS-17,20,1 pack(s) of 20
+FAS-18,25,1 pack(s) of 25
+FAS-19,50,1 pack(s) of 50
+CON-01,1,pieces
+CON-02,1,pieces
+CON-03,1,pieces
+PRINT-motor_mount,2,"printed, PETG"
+PRINT-belt_end_cap,2,"printed, PETG"
+PRINT-z_motor_mount,1,"printed, PETG"
+PRINT-z_top_cap,1,"printed, PETG"
+PRINT-z_bracket,1,"printed, ASA"
+PRINT-toolhead_plate,1,"printed, ASA"
+PRINT-hotend_clamp,1,"printed, ASA"
+PRINT-part_duct,1,"printed, ASA"
+PRINT-y_belt_spacer,1,"printed, ASA"
+PRINT-psu_cradle,2,"printed, PETG"
+PRINT-mains_cover,1,"printed, PETG V-0"
+PRINT-mcu_tray,1,"printed, PETG"
+PRINT-mcu_lid,1,"printed, PETG"
+PRINT-spool_arm,1,"printed, PETG"
+PRINT-foot,5,"printed, TPU 95A"
+PRINT-cable_clip,8,"printed, PETG"
+OWNER-SPOOL,2,Bambu 1 kg spool: reel and filament wind
+OWNER-MAGNET-6x3,4,"optional cowl magnets, ECO-7: not on BOM.csv, J27 holds the cowl without them"

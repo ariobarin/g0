@@ -1,0 +1,628 @@
+# G0-180 (P180 Mini), Rev 1.1: 367 parts, 389 solids, 16 printed designs.
+#
+#   mechkit gate .                                    all gates on the real assembly
+#   mechkit gate --only contract,lint,bom,dfm .       without clashes, build order and STEP
+#   python mechkit_adapter.py --write                 after a change of BOM or CAD
+#
+# The geometry is cad/assembly.py. mechkit_adapter.py compares every number repeated here with the project files and fails
+# the gate if one differs. What we buy is in specs.json; "measure-before-print" there means nobody has a drawing of it.
+
+[project]
+name = "G0-180"
+
+[params]                                                        # from cad/params.py unless noted
+x_travel_half_mm = 102.3
+y_travel_half_mm = { value = 102.3, tol_mm = 0.4, note = "half of rail 250 +/-0.5 minus carriage 45.4 +/-0.3 (ISO 2768-m): reject a cut outside this" }
+z_stop_mm = 181.3                                               # nozzle height where the upper carriage meets z_top_cap
+z_rail_below_tower_top_mm = { value = 5.6, tol_mm = 0.3, note = "set with a caliper, manual step 3; +/-0.3 is an allowance" }
+z_stop_lip_below_tower_top_mm = { value = 6.6, tol_mm = 0.2, note = "printed z_top_cap" }
+belt_lug_half_mm = { value = 15.0, tol_mm = 0.2, note = "printed" }
+idler_axis_mm = { value = 138.0, tol_mm = 1.0, note = "belt_end_cap can slide 1.0 mm inward before it meets the 2040" }
+rail_to_drive_mm = { value = 23.0, tol_mm = 0.2, note = "rail slot to pulley axis, printed motor_mount" }
+blade_room_mm = { value = 24.05, tol_mm = 0.4, note = "blade tips to mains wall: printed cover +/-0.2, inlet depth +/-0.2" }
+wire_straight_mm = 1.0                                          # wire leaves the receptacle straight for 1 mm, cad/verify_p180.py
+wire_bend_min_mm = 7.0                                          # centre line; inner radius 2 x wire diameter, the limit of cad/verify_p180.py
+m5_bore_mm = 9.6                                                # printed bore for an M5 head
+m3_bore_mm = 6.4                                                # printed bore for an M3 head
+insert_hole_mm = 7.5                                            # printed hole for a 4 mm heat-set insert
+probe_insert_hole_mm = 5.2                                      # cad/toolhead.py, shorter: the probe wall is thin
+bed_cold_a = 3.6923                                             # 24 V / 6.5 ohm
+hotend_a = 2.5                                                  # 60 W
+motor_drive_a = 0.5333                                          # four motors at 0.8 A, copper loss in both phases
+fans_a = 0.35                                                   # 2 x 4010, 1 x 5015
+probe_a = 0.02                                                  # WIRE_SCHEDULE.csv W19
+full_load_a = 6.9833                                            # LOAD_W / 24 V: bed, hotend, motors, fans
+
+[assembly]
+module = "mechkit_adapter.py"
+groups = "groups"
+mates = "mates"
+steps = "steps"
+
+[bom]
+file = "mechkit_bom.csv"                                        # bom/BOM.csv in pieces: packs opened, cuts counted
+non_cad = [
+    "MOT-07",                                                   # cut fee
+    "ELE-04", "ELE-05",                                         # mains cord; fuse inside the inlet
+    "ELE-07", "ELE-09", "ELE-10", "ELE-11",                     # butt connectors, 18 AWG wire, JST-XH, fork terminals
+    "CON-01", "CON-02", "CON-03",                               # ferrules, filament, tape and grease
+]
+
+[dfm]
+stl = "cad/exports/stl"
+load_reviews = "mechkit_load_reviews.json"                      # load cases of cad/verify_p180.py, tied to each STL by volume, area and size
+
+[dfm.profile]
+base = "generic_256_keepout"
+name = "Bambu P1S"
+
+[clashes]
+builder = "build_pose"                                          # 365 rigid parts; PTFE tube and harness are drawn for one pose only
+placer = "place"
+intended = []                                                   # no overlap is allowed anywhere
+pose = [
+    { tag = "home_X0_Y0_Z0", args = { x = 0, y = 0, z = 0 } },
+    { tag = "centre_Z90", args = { x = 0, y = 0, z = 90 } },
+    { tag = "X_min_bed_front_Z0", args = { x = -102.3, y = -102.3, z = 0 } },
+    { tag = "X_max_bed_front_Z0", args = { x = 102.3, y = -102.3, z = 0 } },
+    { tag = "X_min_bed_rear_Z0", args = { x = -102.3, y = 102.3, z = 0 } },
+    { tag = "X_max_bed_rear_Z0", args = { x = 102.3, y = 102.3, z = 0 } },
+    { tag = "X_min_bed_front_Ztop", args = { x = -102.3, y = -102.3, z = 181.3 } },
+    { tag = "X_max_bed_front_Ztop", args = { x = 102.3, y = -102.3, z = 181.3 } },
+    { tag = "X_min_bed_rear_Ztop", args = { x = -102.3, y = 102.3, z = 181.3 } },
+    { tag = "X_max_bed_rear_Ztop", args = { x = 102.3, y = 102.3, z = 181.3 } },
+    { tag = "print_corner_Z20", args = { x = 90, y = -90, z = 20 } },
+    { tag = "print_corner_Z140", args = { x = -90, y = 90, z = 140 } },
+    # Wrong on purpose: the nozzle 3 mm inside the bed. If this comes back clean, the check is blind and the gate fails.
+    { tag = "CONTROL_nozzle_3mm_into_bed", args = { x = 0, y = 0, z = -3 }, expect_clash = true },
+]
+
+# --- Fasteners -----------------------------------------------------------------------------------------------------------
+# All 29 joints of bom/component_specs.json. min_engage_mm is the project's own limit per thread. Blind holes keep mechkit's
+# default of 0.5 mm to the bottom. hole_mm = inf: the screw passes through a lock nut.
+
+[[fastener]]
+id = "J01"
+note = "Tower back plate to tower and spine, 8 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J02"
+note = "motor_mount x2 to 2040, 8 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J03"
+note = "belt_end_cap x2 to 2040, 4 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J04"
+note = "z_motor_mount to tower and spine, 4 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+head_d_mm = "screw_heads.m5_d_mm"
+corridor_d_mm = "params.m5_bore_mm"
+
+[[fastener]]
+id = "J05"
+note = "psu_cradle x2 to Y beam, 4 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+head_d_mm = "screw_heads.m5_d_mm"
+corridor_d_mm = "params.m5_bore_mm"
+
+[[fastener]]
+id = "J06"
+note = "mcu_tray to Y beam, 2 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J07"
+note = "spool_arm to spine, 4 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J08"
+note = "z_bracket to arm, 4 x M5x12"
+screw_mm = "screw_m5x12.length_mm"
+clamped_mm = 8.5
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J09"
+note = "foot x3 to 2040, 3 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+head_d_mm = "screw_heads.m5_d_mm"
+corridor_d_mm = "params.m5_bore_mm"
+
+[[fastener]]
+id = "J10"
+note = "foot x2 to psu_cradle, 2 x M5x20"
+screw_mm = "screw_m5x20.length_mm"
+clamped_mm = 9.0
+hole_mm = inf
+min_engage_mm = 5.5
+head_d_mm = "screw_heads.m5_d_mm"
+corridor_d_mm = "params.m5_bore_mm"
+
+[[fastener]]
+id = "J11"
+note = "Idler axle in belt_end_cap (bosses, no washers), 2 x M5x30"
+screw_mm = "screw_m5x30.length_mm"
+clamped_mm = 18.5
+hole_mm = inf
+min_engage_mm = 5.5
+
+[[fastener]]
+id = "J12"
+note = "Earth bond: ring and lock washer on bare metal, 5 x M5x6"
+screw_mm = "screw_m5x6.length_mm"
+clamped_mm = 2.1
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J13"
+note = "MGN12 rails to 2040, every second hole, 16 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 3.5
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J14"
+note = "Z carriages to z_bracket, 8 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 5.0
+hole_mm = "rail_mgn12h.thread_depth_mm"
+min_engage_mm = 2.5
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J15"
+note = "X carriage to toolhead_plate, 4 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 5.0
+hole_mm = "rail_mgn12h.thread_depth_mm"
+min_engage_mm = 2.5
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J16"
+note = "Y tray and y_belt_spacer to Y carriage, M3 washer under the head, 4 x M3x12"
+screw_mm = "screw_m3x12.length_mm"
+clamped_mm = 9.0
+washer_mm = "washer_m3.thickness_mm"
+hole_mm = "rail_mgn12h.thread_depth_mm"
+min_engage_mm = 2.5
+
+[[fastener]]
+id = "J17"
+note = "NEMA17 x3 to mounts, 12 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "nema17_34.thread_depth_mm"
+min_engage_mm = 3.0
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J18"
+note = "Z nut to z_bracket (floating holes), 4 x M3x16"
+screw_mm = "screw_m3x16.length_mm"
+clamped_mm = 9.5
+hole_mm = inf
+min_engage_mm = 4.5
+
+[[fastener]]
+id = "J19"
+note = "Bed to tray, two M3 nuts as spacer, 4 x M3x20csk"
+screw_mm = "screw_m3x20csk.length_mm"
+clamped_mm = 13.8
+hole_mm = inf
+min_engage_mm = 4.5
+
+[[fastener]]
+id = "J20"
+note = "hotend_clamp to toolhead_plate, 2 x M3x20"
+screw_mm = "screw_m3x20.length_mm"
+clamped_mm = 14.0
+hole_mm = inf
+min_engage_mm = 4.5
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J21"
+note = "Extruder to toolhead_plate deck, 2 x M3x12"
+screw_mm = "screw_m3x12.length_mm"
+clamped_mm = 6.5
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+
+[[fastener]]
+id = "J22_hotend_fan"
+note = "4010 hotend fan, 2 x M3x16"
+screw_mm = "screw_m3x16.length_mm"
+clamped_mm = 10.0
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+
+[[fastener]]
+id = "J22_mcu_fan"
+note = "4010 driver fan; its insert hole opens into the box, 2 x M3x16"
+screw_mm = "screw_m3x16.length_mm"
+clamped_mm = 10.0
+hole_mm = inf
+min_engage_mm = 4.0
+
+[[fastener]]
+id = "J23"
+note = "5015 blower, 2 x M3x20"
+screw_mm = "screw_m3x20.length_mm"
+clamped_mm = 15.0
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+
+[[fastener]]
+id = "J24"
+note = "Probe through its own two holes; 3 of 4 mm of insert, accepted by the project for a 30 g probe, 2 x M3x20"
+screw_mm = "screw_m3x20.length_mm"
+clamped_mm = 17.0
+hole_mm = "params.probe_insert_hole_mm"
+min_engage_mm = 3.0
+
+[[fastener]]
+id = "J25"
+note = "mcu_lid to mcu_tray, 2 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 3.0
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J26"
+note = "mains_cover to psu_cradle, 2 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 3.0
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+head_d_mm = "screw_heads.m3_d_mm"
+corridor_d_mm = "params.m3_bore_mm"
+
+[[fastener]]
+id = "J27"
+note = "part_duct to toolhead_plate, holds the cowl on its own, 1 x M3x8"
+screw_mm = "screw_m3x8.length_mm"
+clamped_mm = 3.0
+hole_mm = "params.insert_hole_mm"
+min_engage_mm = 4.0
+
+[[fastener]]
+id = "J28"
+note = "z_top_cap to tower, Z end stop, 3 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+head_d_mm = "screw_heads.m5_d_mm"
+corridor_d_mm = "params.m5_bore_mm"
+
+[[fastener]]
+id = "J29"
+note = "Corner brackets x5, in place of the 10 mm screws of the kit, 10 x M5x8"
+screw_mm = "screw_m5x8.length_mm"
+clamped_mm = 4.0
+hole_mm = "extrusion_2040.slot_depth_mm"
+min_engage_mm = 3.0
+
+# --- Tolerance stacks ----------------------------------------------------------------------------------------------------
+# Screw, stack, arm and nut tolerances are those of analysis/drives_thermal_tolerance.py. The others are ISO 2768-m or an allowance
+# for a printed or bought part, and act as acceptance limits. No part has been measured.
+
+[[tolerance]]
+id = "thread_slot_M5x8"
+note = "screw end in the 6.0 mm slot, at least 3.0 mm in the T-nut: feet, brackets, motor mounts and 7 more joints"
+target_mm = [3.0, 6.0]
+contributors = [
+    { name = "screw length", spec = "screw_m5x8.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 4.0, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "thread_slot_M5x12"
+note = "arm to z_bracket"
+target_mm = [3.0, 6.0]
+contributors = [
+    { name = "screw length", spec = "screw_m5x12.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 8.5, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "thread_slot_M5x6"
+note = "earth bonds: ring and split washer"
+target_mm = [3.0, 6.0]
+contributors = [
+    { name = "screw length", spec = "screw_m5x6.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 2.1, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "thread_slot_M3x8"
+note = "rail screws"
+target_mm = [3.0, 6.0]
+contributors = [
+    { name = "screw length", spec = "screw_m3x8.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 3.5, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "thread_carriage_M3x8"
+note = "X and Z carriages: 3.5 mm thread, at least 2.5 mm of it used"
+target_mm = [2.5, 3.5]
+contributors = [
+    { name = "screw length", spec = "screw_m3x8.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 5.0, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "thread_nema17_M3x8"
+note = "motor screws in a 4.5 mm thread"
+target_mm = [3.0, 4.5]
+contributors = [
+    { name = "screw length", spec = "screw_m3x8.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 4.0, tol_mm = 0.15, sign = -1 },
+]
+
+[[tolerance]]
+id = "J16_bottom"
+note = "Y carriage: the screw must not reach the end of the 3.5 mm thread, washer fitted"
+target_mm = [0.0, 3.5]
+contributors = [
+    { name = "screw length", spec = "screw_m3x12.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 9.0, tol_mm = 0.15, sign = -1 },
+    { name = "spacer and tray, second face", nominal_mm = 0.0, tol_mm = 0.15, sign = -1 },
+    { name = "washer", spec = "washer_m3.thickness_mm", sign = -1 },
+]
+
+[[tolerance]]
+id = "J16_protrusion"
+note = "Y carriage: the manual lets the builder pass 2.0 to 3.0 mm, measured in step 0"
+target_mm = [2.0, 3.0]
+mode = "rss"
+contributors = [
+    { name = "screw length", spec = "screw_m3x12.length_mm", sign = 1 },
+    { name = "clamped stack", nominal_mm = 9.0, tol_mm = 0.15, sign = -1 },
+    { name = "spacer and tray, second face", nominal_mm = 0.0, tol_mm = 0.15, sign = -1 },
+    { name = "washer", spec = "washer_m3.thickness_mm", sign = -1 },
+]
+
+[[tolerance]]
+id = "z_screw_to_rail"
+note = "lead screw axis against the Z rail; the nut floats 0.7 mm in the 4.4 mm holes of z_bracket"
+target_mm = [-0.7, 0.7]
+contributors = [
+    { name = "motor in its mount", nominal_mm = 0.0, tol_mm = 0.2, sign = 1 },
+    { name = "motor pilot", nominal_mm = 0.0, tol_mm = 0.05, sign = 1 },
+    { name = "coupler runout", nominal_mm = 0.0, tol_mm = 0.1, sign = 1 },
+    { name = "z_bracket holes", nominal_mm = 0.0, tol_mm = 0.2, sign = 1 },
+    { name = "rail on the tower", nominal_mm = 0.0, tol_mm = 0.15, sign = 1 },
+]
+
+[[tolerance]]
+id = "z_rail_end"
+note = "rail left above the upper carriage when it meets z_top_cap: it must never run off"
+target_mm = [0.0, 2.0]
+contributors = [
+    { name = "stop lip below the tower top", spec = "params.z_stop_lip_below_tower_top_mm", sign = 1 },
+    { name = "rail end below the tower top", spec = "params.z_rail_below_tower_top_mm", sign = -1 },
+]
+
+[[tolerance]]
+id = "arm_level_worst"
+note = "height error of the nozzle over 180 mm of X, before the mesh"
+target_mm = [-1.0, 1.0]
+contributors = [
+    { name = "tower square, 0.10 per 100 mm", nominal_mm = 0.0, tol_mm = 0.18, sign = 1 },
+    { name = "tower end cut, 0.05 over 40 mm", nominal_mm = 0.0, tol_mm = 0.225, sign = 1 },
+    { name = "carriage pair, 0.02 over 70 mm", nominal_mm = 0.0, tol_mm = 0.0514, sign = 1 },
+    { name = "z_bracket faces, 0.05 over 95 mm", nominal_mm = 0.0, tol_mm = 0.0947, sign = 1 },
+    { name = "bed and tray flatness", nominal_mm = 0.0, tol_mm = 0.2, sign = 1 },
+]
+
+[[tolerance]]
+id = "arm_level_rss"
+note = "the same, 3 sigma"
+target_mm = [-0.5, 0.5]
+mode = "rss"
+contributors = [
+    { name = "tower square, 0.10 per 100 mm", nominal_mm = 0.0, tol_mm = 0.18, sign = 1 },
+    { name = "tower end cut, 0.05 over 40 mm", nominal_mm = 0.0, tol_mm = 0.225, sign = 1 },
+    { name = "carriage pair, 0.02 over 70 mm", nominal_mm = 0.0, tol_mm = 0.0514, sign = 1 },
+    { name = "z_bracket faces, 0.05 over 95 mm", nominal_mm = 0.0, tol_mm = 0.0947, sign = 1 },
+    { name = "bed and tray flatness", nominal_mm = 0.0, tol_mm = 0.2, sign = 1 },
+]
+
+[[tolerance]]
+id = "xy_skew_rss"
+note = "X against Y over 180 mm before SET_SKEW, 3 sigma"
+target_mm = [-0.3, 0.3]
+mode = "rss"
+contributors = [
+    { name = "spine square to beam, 0.10 per 100 mm", nominal_mm = 0.0, tol_mm = 0.18, sign = 1 },
+    { name = "rail straight in its slot", nominal_mm = 0.0, tol_mm = 0.05, sign = 1 },
+    { name = "arm parallel to spine, 0.05 over 95 mm", nominal_mm = 0.0, tol_mm = 0.0947, sign = 1 },
+]
+
+[[tolerance]]
+id = "y_belt_lug_to_idler"
+note = "Y bed at its mechanical end: belt clamp of y_belt_spacer to the idler flange; params.py asks for 2 mm"
+target_mm = [2.0, 20.0]
+contributors = [
+    { name = "idler axis", spec = "params.idler_axis_mm", sign = 1 },
+    { name = "idler flange", spec = "idler_20t.flange_radius_mm", sign = -1 },
+    { name = "Y travel, half", spec = "params.y_travel_half_mm", sign = -1 },
+    { name = "belt lug, half", spec = "params.belt_lug_half_mm", sign = -1 },
+    { name = "rail placed flush with the beam end", nominal_mm = 0.0, tol_mm = 0.5, sign = -1 },
+]
+
+[[tolerance]]
+id = "x_belt_under_carriage"
+note = "upper X belt strand to the X carriage; params.py asks for 1 mm"
+target_mm = [1.0, 4.0]
+contributors = [
+    { name = "rail to pulley axis", spec = "params.rail_to_drive_mm", sign = 1 },
+    { name = "carriage, half width", spec = "rail_mgn12h.carriage_half_width_mm", sign = -1 },
+    { name = "pulley pitch radius", spec = "pulley_20t.pitch_radius_mm", sign = -1 },
+    { name = "belt back", spec = "belt_gt2.back_over_pitch_mm", sign = -1 },
+]
+
+[[tolerance]]
+id = "iec_receptacle_rss"
+note = "room left behind a receptacle on its blade with the wire bent as tight as allowed"
+target_mm = [0.0, 5.0]
+mode = "rss"
+contributors = [
+    { name = "blade tips to mains wall", spec = "params.blade_room_mm", sign = 1 },
+    { name = "blade length", spec = "iec_inlet.blade_length_mm", sign = 1 },
+    { name = "receptacle", spec = "mains_receptacle.length_mm", sign = -1 },
+    { name = "straight wire", spec = "params.wire_straight_mm", tol_mm = 0, sign = -1 },
+    { name = "bend, centre line", spec = "params.wire_bend_min_mm", tol_mm = 0, sign = -1 },
+    { name = "half a wire", nominal_mm = 1.4, tol_mm = 0.1, sign = -1 },
+]
+
+[[tolerance]]
+id = "iec_receptacle_worst"
+note = "the same, worst case. Open: the receptacles and factory leads are not published. At nominal sizes a receptacle of up to 21.6 mm fits"
+target_mm = [0.0, 5.0]
+severity = "P1"
+contributors = [
+    { name = "blade tips to mains wall", spec = "params.blade_room_mm", sign = 1 },
+    { name = "blade length", spec = "iec_inlet.blade_length_mm", sign = 1 },
+    { name = "receptacle", spec = "mains_receptacle.length_mm", sign = -1 },
+    { name = "straight wire", spec = "params.wire_straight_mm", tol_mm = 0, sign = -1 },
+    { name = "bend, centre line", spec = "params.wire_bend_min_mm", tol_mm = 0, sign = -1 },
+    { name = "half a wire", nominal_mm = 1.4, tol_mm = 0.1, sign = -1 },
+]
+
+# --- Wiring --------------------------------------------------------------------------------------------------------------
+# fuse_a is the device that really limits the current in that wire. On the 24 V side this is the overload cut-in of the PSU,
+# up to 12.32 A: the board has one 20 A input fuse and its outputs have none. bom/BOM.csv buys no 24 V fuse.
+
+[[wire]]
+id = "W01_W02_mains"
+note = "inlet to PSU through the T5A fuse"
+load_a = 3.2
+fuse_a = "mains_fuse.rated_a"
+wire_rated_a = "iec_inlet.rated_a"
+
+[[wire]]
+id = "W07_24v_feed"
+note = "2 x 18 AWG per pole. Rated as if one of the two had come loose"
+load_a = 7.0
+fuse_a = "psu_lrs_200_24.overload_max_a"
+wire_rated_a = "wire_18awg_pvc.rated_a"
+length_m = 0.9
+ohm_per_m = "wire_18awg_pvc.pair_ohm_per_m"
+max_vdrop_v = 0.72                                              # 3 % of 24 V
+
+[[wire]]
+id = "W14_hotend"
+note = "60 W heater, 22 AWG in the toolhead loop"
+load_a = "params.hotend_a"
+fuse_a = "psu_lrs_200_24.overload_max_a"
+wire_rated_a = "wire_22awg_silicone.rated_a"
+length_m = 1.3
+ohm_per_m = "wire_22awg_silicone.ohm_per_m"
+max_vdrop_v = 0.72
+
+[[wire]]
+id = "W16_W17_W18_W19_fans_probe"
+note = "largest of the four small 22 AWG loads; all hang on the same VCC"
+load_a = 0.15
+fuse_a = "psu_lrs_200_24.overload_max_a"
+wire_rated_a = "wire_22awg_silicone.rated_a"
+length_m = 1.3
+ohm_per_m = "wire_22awg_silicone.ohm_per_m"
+max_vdrop_v = 0.72
+
+[[rail]]
+id = "24V_continuous"
+note = "everything on at once. The board's own logic is not in the project's load list; it has 0.04 A of room"
+loads = [
+    { name = "bed", a = "bed.running_a" },
+    { name = "hotend", a = "params.hotend_a" },
+    { name = "four steppers", a = "params.motor_drive_a" },
+    { name = "fans", a = "params.fans_a" },
+    { name = "probe", a = "params.probe_a" },
+]
+supply_rated_a = "psu_lrs_200_24.rated_a"
+
+[[rail]]
+id = "24V_cold_start"
+note = "cold bed, a few minutes: against the full rating, not the continuous 80 %"
+loads = [
+    { name = "bed, cold", a = "params.bed_cold_a" },
+    { name = "hotend", a = "params.hotend_a" },
+    { name = "four steppers", a = "params.motor_drive_a" },
+    { name = "fans", a = "params.fans_a" },
+    { name = "probe", a = "params.probe_a" },
+]
+supply_rated_a = "psu_lrs_200_24.rated_a"
+derate = 1.0
+
+[[rail]]
+id = "W08_bed_cutoff"
+note = "Microtemp contacts, 5 A at 24 VDC. A thermal cut-off, not a fuse, so it is checked as a contact rating"
+loads = [{ name = "bed, cold", a = "params.bed_cold_a" }]
+supply_rated_a = "thermal_cutoff.dc_rating_a"
+
+[[rail]]
+id = "HB_output"
+loads = [{ name = "bed, cold", a = "params.bed_cold_a" }]
+supply_rated_a = "skr_pico.bed_output_max_a"
+
+[[rail]]
+id = "HE_output"
+note = "the published 70 W is the maximum of the output; the heater takes 86 % of it"
+loads = [{ name = "hotend", a = "params.hotend_a" }]
+supply_rated_a = "skr_pico.heater_output_max_a"
+derate = 1.0
+
+[release]
+not_verified = [
+    "Nothing has been built or measured. Dimensions marked measure-before-print are seller values or usual values",
+    "W08 bed lead: its gauge is not published, so no wire rule covers it. Nothing limits it below the 12.3 A of the PSU",
+    "Power of the SKR Pico itself: not published, so it is not in the 24 V rail",
+    "The spool hangs on its spindle with offset axes; mechkit has no mate type for that, so this one mate of cad/assembly.py is left out",
+    "GT2 belts, PTFE tube and toolhead harness: no insertion path; the tube and harness are in no clash pose",
+    "The four cowl magnets are in the CAD but not in bom/BOM.csv (optional, ECO-7)",
+]

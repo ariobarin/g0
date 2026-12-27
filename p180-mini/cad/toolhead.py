@@ -163,7 +163,7 @@ def part_duct() -> cq.Workplane:
         half = math.sqrt(max(18.4 ** 2 - (abs(k) * 7.4 + h) ** 2, 9))
         zc = fz + k * 7.4
         cut.append(PY([(fx - half, zc), (fx - half + h, zc + h), (fx + half, zc + h), (fx + half + .01, zc), (fx + half - h, zc - h), (fx - half, zc - h)], FY0 - 1, FY1 + 1))
-    txt = cq.Workplane(obj=cq.Workplane("XZ").text("P180", 7.6, -0.7, kind="bold", combine=False).val()).translate((32.2, FY0 - .01, 10.0))
+    txt = cq.Workplane(obj=cq.Workplane("XZ").text("G0-180", 7.6, -0.7, kind="bold", combine=False).val()).translate((28.5, FY0 - .01, 8.8))   # 1.2 mm clear of the lock screw hole and of the edge
     cut.append(txt)
     b = carve(b, *cut)
     return one_solid("part_duct", b)

@@ -10,6 +10,9 @@ import lint_hardware as H  # noqa: E402
 from lint.core import summary  # noqa: E402
 
 ev.utf8_stdout()
+if not (ev.ROOT / H.STEP).is_file():
+    print(H.NO_STEP)
+    sys.exit(2)
 lint, project = H.Lint(), H.Project(ev.ROOT)
 for r in H.RULES:
     lint.run(r, project)

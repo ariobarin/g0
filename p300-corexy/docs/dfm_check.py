@@ -558,7 +558,7 @@ LOAD_REVIEW: dict[str, dict] = {
         "reason": 'Prints top down since Rev 3.0: both belt pulls lie in the layer plane; the inboard ear carries the bending across layers. Print solid'},
     'front_idler_mount_right': {"sig": [47.68, 152.5, 96.0, 35.4, 34.0], "status": 'OK', "fea": 'idler_ear',
         "reason": 'Prints top down since Rev 3.0: both belt pulls lie in the layer plane; the inboard ear carries the bending across layers. Print solid'},
-    'front_logo_badge': {"sig": [0.67, 13.4, 52.0, 15.9, 1.6], "status": 'OK',
+    'front_logo_badge': {"sig": [0.74, 15.3, 60.0, 14.6, 1.6], "status": 'OK',
         "reason": 'cosmetic or unloaded'},
     'front_tensioner_block': {"sig": [10.36, 49.1, 39.0, 22.4, 29.5], "status": 'WARN', "fea": 'tensioner_block',
         "reason": 'M5 nut now bears on a 4 mm wall and the 90 N belt pull lies in the layer plane, but it is only strong enough printed SOLID and with the idler shaft clamped tight: creep factor 1.17 at 40 % infill and 0.77 with a loose shaft (needs 1.38)'},
@@ -619,7 +619,7 @@ LOAD_REVIEW: dict[str, dict] = {
         "cases": [
             {'name': 'pin load 40 N on the post', 'F': [40.0, 0.0, 0.0], 'P': [8.2, -7.5, 9.5], 'z': [3.8, 9.4], 'free': 'above', 'sustained': True},
         ]},
-    'toolhead_part_duct': {"sig": [8.27, 111.8, 63.9, 26.7, 48.0], "status": 'OK',
+    'toolhead_part_duct': {"sig": [7.61, 106.5, 63.9, 23.6, 48.0], "status": 'OK',
         "reason": 'cosmetic or unloaded'},
     'toolhead_tension_lever': {"sig": [2.84, 24.9, 34.2, 15.4, 12.7], "status": 'OK',
         "reason": 'Pinch force bends the lever along its layers; the idler pin pushes against solid material behind its bore. The ears beside the gear, 2.3 and 3.5 mm, are the weak side'},

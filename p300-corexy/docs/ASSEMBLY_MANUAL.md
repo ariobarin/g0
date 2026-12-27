@@ -179,7 +179,7 @@ The linter checked every exported file. **No part has an overhang that needs sup
 | `z_motor_mount` | Bridge, 14.0 mm | Same |
 | `bed_yoke_front`, `_mirrored`, `bed_yoke_rear` | Bridges, 12.5 mm at most | Same. Check that the bearing seat is clean |
 | `toolhead_extruder_body` | Bridges, 9.8 mm at most | Same. Clear the gear bays, the bearing seat and the narrow key channel |
-| `toolhead_part_duct` | Bridges, 6.3 mm, in the roof of both outlets | Full fan for these layers. Look into both mouths and clear any strings |
+| `toolhead_part_duct` | Bridges, 5.7 mm, in the roof of both outlets | Full fan for these layers. Look into both mouths and clear any strings |
 | `bed_relay_mount` | Bridge, 7.8 mm, over the nut pocket | None |
 | `front_idler_mount_*`, `ab_motor_mount_left`, `xy_joint_*`, `xy_joint_plate_*` | Bridges, 7.5 mm at most | None |
 | `front_tensioner_block*`, `toolhead_backplate`, `spool_holder_bambu`, `front_top_bezel` | Steep surfaces and bridges under 5 mm | A slightly rough underside is normal |
@@ -204,7 +204,7 @@ All 58 files are in [cad/exports/stl/](../cad/exports/stl). **They are already i
 | `foot_tpu.stl` | 4 | Ground face | 50×50×15 |
 | `front_top_bezel.stl` | 1 | Front face, diagonal | 299×56×16 |
 | `front_bezel_accent.stl` | 1 | Back face, diagonal, accent colour | 284×3×2 |
-| `front_logo_badge.stl` | 1 | Back face, accent colour | 52×16×2 |
+| `front_logo_badge.stl` | 1 | Back face, accent colour | 60×15×2 |
 | `crossmember_cleat_left.stl` | 1 | Base flange | 24×32×20 |
 | `crossmember_cleat_right.stl` | 1 | Base flange | 24×32×20 |
 | `electronics_tray.stl` | 1 | Top of deck | 212×145×20 |
@@ -262,7 +262,7 @@ All 58 files are in [cad/exports/stl/](../cad/exports/stl). **They are already i
 | `toolhead_extruder_body.stl` | 1 | Flat right side | 52×34×36 |
 | `toolhead_motor_plate.stl` | 1 | Motor face, post up | 43×51×11 |
 | `toolhead_tension_lever.stl` | 1 | Flat left side | 34×15×13 |
-| `toolhead_part_duct.stl` | 1 | Outlet end | 64×27×48 |
+| `toolhead_part_duct.stl` | 1 | Outlet end | 64×24×48 |
 | `toolhead_front_cowl.stl` | 1 | Front face | 64×90×33 |
 | `toolhead_cowl_inlay.stl` | 1 | Front face, accent colour | 53×6×1 |
 | `klicky_toolhead_mount.stl` | 1 | Underside | 33×21×4 |
@@ -402,7 +402,7 @@ The finished frame is **460 × 480 × 440 mm** (X × Y × Z).
    **Leave the rear-right foot off.** It covers a Z motor screw. Support that corner on a 15 mm block. You fit the foot in [Section 3](#z-motor-and-1310-mm-belt), after the Z belt is tensioned.
 2. Stop here until Section 7 is finished. The trim gets in the way of wiring.
 3. Snap a `corner_fascia` into the outer slots of each column, between the brackets. Glue in its `corner_fascia_accent`.
-4. Snap `front_top_bezel` onto the front top beam. Glue in `front_bezel_accent` and the P300 `front_logo_badge`.
+4. Snap `front_top_bezel` onto the front top beam. Glue in `front_bezel_accent` and the G0-300 `front_logo_badge`.
 
 **Check before Section 3:** diagonals within 0.5 mm, frame does not rock on three feet and the block, crossmember at Y = 85.
 
@@ -673,7 +673,7 @@ Glue in 12 magnets, 6×3 mm: three pairs for the cowl, three pairs for the Klick
 3. Fit the 3010 fan to the front with 2 × M2.5×16 self-tapping screws. It must blow **toward** the heatsink.
 4. Fit `toolhead_part_duct` with 2 × M3×8. A washer does not fit the recess.
 5. Seat the 5015 blower outlet in the duct. Fit **only the lower blower screw**, M3×20 with a washer, into the backplate. The upper screw goes into the extruder, which is not there yet.
-6. Check the heights. The nozzle tip is at **Z = 427**. The lowest point of the duct is at Z = 429, 2 mm higher. *(Note: in Rev 3.2 geometry, the horizontal duct outlets aim primarily at the silicone sock/nozzle zone; this works well for ASA/PETG, while steep PLA bridging benefits from angling the outlet lips slightly downward on a future reprint.)*
+6. Check the heights. The nozzle tip is at **Z = 427**. The lowest point of the duct is at Z = 429, 2 mm higher. Both outlets point down and inward. Their jets meet 1.9 mm below the nozzle tip and pass 2 mm under the silicone sock. Look up from below: the sock must not hang into the line from a mouth to the nozzle tip.
 
 ### HGX-Lite extruder
 
@@ -767,7 +767,7 @@ Keep the mains cord out of the wall until step 7.6.
 | **W01b, black** | Inlet, **switch tab 2** | PSU 1 (L) | 18 AWG |
 | W02, white | Inlet N | PSU 2 (N) | 18 AWG |
 | W03, green | Inlet PE | PE star point | 18 AWG |
-| W04, green | PE star point | PSU 3 (FG) | 18 AWG |
+| **W04, green, 310 mm** | PE star point | PSU 3 (FG), **through the rear slot of `psu_terminal_cover`** | 18 AWG |
 
 The inlet has **five tabs**: L, N and PE of the socket, and two of the rocker switch. The switch is a separate part inside. **Without W01a and W01b it switches nothing.** A wire from the L tab straight to the PSU makes the printer work, but it stays live with the switch off.
 
@@ -780,7 +780,7 @@ The inlet has **five tabs**: L, N and PE of the socket, and two of the rocker sw
 3. **Sleeve L and N.** Pull 130 mm of the empty outer jacket of ELE-09, or a solid PVC or silicone tube rated 300 V, over W01b and W02 together. Do this before you crimp the second ends. It covers the open 95 mm between the two covers and must end at least 10 mm inside each. Braided or split sleeve is not insulation. Fit a tight cable tie around the sleeve just inside each cover.
 4. Keep mains wires apart from all 24 V wiring. **Black in the mains harness is Live. Black in the 14 AWG silicone pair is 0 V.** Never mix the two wire types.
 5. Connect the 24 V wires W06 and W07 to the PSU as well, before you fit the cover. **Leave PSU screw 4 empty:** it is the one next to the mains barrier.
-6. Lay the wires in `psu_terminal_cover`: mains through the rear hole into the **upper** duct, 24 V through the **lower** duct to the front. Set it over the terminals. Its barrier must drop **between screw 3 (FG) and screw 4 (-V)** and touch no screw or fork. Fit 2 × **M3×10** from below, through the tray.
+6. Lay the wires in `psu_terminal_cover`: mains through the rear slot into the **upper** duct, 24 V through the **lower** duct to the front. The slot is 11.5 × 8.4 mm: the sleeve with L and N lies at its outer end, toward the left side of the printer, and the green earth wire **W04** beside it. Never lead W04 through the 24 V side. Leave its slack inside the cover, so that earth comes tight last. Set it over the terminals. Its barrier must drop **between screw 3 (FG) and screw 4 (-V)** and touch no screw or fork. Fit 2 × **M3×10** from below, through the tray.
 7. Lay the sleeve with L and N in the upper slot of `iec_inlet_cover` and PE in the lower slot. Close the cover on the inlet mount with 2 × **M3×10**. The heads sit 11 mm deep.
 8. **Prove the switch**, cord out of the wall: measure from the L pin of the inlet to the fork of W01b. Rocker on: below 1 Ω. Rocker off: open. If it stays closed, the switch is bypassed.
 9. Try to reach any mains terminal with a finger. **You must not be able to touch one.** Do not plug in the cord with either cover off.
@@ -791,7 +791,7 @@ Anodising and printed brackets both insulate. None of the 13 frame bars is earth
 
 The jumpers need **22 bare-metal points**, listed with coordinates as `EARTH_POINTS` in [frame.py](../cad/frame.py).
 
-1. Make the **PE star point** on the rear bottom beam: an M5×6 screw, a serrated washer and bare metal. Connect W03 first, then W04.
+1. Make the **PE star point** on the rear bottom beam: an M5×6 screw, a serrated washer and bare metal. Connect W03 first, then W04, which runs through the rear slot of `psu_terminal_cover` to PSU screw 3.
 2. Make **12 green 18 AWG jumpers**, 120 mm long, with an M5 ring at each end.
 3. Fit them on the inner faces of the bars, 40 to 50 mm from the corner:
 

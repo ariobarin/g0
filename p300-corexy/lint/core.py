@@ -193,6 +193,8 @@ class Project:
 
 
 STEP = "cad/exports/P300_CoreXY_Full_Assembly.step"
+RELEASE_URL = "https://github.com/ariobarin/g0/releases/tag/v1.0"
+NO_STEP = f"STEP file missing: run python cad/assembly.py or download from {RELEASE_URL}"
 
 
 def summary(checks: list[Check]) -> dict:

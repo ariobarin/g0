@@ -139,7 +139,7 @@ Lengths are cut lengths, computed by [harness.py](harness.py) from the CAD param
 | W01b | Mains L, switched (black) | IEC inlet, switch tab 2 (insulated spade) | PSU 1 (L) (fork) | 18 AWG, black | 350 mm | 6.8 A | 0.10 V | left end of the PSU. With W02 in one insulating sleeve, 130 mm long, both ends inside the covers |
 | W02 | Mains N (white) | IEC inlet, N tab (insulated spade) | PSU 2 (N) (fork) | 18 AWG, white | 320 mm | 6.8 A | 0.09 V | with W01b, in the same sleeve |
 | W03 | PE (green) | IEC inlet, PE tab (insulated spade) | PE star point (M5 ring) | 18 AWG, green | 140 mm | fault only | - | direct, longest slack of the three |
-| W04 | PE (green) | PE star point (M5 ring) | PSU 3 (FG) (fork) | 18 AWG, green | 280 mm | fault only | - | beside the sleeve of W01b and W02 |
+| W04 | PE (green) | PE star point (M5 ring) | PSU 3 (FG) (fork) | 18 AWG, green | 310 mm | fault only | - | beside the sleeve of W01b and W02, through the rear slot of psu_terminal_cover |
 | W05 | PE jumpers, 12 pcs | frame bar (M5 ring) | next bar (M5 ring) | 18 AWG, green | 120 mm | fault only | - | inner bar faces, 40-50 mm from the corner, bare metal, see section 5 |
 | W06 | 24 V to board | PSU 7 (+V, 7.5 A fuse), 5 (-V) (fork) | POWER: red to + (square pad at the board corner), black to - (round pad next to HB) (ferrule 2.5 mm2) | 2 x 14 AWG, red +24 V, black 0 V | 570 mm | 4.1 A | 0.04 V | base channel in front of the PSU, never beside mains |
 | W07 | 24 V to bed module | PSU 9 (+V, 15 A fuse), 6 (-V) (fork) | relay 30 (+V), MOSFET V- (-V) (splice (+V), ferrule 2.5 mm2 (-V)) | 2 x 14 AWG, red +24 V, black 0 V | 570 mm | 9.2 A | 0.09 V | with W06, both cut to the longer run |

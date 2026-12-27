@@ -1,0 +1,352 @@
+{
+ "screw_m5x6": {
+  "mpn": "ISO 4762 M5x6",
+  "length_mm": {
+   "value": 6.0,
+   "tol_mm": 0.24,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m5x8": {
+  "mpn": "ISO 4762 M5x8",
+  "length_mm": {
+   "value": 8.0,
+   "tol_mm": 0.29,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m5x12": {
+  "mpn": "ISO 4762 M5x12",
+  "length_mm": {
+   "value": 12.0,
+   "tol_mm": 0.35,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m5x20": {
+  "mpn": "ISO 4762 M5x20",
+  "length_mm": {
+   "value": 20.0,
+   "tol_mm": 0.42,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m5x30": {
+  "mpn": "ISO 4762 M5x30",
+  "length_mm": {
+   "value": 30.0,
+   "tol_mm": 0.42,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m3x8": {
+  "mpn": "ISO 4762 M3x8",
+  "length_mm": {
+   "value": 8.0,
+   "tol_mm": 0.29,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m3x12": {
+  "mpn": "ISO 4762 M3x12",
+  "length_mm": {
+   "value": 12.0,
+   "tol_mm": 0.35,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m3x16": {
+  "mpn": "ISO 4762 M3x16",
+  "length_mm": {
+   "value": 16.0,
+   "tol_mm": 0.35,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m3x20": {
+  "mpn": "ISO 4762 M3x20",
+  "length_mm": {
+   "value": 20.0,
+   "tol_mm": 0.42,
+   "source": "ISO 4762, length tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_m3x20csk": {
+  "mpn": "ISO 10642 M3x20",
+  "length_mm": {
+   "value": 20.0,
+   "tol_mm": 0.42,
+   "source": "ISO 10642, length over the head, tolerance js15",
+   "status": "datasheet"
+  }
+ },
+ "screw_heads": {
+  "description": "ISO 4762 socket heads",
+  "m5_d_mm": {
+   "value": 8.5,
+   "source": "ISO 4762, M5 plain head, maximum",
+   "status": "datasheet"
+  },
+  "m3_d_mm": {
+   "value": 5.5,
+   "source": "ISO 4762, M3 plain head, maximum",
+   "status": "datasheet"
+  }
+ },
+ "washer_m3": {
+  "mpn": "FAS-19",
+  "thickness_mm": {
+   "value": 0.5,
+   "tol_mm": 0.05,
+   "source": "DIYCNCMart listing 3.2 x 7 x 0.5 mm",
+   "status": "measure-before-print",
+   "note": "Four go under the J16 heads"
+  }
+ },
+ "extrusion_2040": {
+  "mpn": "FRM-01",
+  "slot_depth_mm": {
+   "value": 6.0,
+   "source": "usual value of an EU 2040 with 6 mm slot; the seller gives no drawing",
+   "status": "measure-before-print",
+   "note": "Every M5x8 and M3x8 in a slot needs it. Measure from the outer face to the slot floor"
+  }
+ },
+ "rail_mgn12h": {
+  "mpn": "MOT-01 / MOT-02, Hiwin-compatible clone",
+  "thread_depth_mm": {
+   "value": 3.5,
+   "source": "Hiwin MGN12H datasheet; the bought carriages are clones",
+   "status": "measure-before-print",
+   "note": "J14, J15 and J16 have 0.5 to 1.0 mm to the bottom. Turn a screw in by hand and measure how far it goes"
+  },
+  "carriage_half_width_mm": {
+   "value": 13.5,
+   "tol_mm": 0.1,
+   "source": "Hiwin MGN12H datasheet (27.0 mm wide); clone",
+   "status": "measure-before-print"
+  }
+ },
+ "nema17_34": {
+  "mpn": "MOT-10",
+  "thread_depth_mm": {
+   "value": 4.5,
+   "source": "usual value; the DIYCNCMart listing gives none",
+   "status": "measure-before-print",
+   "note": "J17 goes 4.0 mm deep. Turn an M3 screw in by hand before the motors are mounted"
+  }
+ },
+ "leadscrew_tr8x2": {
+  "mpn": "MOT-06 / MOT-08",
+  "lead_mm": {
+   "value": 2.0,
+   "source": "DIYCNCMart listing \"T8, 2 mm lead\"",
+   "status": "measure-before-print",
+   "note": "Turn the nut 10 times: it must move 20 mm. 80 mm means the common TR8x8, and with that the arm drops when the power goes off"
+  }
+ },
+ "extruder_hgx_lite": {
+  "mpn": "TH-02, clone",
+  "mount_hole_x_mm": {
+   "value": 17.0,
+   "source": "ASSUMED in cad/toolhead.py EXTR_XY: the seller does not publish the hole pattern",
+   "status": "measure-before-print",
+   "note": "Half the distance between the two mounting holes. Measure it, set EXTR_XY and export toolhead_plate again BEFORE printing it"
+  },
+  "mount_hole_y_mm": {
+   "value": 8.5,
+   "source": "ASSUMED in cad/toolhead.py EXTR_XY: the seller does not publish the hole pattern",
+   "status": "measure-before-print",
+   "note": "Mounting holes behind the filament path. Measure it before printing toolhead_plate"
+  },
+  "motor_length_mm": {
+   "value": 23.0,
+   "source": "usual NEMA 14 round value, not on the listing",
+   "status": "measure-before-print",
+   "note": "Decides the gap between extruder motor and arm"
+  }
+ },
+ "idler_20t": {
+  "mpn": "MOT-05",
+  "flange_radius_mm": {
+   "value": 9.0,
+   "tol_mm": 0.1,
+   "source": "usual value for an 18 mm flange; listing without drawing",
+   "status": "measure-before-print"
+  }
+ },
+ "pulley_20t": {
+  "mpn": "MOT-04",
+  "pitch_radius_mm": {
+   "value": 6.366,
+   "tol_mm": 0.05,
+   "source": "GT2: 20 teeth x 2 mm / (2 pi)",
+   "status": "datasheet"
+  }
+ },
+ "belt_gt2": {
+  "mpn": "MOT-03",
+  "back_over_pitch_mm": {
+   "value": 1.0,
+   "tol_mm": 0.1,
+   "source": "usual value for 6 mm GT2, rounded up",
+   "status": "measure-before-print"
+  }
+ },
+ "probe_tlq5": {
+  "mpn": "TH-05, TL-Q5MC2 compatible",
+  "length_mm": {
+   "value": 32.0,
+   "source": "listing, longest of the quoted 28 to 32 mm",
+   "status": "measure-before-print",
+   "note": "The gap to the nozzle tip depends on it. Measure the body before printing toolhead_plate"
+  }
+ },
+ "y_tray": {
+  "mpn": "BED-02, Series B",
+  "hole_half_mm": {
+   "value": 85.0,
+   "source": "listing drawing of the Series A 235 tray, assumed for Series B",
+   "status": "measure-before-print",
+   "note": "Must match the 170 mm square of the bed. Confirm with the seller before ordering"
+  }
+ },
+ "bed": {
+  "mpn": "BED-01",
+  "running_a": {
+   "value": 3.6,
+   "source": "Prusa MINI heated bed, 24 V",
+   "status": "datasheet"
+  },
+  "thickness_mm": {
+   "value": 5.0,
+   "source": "usual value, not on the listing",
+   "status": "measure-before-print",
+   "note": "Moves Z0 of the nozzle"
+  },
+  "lead_gauge": {
+   "value": "not published",
+   "source": "TriangleLab listing",
+   "status": "measure-before-print",
+   "note": "No ampacity is claimed for this lead, so it has no [[wire]] rule. Read the gauge on the wire. Nothing limits it below the 12.3 A of the PSU"
+  }
+ },
+ "psu_lrs_200_24": {
+  "mpn": "Mean Well LRS-200-24",
+  "rated_a": {
+   "value": 8.8,
+   "source": "LRS-200 datasheet 2025-09-12",
+   "status": "datasheet"
+  },
+  "overload_max_a": {
+   "value": 12.32,
+   "source": "LRS-200 datasheet 2025-09-12: overload protection at 110 to 140 % of rated output, 1.40 x 8.8 A",
+   "status": "datasheet",
+   "note": "The only overcurrent limit below 20 A in the 24 V circuits"
+  }
+ },
+ "skr_pico": {
+  "mpn": "BIGTREETECH SKR Pico V1.0",
+  "input_fuse_a": {
+   "value": 20.0,
+   "source": "github.com/bigtreetech/SKR-Pico, Hardware/BTT SKR Pico V1.0-SCH.pdf: F2, 20 A, between P25 and VCC",
+   "status": "datasheet",
+   "note": "One fuse for the whole board. HB, HE and FAN1 to FAN3 hang on VCC with no fuse of their own"
+  },
+  "bed_output_max_a": {
+   "value": 10.0,
+   "source": "BIQU support FAQ: heat bed 240 W at 24 V",
+   "status": "datasheet"
+  },
+  "heater_output_max_a": {
+   "value": 2.9167,
+   "source": "BIQU support FAQ: heat rod 70 W at 24 V",
+   "status": "datasheet"
+  }
+ },
+ "thermal_cutoff": {
+  "mpn": "Microtemp G4A01117C",
+  "dc_rating_a": {
+   "value": 5.0,
+   "source": "Microtemp G4 datasheet: 5 A at 24 VDC, resistive",
+   "status": "datasheet",
+   "note": "Opens on temperature (112 to 117 C). It does not open on overcurrent, so it is no fuse in any [[wire]] rule"
+  }
+ },
+ "mains_fuse": {
+  "mpn": "Littelfuse 0218005.MXP",
+  "rated_a": {
+   "value": 5.0,
+   "source": "Littelfuse 218 series: T5A, 250 V",
+   "status": "datasheet"
+  }
+ },
+ "iec_inlet": {
+  "mpn": "ELE-03, unbranded, pre-wired",
+  "rated_a": {
+   "value": 10.0,
+   "source": "DIYCNCMart listing: 10 A 250 V. No approval mark is stated",
+   "status": "measure-before-print",
+   "note": "Look for an approval mark and the gauge printed on the factory leads"
+  },
+  "blade_length_mm": {
+   "value": 7.0,
+   "tol_mm": 0.2,
+   "source": "usual value, not on the listing drawing",
+   "status": "measure-before-print"
+  }
+ },
+ "mains_receptacle": {
+  "description": "insulated 6.3 mm female receptacle",
+  "length_mm": {
+   "value": 20.0,
+   "tol_mm": 1.0,
+   "source": "usual value; the leads of the inlet are not published",
+   "status": "measure-before-print",
+   "note": "The +/-1 mm is an allowance, not a seller figure. At nominal sizes up to 21.6 mm fits with the tightest bend. Buy insulated ones and measure them first"
+  },
+  "wire_od_mm": {
+   "value": 2.8,
+   "tol_mm": 0.2,
+   "source": "18 AWG 600 V wire, usual value",
+   "status": "measure-before-print"
+  }
+ },
+ "wire_22awg_silicone": {
+  "mpn": "ELE-08, Tuofeng 22 AWG kit",
+  "rated_a": {
+   "value": 3.0,
+   "source": "Tuofeng listing amazon.com/dp/B07G2JWYDW: maximum current 3 A",
+   "status": "measure-before-print",
+   "note": "The only rating the seller gives. Generic charts allow about 13 A for one 200 C wire alone in free air, but these run in a bundle"
+  },
+  "ohm_per_m": {
+   "value": 0.053,
+   "source": "copper, 0.326 mm2 at 20 C",
+   "status": "datasheet"
+  }
+ },
+ "wire_18awg_pvc": {
+  "mpn": "ELE-09",
+  "rated_a": {
+   "value": 16.0,
+   "source": "generic chart value for 18 AWG chassis wiring; the seller gives no rating",
+   "status": "measure-before-print",
+   "note": "Read the UL style on the wire"
+  },
+  "pair_ohm_per_m": {
+   "value": 0.01047,
+   "source": "two 18 AWG in parallel: copper, 0.823 mm2 at 20 C, 0.02095 ohm/m each",
+   "status": "datasheet"
+  }
+ }
+}

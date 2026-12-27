@@ -23,7 +23,7 @@ import params as P
 from clash import INTENDED
 from hw_lib import B as box
 from frame import (
-    EARTH_POINTS, EARTH_RING, EARTH_WASHER, EXPORT_DIR, PSU_M4_WASHER, SHELL_T, SP_AXIS_Z, SP_LIP_R, SP_X0, SP_XC, SP_Z, STL_DIR, build_frame, frame_printables,
+    EARTH_POINTS, EARTH_RING, EARTH_WASHER, EXPORT_DIR, PC_GLAND, PC_X, PC_Y, PSU_M4_WASHER, SHELL_T, SP_AXIS_Z, SP_LIP_R, SP_X0, SP_XC, SP_Z, STL_DIR, build_frame, frame_printables,
 )
 from z_stage import (
     CAP_BOLTS, CAP_SEAT, RFX, RFY, bed_yoke_cap, bed_yoke_front, BED_HEAD_H, BED_HOLE_D, BUMP_Z, COLLAR_H, MAGNET_T, NUT_FLOAT, NUT_HOLE_D, SLOT_UPPER, STATIONS, Z_STOP_PRINT, bed_frame_z, build_z_stage,
@@ -231,6 +231,11 @@ def main() -> int:
     mid = (ty[2] + ty[3]) / 2
     check(abs((w0 + w1) / 2 - mid) < 0.05 and w0 > ty[2] + 2.5 and w1 < ty[3] - 2.5,
           f"mains barrier wall Y {w0:.2f}..{w1:.2f}, centred between FG (Y {ty[2]:.1f}) and -V (Y {ty[3]:.1f}), {(w0 + w1) / 2 - mid:+.3f} mm off")
+    probe = [cq.Solid.makeCylinder(d / 2, 12, cq.Vector(PC_X[0] + 2.6 + d / 2, PC_Y[1] + 5, z), cq.Vector(0, -1, 0)) for d, z in ((7.0, 65.25), (12.0, 65.25))]
+    earth = cq.Solid.makeCylinder(1.4, 12, cq.Vector(PC_X[0] + 2.6 + 7.0 + 1.4, PC_Y[1] + 5, 65.25), cq.Vector(0, -1, 0))
+    over = [q.intersect(cover).Volume() for q in (probe[0], earth, probe[1])]
+    check(max(over[:2]) < VOL_TOL and over[2] > 50 and PC_GLAND[0] <= 9.0,
+          f"PSU cover rear slot {PC_GLAND[0]} x {PC_GLAND[1]} mm: 7 mm sleeve and 2.8 mm earth wire pass together ({max(over[:2]):.3f} mm3), a 12 mm finger does not ({over[2]:.0f} mm3)")
     iec, shell = top["iec_c14_inlet"][0], top["iec_inlet_cover"][0]
     tabs = [f for f in iec.Faces() if f.geomType() == "PLANE" and abs(f.Center().y - iec.BoundingBox().ymin) < 1e-3]
     room = min(f.distance(shell) for f in tabs)

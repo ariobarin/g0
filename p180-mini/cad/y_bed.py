@@ -112,8 +112,8 @@ def belt_end_cap() -> cq.Workplane:
                 B(CAP_FL0 - 1, -15, a, a + CAP_STROKE, k - M5_CLR / 2, k + M5_CLR / 2)]
     b = carve(b, *cut)
     # badge on the v = 0 face: the top of the cap on the X arm, out of sight underneath on the Y beam, so it never reads upside down
-    t = cq.Workplane("XY").text("P180", 9.0, -0.8, kind="bold", combine=False).val()
-    t = cq.Workplane(obj=t).rotate((0, 0, 0), (1, -1, 0), 180).translate(((CAP_FL0 + CAP_N1) / 2, (CAP_A0 + CAP_A1) / 2 - .5, CAP_V0))
+    t = cq.Workplane("XY").text("G0-180", 6.5, -0.8, kind="bold", combine=False).val()                                # 21 mm on the 24 mm face
+    t = cq.Workplane(obj=t).rotate((0, 0, 0), (1, -1, 0), 180).translate(((CAP_FL0 + CAP_N1) / 2, (CAP_A0 + CAP_A1) / 2, CAP_V0))
     return one_solid("belt_end_cap", b.cut(t).clean())
 
 

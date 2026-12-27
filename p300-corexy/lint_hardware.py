@@ -7,6 +7,9 @@
     python lint_hardware.py --root ../copy       # lint another copy of the project
     python lint_hardware.py --selftest           # prove the measuring code on shapes with known answers
 
+Exit code 0: no P0 finding. 1: at least one P0. 2: nothing was checked, because the assembly STEP is not there.
+The STEP is too large for git, so a fresh clone does not have it.
+
 Reads the exported STEP, STL, JSON, CSV and firmware files. It changes nothing except lint/lint_report.json.
 """
 
@@ -23,7 +26,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from lint import rules_cad, rules_dfm, rules_elec, rules_fast, rules_fea  # noqa: E402
-from lint.core import CATEGORIES, Lint, Project, scorecard, to_json  # noqa: E402
+from lint.core import CATEGORIES, NO_STEP, STEP, Lint, Project, scorecard, to_json  # noqa: E402
 
 RULES = [rules_dfm.printability, rules_dfm.layer_direction,
          rules_fast.blind_threads, rules_fast.psu_screws, rules_fast.t_slots, rules_fast.heads_and_pockets, rules_fast.bom_parity,
@@ -48,6 +51,9 @@ def main() -> int:
 
     t0 = time.perf_counter()
     root = a.root.resolve()
+    if not (root / STEP).is_file():              # every category measures it, so there is no partial result to give
+        print(f"{NO_STEP}\nSave it as {STEP} in {root}, then run this again. Nothing was checked, and lint/lint_report.json is unchanged.")
+        return 2
     lint, project = Lint(), Project(root)
     for r in RULES:
         if not a.only or r.category in a.only:

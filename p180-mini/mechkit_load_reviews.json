@@ -1,0 +1,392 @@
+{
+ "motor_mount": {
+  "sig": [
+   17.6,
+   107.1,
+   22.2,
+   52.0,
+   53.2
+  ],
+  "status": "OK",
+  "reason": "Belt pull (45 N per strand) and motor torque act in the layer plane. Only motor weight and vibration act across layers",
+  "cases": [
+   {
+    "name": "motor 0.28 kg at 3 g, across layers",
+    "F": [
+     0.0,
+     0.0,
+     -8.3
+    ],
+    "P": [
+     35.09999995000001,
+     2.0,
+     32.0000001
+    ],
+    "z": [
+     10.0,
+     15.0
+    ],
+    "free": "above",
+    "sustained": false
+   }
+  ]
+ },
+ "belt_end_cap": {
+  "sig": [
+   22.6,
+   93.2,
+   39.8,
+   55.0,
+   27.0
+  ],
+  "status": "OK",
+  "reason": "Belt pull loops round the axle inside the layers; the M5 axle clamps the layers together",
+  "cases": []
+ },
+ "z_motor_mount": {
+  "sig": [
+   30.05,
+   141.1,
+   46.3,
+   95.0,
+   46.7
+  ],
+  "status": "OK",
+  "reason": "Thrust bends the fork. The tower flange and the rear wall share it; the case takes the section in front of the rear wall",
+  "cases": [
+   {
+    "name": "Z thrust 60 N at the front motor screws",
+    "F": [
+     0.0,
+     -60.0,
+     -6.661338147750939e-15
+    ],
+    "P": [
+     -2.025000000000034,
+     18.500000000000007,
+     41.000000000000014
+    ],
+    "z": [
+     7.0,
+     23.0
+    ],
+    "free": "above",
+    "sustained": true
+   }
+  ]
+ },
+ "z_bracket": {
+  "sig": [
+   121.91,
+   315.3,
+   115.4,
+   50.0,
+   99.0
+  ],
+  "status": "OK",
+  "reason": "Prints on its left end: arm weight bends the plate and the nut bends the lobe inside the layers. Sideways transfer from nut to carriages crosses layers",
+  "cases": [
+   {
+    "name": "Z nut 60 N, arm jammed",
+    "F": [
+     -60.0,
+     0.0,
+     6.661338147750939e-15
+    ],
+    "P": [
+     -15.600000000000009,
+     12.0,
+     15.0
+    ],
+    "z": [
+     25.0,
+     51.0
+    ],
+    "free": "below",
+    "sustained": false
+   },
+   {
+    "name": "nut carries arm weight 20 N",
+    "F": [
+     -20.0,
+     0.0,
+     2.220446049250313e-15
+    ],
+    "P": [
+     -15.600000000000009,
+     12.0,
+     15.0
+    ],
+    "z": [
+     25.0,
+     51.0
+    ],
+    "free": "below",
+    "sustained": true
+   },
+   {
+    "name": "arm weight 20 N at X 0",
+    "F": [
+     20.0,
+     0.0,
+     -2.220446049250313e-15
+    ],
+    "P": [
+     0.4000000000000057,
+     -29.5,
+     197.0
+    ],
+    "z": [
+     47.0,
+     79.0
+    ],
+    "free": "above",
+    "sustained": true
+   }
+  ]
+ },
+ "z_top_cap": {
+  "sig": [
+   26.22,
+   88.2,
+   56.0,
+   32.0,
+   28.0
+  ],
+  "status": "OK",
+  "reason": "Prints roof down. The carriage pushes the lip against the roof; the legs carry the push across layers to the three screws",
+  "cases": [
+   {
+    "name": "arm driven into the stop at full motor current, 220 N",
+    "F": [
+     0.0,
+     -2.694222958124177e-14,
+     -220.0
+    ],
+    "P": [
+     10.0,
+     11.499999999999986,
+     14.60000000000008
+    ],
+    "z": [
+     14.8,
+     17.0
+    ],
+    "free": "below",
+    "sustained": false
+   }
+  ]
+ },
+ "toolhead_plate": {
+  "sig": [
+   34.07,
+   134.4,
+   54.3,
+   36.0,
+   52.4
+  ],
+  "status": "OK",
+  "reason": "Weight and nozzle load lie in the layers. Belt pull along X crosses them on a wide section",
+  "cases": [
+   {
+    "name": "belt pull 45 N on the lug",
+    "F": [
+     4.9960036108132044e-15,
+     0.0,
+     -45.0
+    ],
+    "P": [
+     49.85,
+     9.00000005,
+     22.00000000000001
+    ],
+    "z": [
+     14.0,
+     30.0
+    ],
+    "free": "below",
+    "sustained": false
+   }
+  ]
+ },
+ "hotend_clamp": {
+  "sig": [
+   13.05,
+   67.1,
+   42.0,
+   42.0,
+   16.7
+  ],
+  "status": "OK",
+  "reason": "Clamp screws press the layers together",
+  "cases": []
+ },
+ "part_duct": {
+  "sig": [
+   26.78,
+   204.1,
+   64.0,
+   59.3,
+   57.1
+  ],
+  "status": "OK",
+  "reason": "Holds only the 40 g blower; magnets and the lock screw carry it near its own centre of mass",
+  "cases": [
+   {
+    "name": "blower at 5 g",
+    "F": [
+     2.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     21.999999999999996,
+     -77.94999999999999,
+     27.500000100000015
+    ],
+    "z": [
+     3.5,
+     17.5
+    ],
+    "free": "above",
+    "sustained": false
+   }
+  ]
+ },
+ "y_belt_spacer": {
+  "sig": [
+   12.28,
+   61.1,
+   24.0,
+   45.4,
+   35.5
+  ],
+  "status": "OK",
+  "reason": "Belt pull lies in the layers; bed weight presses on the full plate",
+  "cases": []
+ },
+ "psu_cradle": {
+  "sig": [
+   33.2,
+   198.8,
+   174.6,
+   38.0,
+   20.0
+  ],
+  "status": "OK",
+  "reason": "Closed ring: weight runs round it inside the layers",
+  "cases": [
+   {
+    "name": "PSU pushed 20 N along Y",
+    "F": [
+     0.0,
+     2.220446049250313e-15,
+     20.0
+    ],
+    "P": [
+     -2.6000000000000085,
+     -17.000000000000004,
+     10.000000000000004
+    ],
+    "z": [
+     3.0,
+     17.0
+    ],
+    "free": "above",
+    "sustained": false
+   }
+  ]
+ },
+ "mains_cover": {
+  "sig": [
+   102.3,
+   684.6,
+   160.2,
+   40.0,
+   82.0
+  ],
+  "status": "OK",
+  "reason": "Unloaded apart from pull on the mains lead",
+  "cases": [
+   {
+    "name": "40 N pull on the plug",
+    "F": [
+     40.0,
+     0.0,
+     0.0
+    ],
+    "P": [
+     68.5,
+     0.0,
+     30.0
+    ],
+    "z": [
+     43.0,
+     63.0
+    ],
+    "free": "below",
+    "sustained": false
+   }
+  ]
+ },
+ "mcu_tray": {
+  "sig": [
+   24.45,
+   166.5,
+   66.2,
+   126.0,
+   20.0
+  ],
+  "status": "OK",
+  "reason": "Board weight only",
+  "cases": []
+ },
+ "mcu_lid": {
+  "sig": [
+   19.17,
+   175.8,
+   59.6,
+   105.8,
+   24.4
+  ],
+  "status": "OK",
+  "reason": "Fan weight only",
+  "cases": []
+ },
+ "spool_arm": {
+  "sig": [
+   114.87,
+   327.8,
+   132.0,
+   142.5,
+   28.0
+  ],
+  "status": "OK",
+  "reason": "Spool weight 12.5 N bends arm, wall and spindle inside the layers",
+  "cases": []
+ },
+ "foot": {
+  "sig": [
+   4.75,
+   20.6,
+   24.0,
+   24.0,
+   13.2
+  ],
+  "status": "OK",
+  "reason": "Compression",
+  "cases": []
+ },
+ "cable_clip": {
+  "sig": [
+   0.59,
+   8.7,
+   13.0,
+   15.8,
+   8.0
+  ],
+  "status": "OK",
+  "reason": "The spring legs flex inside the layers",
+  "cases": []
+ }
+}

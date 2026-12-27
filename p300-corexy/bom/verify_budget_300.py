@@ -109,7 +109,7 @@ check("M5 axles and lock nuts", 10 * qty["HW-03"] >= 16 and 10 * qty["HW-04"] >=
 
 c14 = 650 + 810                          # W07 + W09 in electronics/WIRE_SCHEDULE.csv
 check("14 AWG wire per colour", c14 <= 1524, f"{c14} of 1524 mm")
-green = 140 + 270 + 12 * 120             # W03 + W04 + W05
+green = 140 + 310 + 12 * 120             # W03 + W04 + W05
 check("Green PE conductor", green <= 3000 * qty["ELE-05"], f"{green} of 3000 mm")
 
 # --- Engineering claims made in BUDGET_OPTIONS.md --------------------------------------------

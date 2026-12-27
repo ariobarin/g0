@@ -3,7 +3,8 @@
     python cad/verify_p180.py             all checks on the current CAD, plus the exported STLs and STEP
     python cad/verify_p180.py clash dfm   only the named checks
 
-Checks: params, stand, solids, screws, mains, terminals, zstop, duct, touch, clash, insertion, dfm, step.   Exit code 0 only if every check passes.
+Checks: params, stand, solids, screws, mains, terminals, zstop, duct, touch, clash, insertion, dfm, step.   Exit code 0 only if every check passes,
+1 if one fails, 2 if the only thing missing is the STEP file, which is too large for git. Without it the report is not rewritten.
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ import toolhead as TH  # noqa: E402
 from p180_hw import ARM, BED, HEAD, P, PALETTE, SCREW_HEAD, B  # noqa: E402
 
 REPORT = A.EXPORTS / "verification_report.json"
+NO_STEP = "STEP file missing: run python cad/assembly.py or download from https://github.com/ariobarin/g0/releases/tag/v1.0"
 T = P.BED_TOP
 
 
@@ -618,7 +620,11 @@ CHECKS = {"params": check_params, "stand": check_stand, "solids": check_solids, 
 def main() -> int:
     todo = sys.argv[1:] or list(CHECKS)
     out = {}
+    skipped = "step" in todo and not A.STEP.is_file()
     for n in todo:
+        if n == "step" and skipped:
+            print(f"SKIP  step       {NO_STEP}\n                 Save it as {A.STEP.relative_to(HERE.parent).as_posix()} in {HERE.parent}", flush=True)
+            continue
         t = time.perf_counter()
         try:
             r = CHECKS[n]()
@@ -634,6 +640,9 @@ def main() -> int:
                 if not q["ok"]:
                     print("     ", q)
     ok = all(r["ok"] for r in out.values())
+    if skipped:
+        print(f"{sum(r['ok'] for r in out.values())}/{len(out)} checks pass, the STEP check did not run. {REPORT.name} is unchanged.")
+        return 2 if ok else 1
     if len(todo) == len(CHECKS):
         REPORT.write_text(json.dumps({"ok": ok, "checks": out}, indent=1, default=str), encoding="utf-8")
         print(f"wrote {REPORT}")

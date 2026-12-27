@@ -16,7 +16,7 @@ import toolhead as T
 import xy_gantry as G
 from clash import _vol, clashes, frame_context
 from export_xy_toolhead import OUT, PRINT, STL
-from hw_lib import B, CY, CZ, P, bhcs, solid_check
+from hw_lib import B, CY, CZ, P, bhcs, mirror_x, solid_check
 
 RES: dict = {"checks": []}
 
@@ -189,16 +189,25 @@ def hotend_and_duct(th):
     check("hotend screw engagement", 2.0 <= T.HE_TOP - tip <= T.HE_THREAD - 0.2, f"{T.HE_TOP - tip:.2f} mm in a {T.HE_THREAD} mm deep M2.5 thread")
 
     # open area of each duct mouth, measured on the solid just inside the mouth plane and projected onto the jet direction
-    duct = s["toolhead_part_duct"].translate(at * -1)
-    (u0, w0), (u1, w1) = T.JET_PLAN[1], T.JET_PLAN[2]
-    aim = math.atan2(w0 - w1, u1 - u0)
+    here = {n: q.translate(at * -1) for n, q in s.items() if n not in T.STATIC_PARTS}
+    duct = here["toolhead_part_duct"]
+    aim = math.atan2(sum(T.JET_Z) / 2 - T.JET_AIM, T.JET_S)
     area = []
     for k in (-1, 1):
-        m = B(*sorted((k * (T.JET_U + .02), k * (T.JET_U + .04))), -13.8, 2.3, T.DUCT_BOT, 435.9).val()
+        m = B(-T.JET_W - .3, T.JET_W + .3, -T.JET_S - .04, -T.JET_S - .02, T.DUCT_BOT, T.JET_Z[1] + .5).rotate((0, 0, 0), (0, 0, 1), T.JET_A)
+        m = (m if k > 0 else mirror_x(m)).val()
         area.append((m.Volume() - _vol(m, duct)) / .02 * math.cos(aim))
     RES["duct_outlet_mm2"] = [round(a, 1) for a in area]
     check("5015 duct outlet area", all(42 <= a <= 48 for a in area) and 85 <= sum(area) <= 95,
           f"{area[0]:.1f} + {area[1]:.1f} = {sum(area):.1f} mm2 normal to the jets (target 85..95, was 50)")
+    # straight jets, from the mouths down to the print: nothing in the way, sock well clear
+    drop = P.NOZZLE_Z - T.JET_AIM
+    jets = [T.jet(1.0, T.JET_S - .01, k).intersect(B(-40, 40, -40, 40, P.NOZZLE_Z, 450)).val() for k in (-1, 1)]
+    sock = min(j.distance(here["hotend_silicone_sock"]) for j in jets)
+    hit = max(_hits(j, q) for j in jets for q in here.values())
+    RES["duct_jet_sock_mm"] = round(sock, 2)
+    check("5015 duct jets reach the print", 1.5 <= drop <= 2.0 and sock >= 2.0 and hit < 1e-3,
+          f"both meet {drop:.1f} mm below the nozzle tip (1.5..2.0), {sock:.2f} mm clear of the silicone sock (need 2.0), {hit:.4f} mm3 blocked")
 
 
 def dock_strip(gap=2.0):

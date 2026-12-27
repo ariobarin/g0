@@ -98,7 +98,8 @@ S = [
     ("W03", "PE (green)", "IEC inlet, PE tab", "insulated spade", "PE star point", "M5 ring", 18, 1,
      run(IEC, (-150, 209, 30), STUD), 0, "direct, longest slack of the three"),
     ("W04", "PE (green)", "PE star point", "M5 ring", "PSU 3 (FG)", "fork", 18, 1,
-     run(STUD, (-198, 207, 45), (-198, term(3)[1], 45), term(3)), 0, "beside the sleeve of W01b and W02"),
+     run(STUD, (-198, 207, 45), (-198, term(3)[1], 45), term(3), extra=30), 0,      # extra: earth is the last conductor to come tight
+     "beside the sleeve of W01b and W02, through the rear slot of psu_terminal_cover"),
     ("W05", "PE jumpers, 12 pcs", "frame bar", "M5 ring", "next bar", "M5 ring", 18, 1, 60, 0,
      "inner bar faces, 40-50 mm from the corner, bare metal, see section 5"),
     ("W06", "24 V to board", "PSU 7 (+V, 7.5 A fuse), 5 (-V)", "fork", "POWER: red to + (square pad at the board corner), black to - (round pad next to HB)", "ferrule 2.5 mm2", 14, 2, dc(7, (R, 100, SKR)), 4.1,
@@ -167,6 +168,6 @@ if doc.exists():
     a, b = "<!-- harness:start -->", "<!-- harness:end -->"
     if a in t and b in t:
         t = t[:t.index(a) + len(a)] + "\n" + "\n".join(md) + "\n\n" + note + "\n" + t[t.index(b):]
-        doc.write_text(t, encoding="utf-8")
+        doc.write_text(t, encoding="utf-8", newline="\n")
 print("\n".join(md))
 print(note)

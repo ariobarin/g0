@@ -280,9 +280,19 @@ def tension_lever() -> cq.Workplane:
 
 
 # --------------------------------------------------------------------------- cooling
-JET_U = 11.4                                           # plane of both duct mouths, |u|
-JET_Z = (429.95, 434.0)                                # mouth floor and roof
-JET_PLAN = [(JET_U - 0.6, -13.02), (JET_U - 0.6, 1.58), (17.0, -2.35), (19.8, -10.8), (19.8, -15.0), (14.0, -15.0), (JET_U, -13.4)]
+JET_AIM = NZ - 1.9                                     # both jets aim here on the nozzle axis: the last 4 mm of every passage wall points at it
+JET_A = 45.0                                           # direction of both jets in plan: from the front left and the front right
+JET_S, JET_W = 18.8, 7.7                               # distance from the nozzle axis to the mouth plane, half width of a mouth
+JET_Z = (429.95, 433.33)                               # mouth floor and roof. The roof line passes 2 mm under the heater sock
+
+
+def jet(s0: float, s1: float, side: int = 1) -> cq.Workplane:
+    """Pyramid with its tip at JET_AIM through one mouth, cut from s0 to s1 away from the nozzle axis. side = +1 right, -1 left."""
+    def rect(s):
+        a, (z0, z1) = JET_W * s / JET_S, [JET_AIM + (z - JET_AIM) * s / JET_S for z in JET_Z]
+        return cq.Wire.makePolygon([cq.Vector(x, -s, z) for x, z in ((-a, z0), (a, z0), (a, z1), (-a, z1))], close=True)
+    w = cq.Workplane(obj=cq.Solid.makeLoft([rect(s0), rect(s1)], True)).rotate((0, 0, 0), (0, 0, 1), JET_A)
+    return w if side > 0 else mirror_x(w)
 
 
 def part_duct() -> cq.Workplane:
@@ -300,7 +310,7 @@ def part_duct() -> cq.Workplane:
 
     # bar profile (w, z) with a swept chin; arms run back underneath the belt blocks
     bar = PX([(-24.4, 433.5), (-20.5, DUCT_BOT), (-12.6, DUCT_BOT), (-12.6, 443.2), (-17.9, 448.5), (-23.2, 443.2), (-24.4, 442)], -29.4, 29.4)
-    arm = PZ([(JET_U, -13), (29.0, -13), (29.0, -3.6), (27.0, -1.9), (20.0, -1.9), (13.4, 2.3), (JET_U, 2.3)], DUCT_BOT, 435.9)
+    arm = PZ([(JET_S * math.sqrt(2) - 13, -13), (29.0, -13), (29.0, -3.6), (27.0, -1.9), (21.0, -1.9), (19.6, -3.3), (19.6, 19.6 - JET_S * math.sqrt(2))], DUCT_BOT, 435.9)
     outer = fuse(loft(0), B(col[0], col[1], col[2], col[3], 443, 464.05), bar, arm, mirror_x(arm))
     for s in (-1, 1):                                                  # chamfered bar ends
         outer = outer.cut(PZ([(s * 29.5, -25), (s * 25.0, -25), (s * 29.5, -20.5)], 420, 449))
@@ -314,15 +324,27 @@ def part_duct() -> cq.Workplane:
     # air path
     bar_in = PX([(-23.0, 434.1), (-19.9, DUCT_BOT + t), (-13.8, DUCT_BOT + t), (-13.8, 442.4), (-18.1, 446.7), (-22.4, 442.4), (-23.0, 441.6)],
                 -24.4, 24.4)
-    # outlet jets: 12.3 x 4.05 mm mouths with a 0.9 mm web that carries the roof, 2 x 46 mm2, aimed at the nozzle axis. The passage falls 7 deg and closes toward the mouth.
-    jet = PZ(JET_PLAN, 425, 440).intersect(PY([(JET_U - 0.6, JET_Z[0]), (JET_U, JET_Z[0]), (20.0, 430.2), (20.0, 434.8), (JET_U, JET_Z[1]), (JET_U - 0.6, JET_Z[1])], -40, 40))
-    aim = math.atan2(JET_PLAN[1][1] - JET_PLAN[2][1], JET_PLAN[2][0] - JET_PLAN[1][0])
-    c, n = (JET_U, (JET_PLAN[1][1] + JET_PLAN[-1][1]) / 2 - 0.25), (math.sin(aim), math.cos(aim))        # mouth centre, normal to the jet
-    web = [(c[0] + t * math.cos(aim) + k * 0.45 * n[0], c[1] - t * math.sin(aim) + k * 0.45 * n[1]) for t, k in ((-2, -1), (9, -1), (9, 1), (-2, 1))]
-    jet = jet.cut(PZ(web, 420, 445).intersect(B(JET_U, 40, -40, 40, 420, 445)))
+    # outlets: 2 x 46 mm2 in 45 deg recesses of the bar. Guide walls aim them at JET_AIM, 2 mm clear of the sock.
+    turn = lambda w: w.rotate((0, 0, 0), (0, 0, 1), JET_A)  # noqa: E731   jet frame: x across the mouth, -y away from the nozzle
+    sv = JET_S + 4.0                                                   # rear end of the guide walls
+    wv, roof = JET_W * sv / JET_S, JET_AIM + (JET_Z[1] - JET_AIM) * sv / JET_S
+
+    def recess(d):                                                     # open space in front of a mouth, grown by d. 1 mm lip, then a 45 deg ceiling
+        plan = turn(PZ([(-8.2 - 1.4 * d, -JET_S - d), (8.9 + 2 * d, -JET_S - d), (8.9 + 2 * d, 9), (3.0, 9), (-5.8 - d, -12.0)], 420, 460))
+        z = JET_Z[1] + 1.0 + (math.sqrt(2) - 1) * d
+        return plan.intersect(turn(PX([(-JET_S - d, 420), (-JET_S - d, z), (9, z + JET_S + d + 9), (9, 420)], -60, 60)))
+
+    vane = turn(fuse(PX([(-JET_S, JET_Z[1]), (-sv, roof), (-sv, roof + t), (-JET_S, JET_Z[1] + t)], -wv - t, 20),        # roof, inner side, web
+                     PZ([(-JET_W, -JET_S), (-wv, -sv), (-wv - 1.7, -sv), (-JET_W - 1.7, -JET_S)], 425, roof + t),
+                     B(-0.45, 0.45, -25, -JET_S + .01, 425, roof + t)))
+    room = fuse(PX([(-23.0, 434.1), (-19.7, JET_Z[0]), (-13.7, JET_Z[0]), (-13.7, 434.8), (-23.0, 434.8)], 0, 24.4),
+                PZ([(5, -13.8), (24.4, -13.8), (24.4, -8), (17, -4), (5, -4)], JET_Z[0], 434.8).cut(CZ(*DUCT_SCREWS[1], 4.3, 420, 440)))
+    way = jet(JET_S - .01, 25.5).intersect(room).cut(turn(B(-0.45, 0.45, -30, 0, 420, 440)))
+    outer = outer.cut(recess(0)).cut(mirror_x(recess(0)))
+    bar_in = carve(bar_in, recess(t), mirror_x(recess(t)), vane, mirror_x(vane))
     inner = trim(49.5 - lim)
     body = carve(outer, B(col[0] + t, col[1] - t, col[2] + t, col[3] - t, 441.5, 464.05).cut(inner), loft(t).cut(inner).cut(side(t)),
-                 bar_in, jet, mirror_x(jet))
+                 bar_in, way, mirror_x(way))
     # splitter: outboard half of the column feeds the right outlet, inboard half crosses to the left
     # rooted in both side walls, its lower edge is a 45 deg arch
     body = body.union(PX([(-23.4, 437.0), (-18.2, 442.2), (-13.0, 437.0), (-13.0, 464), (-23.4, 464)], 22.0, 22.9).intersect(outer))

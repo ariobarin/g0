@@ -325,13 +325,18 @@ def bezel_accent() -> cq.Workplane:
 
 @lru_cache(maxsize=None)
 def bezel_logo() -> cq.Workplane:
-    """P300 lettering, tied into one printable solid by an underline bar. Glues onto the bezel face."""
+    """G0-300 lettering, tied into one printable solid by an underline bar. Glues onto the bezel face."""
     y0 = BEZEL_Y[0]
     zc = P.FRAME_Z - 36.0
-    txt = cq.Workplane("XZ", origin=(0, y0, zc)).text("P300", 19, 1.6, font="Arial", kind="bold")
-    zb = min(s.BoundingBox().zmin for s in txt.solids().vals())
-    bar = box(-26, 26, y0 - 1.6, y0, zb - 2.0, zb + 0.6)
-    return bar.union(txt).clean()
+    txt = cq.Workplane("XZ", origin=(0, y0, zc)).text("G0-300", 17, 1.6, font="Arial", kind="bold")
+    glyphs = sorted((s.BoundingBox() for s in txt.solids().vals()), key=lambda b: b.xmin)
+    zb = min(b.zmin for b in glyphs)
+    bar = box(-30, 30, y0 - 1.6, y0, zb - 2.0, zb + 0.6)
+    # the hyphen does not reach the bar: a 1 x 0.8 mm strap on the glue side ties it to the zero before it
+    zero, hyphen = glyphs[1], glyphs[2]
+    zm = (hyphen.zmin + hyphen.zmax) / 2
+    strap = box(zero.xmax - 1.2, hyphen.xmin + 0.6, y0 - 0.8, y0, zm - 0.5, zm + 0.5)
+    return bar.union(txt).union(strap).clean()
 
 
 # =============================================================================
@@ -475,6 +480,7 @@ PC_X = (-226.0, -174.8)
 PC_Y = (26.0, 144.0)
 PC_Z = (TRAY_TOP, P.PSU_Z_RANGE[1] + 3.0)
 PC_WALL_Y = P.psu_terminal_y(3.5)                # 61.85: on the divider between terminal 3 (FG) and 4 (-V)
+PC_GLAND = (8.4, 11.5)                           # rear cable slot, width (Z) and length (X)
 
 
 @lru_cache(maxsize=None)
@@ -506,10 +512,13 @@ def psu_terminal_cover() -> cq.Workplane:
     b = b.cut(box(xd0 + 3, xd1 + t + 1, PC_WALL_Y + 3.35, 92.0, z0 + t, zd))      # 24 V turns out, from terminal 4 on
     b = b.cut(box(xd0 + 3, xd1 + t + 1, 126.0, 138.0, z0 + t, zd))
     b = b.union(box(psu - 1, x1, PC_WALL_Y - wall, PC_WALL_Y + wall, 60.4, z1))    # barrier over the terminal block
-    # rear gland, 45 deg roof toward +X
-    xg, zg, r = (xd0 + xd1) / 2 - 1, (zd + t + roof) / 2, 4.0        # 8 mm: takes the 7 mm outer sleeve of L + N
-    b = b.cut(rod_dir((xg, y1 - 5, zg), 2 * r, 10, (0, 1, 0)))
-    b = b.cut(prism_xz([(xg + r * 0.7071, zg - r * 0.7071), (xg + r * 1.4142, zg), (xg + r * 0.7071, zg + r * 0.7071)], y1 - 5, y1 + 5))
+    # rear gland: slot with a 45 deg roof toward +X. The 7 mm outer sleeve of L + N lies at the outer (-X) end, the earth wire W04 beside it.
+    # It is longer, not wider: 8.4 mm still stops a 12 mm test finger and holds the cable tie round the sleeve.
+    (gw, gh), xg, zg = PC_GLAND, xd0 + 0.2, (zd + t + roof) / 2
+    r = gw / 2
+    b = b.cut(rod_dir((xg + r, y1 - 4, zg), gw, 8, (0, 1, 0)))
+    b = b.cut(prism_xz([(xg + r, zg - r), (xg + gh - r, zg - r), (xg + gh, zg), (xg + gh - r, zg + r), (xg + r, zg + r)], y1 - 4, y1 + 4))
+    b = b.edges(cq.selectors.BoxSelector((xg - .1, y1 - .1, zg - r - .1), (xg + gh + .1, y1 + .1, zg + r + .1), boundingbox=True)).chamfer(0.8)
     for y in PSU_COVER_M3_Y:
         b = b.union(box(xd1 + 1, psu - 0.4, y - 4.5, y + 4.5, z0, z0 + 7.0))
         b = b.cut(cyl(PSU_COVER_M3_X, y, z0 - 1, z0 + 5.6, P.M3_INSERT_D))
