@@ -21,6 +21,41 @@
 | Configure Klipper | [printer.cfg](software/firmware/printer.cfg) · [macros.cfg](software/firmware/macros.cfg) |
 | Slice & simulate | [Software guide](software/README.md) |
 
+## Wired assembly and motion preview
+
+![Local Studio explorer with the wired G0-300](docs/images/wired_explorer.webp)
+
+From `p300-corexy/`, activate the repository Python environment. Build the explorer from the checked-in geometry with the first command below. It caches the public [Studio](https://g0.ariobarin.com/studio/#p300/explorer) viewer, five mechanical GLBs and fonts on first use. The second command runs the flex checks with Node.js 20 or newer.
+
+```bash
+python software/explorer/build_explorer.py
+node software/explorer/travel.mjs cad/exports/wired/flex_travel.json
+```
+
+Open `cad/exports/wired/P300_Explorer.html` in a WebGL 2 browser. It runs offline. Part cards and release downloads link back to Studio.
+
+- Drag the head in XY, the beam in Y or the bed in Z. Drag the frame to orbit. Click a part to inspect it. The sliders use 0–300 mm print coordinates, so increasing Z lowers the bed. **Reset position** returns to X 150, Y 150, Z 60.
+- **Run travel** visits the four corners and cycles the lift using speed and acceleration limits from [printer.cfg](software/firmware/printer.cfg). Manual dragging follows the pointer directly. The beam, clamps, carriages, idlers, belts, motor shafts, three TR8x2 screws, bed hardware and wiring move together. The probe stays docked.
+- **Trace wiring** fades the hardware. Click **Toolhead sleeve** or **Bed carrier** to inspect either bend. Exploding the machine disables motion. Hiding a subsystem hides the harness.
+
+### CAD and clearance checks
+
+Run `python cad/assembly.py --wired` to regenerate the STEP file, reports, explorer geometry and four renders. Use `--wired --verify`, `--wired --export` or `--wired --render` for one stage. Rebuild the HTML after exporting. The standard assembly, release STLs, BOM and [wire schedule](electronics/WIRE_SCHEDULE.csv) stay unchanged.
+
+Expand **08_Wiring** in `cad/exports/wired/P300_CoreXY_Wired_Assembly.step`. The [assembly tree](cad/exports/wired/ASSEMBLY_TREE.md) includes 61 lead or sleeve solids, 24 carrier links and 11 supports. The wired variant has three lead passages through the toolhead backplate to clear the left joint. The explorer uses that backplate and the local wiring geometry over the release GLBs. Other local mechanical changes require updated GLBs.
+
+![Nominal wiring routes](docs/images/wired_routes.webp)
+
+| Check | What the model tests |
+|---|---|
+| [Nominal CAD](cad/exports/wired/wiring_verification.json) | Solid validity and intersections involving wiring at X 150, Y 150, Z 60. The overlap threshold is 0.02 mm³. |
+| [Travel envelopes](cad/exports/wired/rigid_travel.json) | Relative translations on the 1 mm command grid, using shape distance to skip separated ranges. The rolling carrier, moving belt runs and loom use additional bounds. |
+| [Flexible paths](cad/exports/wired/flex_travel.json) | The explorer's [path functions](software/explorer/flex.mjs) at 90,601 integer XY positions and 301 lift heights. Tests cover anchors, length, head sleeve to PTFE clearance, crown height, carrier limits and adjacent link separation. |
+
+The 570 mm head sleeve leaves the tie with a 32 mm bend and passes over a 48 mm crown. The 670 mm reverse Bowden uses a continuous cubic approximation in the explorer. The bed sleeve rolls around a 35 mm radius with about 295 mm of moving length. The tests separate XY and Z using their motion envelopes. They do not test every solid pair at every fractional pose or simulate cable stiffness, gravity, vibration, fatigue or heat.
+
+**Before building**, review [route lengths](cad/exports/wired/route_review.csv). W05 (longest jumper), W09, W10 and W22 exceed the scheduled lengths before slack. The extra 60 mm column is a planning allowance rounded up to 10 mm. Measure actual routing and terminations before cutting. Sleeve colours identify bundles. Simplified endpoints show exits and the USB stops at the frame. The backplate, supports and carrier are concepts. Retention, material strength, actual cable fill, bend limits, strain relief and electrical safety still need physical verification.
+
 ## Specifications
 
 | Parameter | Specification |

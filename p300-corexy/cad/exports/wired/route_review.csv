@@ -1,0 +1,26 @@
+ID,Circuit,Original_cut_mm,Model_longest_mm,With_60mm_allowance_mm,Review
+W01a,Mains L link (black),90,55.9,120,allow more
+W01b,"Mains L, switched (black)",350,324.9,390,allow more
+W02,Mains N (white),320,301.4,370,allow more
+W03,PE (green),140,100.7,170,allow more
+W04,PE (green),310,244.8,310,check on build
+W05,"PE jumpers, 12 pcs",120,164.0,230,allow more
+W06,24 V to board,570,567.8,630,allow more
+W07,24 V to bed module,570,553.5,620,allow more
+W08,Bed switch signal,120,100.1,170,allow more
+W09,Bed power,1010,1149.7,1210,allow more
+W10,Bed thermistor,1050,1260.4,1330,allow more
+W11,Motor A,970,844.1,910,check on build
+W12,Motor B,580,479.4,540,check on build
+W13,Motor Z,170,103.2,170,check on build
+W14,Extruder motor,1510,1433.0,1500,check on build
+W15,Hotend heater,1480,1439.8,1500,allow more
+W16,Hotend thermistor,1530,1441.5,1510,check on build
+W17,Part fan 5015,1560,1498.9,1560,check on build
+W18,Hotend fan 3010,1560,1487.8,1550,check on build
+W19,Klicky probe,1540,1450.1,1520,check on build
+W20,Board fans 2 x 3010,150,32.6,100,check on build
+W21,USB data,1500,279.9,,external tail omitted
+W22,"Bed cut-off loop, +24 V",1050,1287.8,1350,allow more
+W23,Relay coil,120,25.5,90,check on build
+W24,Bed +24 V after the relay,120,28.6,90,check on build

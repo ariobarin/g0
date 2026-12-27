@@ -1,0 +1,8 @@
+{
+  "pose": "nominal",
+  "wiring_solids": 96,
+  "invalid": [],
+  "pairs_tested": 740,
+  "tolerance_mm3": 0.02,
+  "clashes": []
+}
