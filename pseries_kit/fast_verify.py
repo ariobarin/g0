@@ -16,6 +16,7 @@ import importlib
 import importlib.util
 import json
 import math
+import multiprocessing
 import os
 import re
 import sys
@@ -23,6 +24,8 @@ import tempfile
 import time
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
+
+_SPAWN = multiprocessing.get_context("spawn")
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Iterable, Sequence
@@ -106,7 +109,7 @@ def parallel_dfm_check(stl_dir: str | Path | Sequence[str | Path], max_workers: 
         for f in order:
             note(f, _dfm_job(checker, str(f), profile, load_reviews))
     else:
-        with ProcessPoolExecutor(n) as pool:
+        with ProcessPoolExecutor(n, mp_context=_SPAWN) as pool:
             jobs = {pool.submit(_dfm_job, checker, str(f), profile, load_reviews): f for f in order}
             for j in as_completed(jobs):
                 note(jobs[j], j.result())
@@ -455,7 +458,7 @@ def check_build_sequence(steps_manifest: Sequence[dict], steps: int = 12, max_wo
             for row, a in jobs:
                 row |= _sequence_job(*a)
         else:
-            with ProcessPoolExecutor(n) as pool:
+            with ProcessPoolExecutor(n, mp_context=_SPAWN) as pool:
                 for row, f in [(row, pool.submit(_sequence_job, *a)) for row, a in jobs]:
                     row |= f.result()
         _read_shape.cache_clear()
@@ -632,7 +635,7 @@ def parallel_pose_clash_check(pose_builder_module, pose_list: Iterable, intended
         return max((cap for p, q, cap in rules if (p.search(a) and q.search(b)) or (p.search(b) and q.search(a))), default=0.0)
 
     n = max(1, min(max_workers or os.cpu_count() or 2, 61))
-    with tempfile.TemporaryDirectory(prefix="pseries_pose_", ignore_cleanup_errors=True) as store, ProcessPoolExecutor(n) as pool:
+    with tempfile.TemporaryDirectory(prefix="pseries_pose_", ignore_cleanup_errors=True) as store, ProcessPoolExecutor(n, mp_context=_SPAWN) as pool:
         built = {}
         jobs = [pool.submit(_placed_job, spec, builder, placer, poses, store)] if placer else [pool.submit(_pose_job, spec, builder, t, p, store) for t, p in poses]
         for f in as_completed(jobs):
