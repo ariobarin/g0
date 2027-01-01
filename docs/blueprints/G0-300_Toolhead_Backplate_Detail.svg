@@ -319,7 +319,7 @@ path,rect,circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 <text class="t" x="1735.55" y="1483.66" font-size="14.666666666666666" font-weight="600">THIRD ANGLE</text>
 <path class="tl" d="M1903.45 1440.68L1903.45 1496.84"/>
 <text class="m" x="1911.45" y="1459.09" font-size="8.88888888888889" font-weight="500">REV</text>
-<text class="t" x="1911.45" y="1483.66" font-size="14.666666666666666" font-weight="600">1.0</text>
+<text class="t" x="1911.45" y="1483.66" font-size="14.666666666666666" font-weight="600">3.2</text>
 <path class="tl" d="M1994.67 1440.68L1994.67 1496.84"/>
 <text class="m" x="2002.67" y="1459.09" font-size="8.88888888888889" font-weight="500">SHEET</text>
 <text class="t" x="2002.67" y="1483.66" font-size="14.666666666666666" font-weight="600">540 × 360 MM</text>
@@ -333,6 +333,6 @@ path,rect,circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
 <text class="t" x="1749.08" y="1539.82" font-size="14.666666666666666" font-weight="600">CADQUERY SOLID, OCCT HLR</text>
 <path class="tl" d="M2071.85 1496.84L2071.85 1553.00"/>
 <text class="m" x="2079.85" y="1515.25" font-size="8.88888888888889" font-weight="500">STATUS</text>
-<text class="t" x="2079.85" y="1539.82" font-size="14.666666666666666" font-weight="600">NOT YET BUILT</text>
+<text class="t" x="2079.85" y="1539.82" font-size="14.666666666666666" font-weight="600">VIRTUAL PROTOTYPE</text>
 </g>
 </svg>

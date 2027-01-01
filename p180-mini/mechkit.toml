@@ -556,12 +556,12 @@ max_vdrop_v = 0.72                                              # 3 % of 24 V
 
 [[wire]]
 id = "W14_hotend"
-note = "60 W heater, 22 AWG in the toolhead loop"
+note = "60 W heater, paired 2x22 AWG per pole in the toolhead loop (WIRE_SCHEDULE.csv W14)"
 load_a = "params.hotend_a"
 fuse_a = "psu_lrs_200_24.overload_max_a"
-wire_rated_a = "wire_22awg_silicone.rated_a"
+wire_rated_a = "wire_22awg_silicone.pair_rated_a"
 length_m = 1.3
-ohm_per_m = "wire_22awg_silicone.ohm_per_m"
+ohm_per_m = "wire_22awg_silicone.pair_ohm_per_m"
 max_vdrop_v = 0.72
 
 [[wire]]

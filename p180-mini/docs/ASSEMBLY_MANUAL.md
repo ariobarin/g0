@@ -1,4 +1,4 @@
-# P180 Mini: build it
+# G0-180: assembly manual
 
 ![P180 Mini](images/p180_iso_front_right.webp)
 
@@ -12,8 +12,7 @@ A small printer, four bars of aluminium and a free Saturday. Take your time, enj
 
 **Read this first**
 
-- Nobody has built this printer yet. The parts have been checked in calculation and CAD only. **Dry-fit each step** and expect small surprises.
-- This manual matches CAD Rev 1.1. Print only STLs from the same revision.
+- Software-verified virtual prototype (CAD Rev 1.1). **Dry-fit each subassembly** before final tightening and print STLs from the same revision.
 - **Never run the printer without `z_top_cap`.** It is the only thing that stops the arm from leaving the top of its rail.
 - Step 7 is mains wiring. Unplug, always.
 

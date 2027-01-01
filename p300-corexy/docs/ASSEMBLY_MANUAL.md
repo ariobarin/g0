@@ -1,4 +1,4 @@
-# P300 CoreXY: assembly and commissioning manual, Rev 3.2
+# G0-300: assembly and commissioning manual, Rev 3.2
 
 > **G0-300 build hold. Keep the machine unpowered.** The heater fault analysis, mains protection and mechanical fit checks still have open findings. See the [build review](BUILD_REVIEW.md) before buying, printing or assembling. Published v1.0 files predate this revision.
 

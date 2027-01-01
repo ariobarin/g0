@@ -329,9 +329,19 @@
    "status": "measure-before-print",
    "note": "The only rating the seller gives. Generic charts allow about 13 A for one 200 C wire alone in free air, but these run in a bundle"
   },
+  "pair_rated_a": {
+   "value": 6.0,
+   "source": "Two 22 AWG conductors in parallel per pole (W14 twin ferrule 2 x 0.34 mm2)",
+   "status": "measure-before-print"
+  },
   "ohm_per_m": {
    "value": 0.053,
    "source": "copper, 0.326 mm2 at 20 C",
+   "status": "datasheet"
+  },
+  "pair_ohm_per_m": {
+   "value": 0.0265,
+   "source": "two 22 AWG conductors in parallel per pole: 0.053 / 2 ohm/m",
    "status": "datasheet"
   }
  },

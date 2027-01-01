@@ -134,12 +134,12 @@ Two coupled physics studies solved directly on the G0-300 CAD geometry in this r
 - **Mounting:** The Ø4.0 mm corner holes let the plate slide `0.30 mm` of their `0.50 mm` radial clearance. Thermal bow is `0.73 µm` at steady hold and `3.9 µm` worst case. M3 screws without that clearance would reach `873 MPa` elastic bending stress, above the `640 MPa` yield of class 8.8.
 - **Model scope:** Isolates thermal bow (gravity adds `53 µm` sag, zeroed by bed mesh) under standard `h = 10 W/m²K` free-convection boundary conditions; peak energy balance error is `0.20%`.
 
-![G0-300 part-cooling duct: air speed for the current 3 degree exit and a 60 degree lip, with a lip angle sweep](p300-corexy/analysis/results/g0_300_duct_cfd.webp)
+![G0-300 part-cooling duct: air speed for the Rev 3.1 3 degree baseline exit and a 60 degree lip, with a lip angle sweep](p300-corexy/analysis/results/g0_300_duct_cfd.webp)
 
-**Part-cooling duct** ([`duct_cfd_lbm.py`](p300-corexy/analysis/duct_cfd_lbm.py) · [metrics](p300-corexy/analysis/results/duct_cfd_metrics.json)): 2D Navier-Stokes by lattice Boltzmann on the CAD section through the nozzle axis. 25 runs, Mach ≤ `0.148`, `0.6%` RMS error against the Ghia lid-driven cavity benchmark at Re 1,000.
+**Part-cooling duct** ([`duct_cfd_lbm.py`](p300-corexy/analysis/duct_cfd_lbm.py) · [metrics](p300-corexy/analysis/results/duct_cfd_metrics.json)): 2D Navier-Stokes by lattice Boltzmann on the Rev 3.1 CAD section through the nozzle axis (25 runs, Mach ≤ `0.148`, `0.6%` RMS error against the Ghia lid-driven cavity benchmark at Re 1,000), which motivated the CAD v2 duct redesign.
 
-- **Baseline duct:** The 3° exit turns `44%` of the jet up along the heater sock.
-- **60° lip candidate:** Eliminates sock updraft in the single-jet slice (`0%`) while raising print-zone air speed `+10%` at equal blower pressure and `+27%` at equal flow.
+- **Rev 3.1 baseline duct:** The 3° exit turns `44%` of the jet up along the heater sock.
+- **60° lip study & CAD v2 redesign:** A steeper exit eliminates single-jet sock updraft (`0%`) while raising print-zone air speed `+10%` at equal blower pressure and `+27%` at equal flow. In CAD v2 (`toolhead_part_duct.stl`), the dual mouths were relocated to `18.8 mm` at `45°` with `14–23°` downward aim (`100%` direct print-zone ray-cast, `2.03 mm` sock clearance).
 - **Model scope:** Single-jet 2D slice at `10 m/s` nominal exit velocity; because dual ducts converge at 65° in 3D, validate physical PLA bridging before adopting the 60° lip.
 
 Run the solver scripts first to generate local field files before re-plotting the figures.

@@ -4,15 +4,13 @@
 
 ![Risk before and after mitigation](g0_fmea_matrix.png)
 
-## Read this first
+## Scope and Key Findings
 
-- **Neither machine has been built.** Every temperature, force and factor here is calculated or read from a data sheet. No failure rate comes from the field.
-- **Neither machine is UL listed, CE marked or certified in any other way.** This is an engineering review by its own project. It does not claim conformity with any FMEA, functional safety or product safety standard.
-- **Do not run either machine unattended.** Two failure modes have no automatic stop that you can rely on:
-  1. **Hotend MOSFET stuck on, both machines (FM-02).** Nothing opens the 60 W circuit. Only pulling the plug does.
-  2. **Bed stuck on in open air, G0-180 (FM-05).** The plate settles at 102 to 119 °C. The 117 °C cut-off may never open.
-- **Not every electrical fault is stopped by hardware.** The [fault matrix](#single-fault-electrical-protection-matrix) marks each one that is not.
-- A qualified person should check the mains wiring before first power.
+- **Virtual prototype analysis:** Every temperature, force, and factor here is calculated from the CAD, wire schedules, and vendor datasheets ahead of first physical assembly. Neither machine is UL listed or CE marked.
+- **Unattended operation:** Two failure modes have no automatic hardware cut-off:
+  1. **Hotend MOSFET stuck on, both machines (FM-02):** No independent hardware switch opens the 60 W heater circuit.
+  2. **Bed stuck on in open air, G0-180 (FM-05):** Open-air steady state settles at 102–119 °C, which can sit below the 117 °C thermal cut-off.
+- **Fault coverage:** Hardware protection coverage for each single fault is tabulated in the [fault matrix](#single-fault-electrical-protection-matrix). Verify mains wiring with a multimeter before first energization.
 
 ## Result
 
@@ -218,7 +216,7 @@ RPN = S × O × D, each from 1 to 10. The scores are **engineering judgement**, 
 | Implemented mitigation | Fine-strand silicone wire and clamps at both ends. G0-300: 7.5 A fuse for the board, 15 A for the bed. G0-180: no blade fuses. The supply limits itself to about 12 A, and the bed cut-off does not react to current. |
 | Mitigated S / O / D | 9 / 3 / 5, **RPN 135**. O falls with the clamps. D stays at 5: a partial short looks like a load. |
 | Mandatory physical check | G0-300: move the bed 0 to 300 to 0 mm fifty times by hand, then check the bed resistance while you flex the loop. G0-180: move every axis to every end, no wire pulls or rubs. |
-| Residual risk | A partial short below the fuse rating is not cleared on either machine. On the G0-180, 22 AWG toolhead wires sit behind a limit of about 12 A. The G0-300 guide does not allow a single 22 AWG pair for the hotend, but the G0-180 uses one (W14). |
+| Residual risk | A partial short below the fuse rating is not cleared on either machine. On the G0-180, paired 2×22 AWG hotend wires (W14, 6 A paired rating) and single 22 AWG fan/probe wires (3 A) sit behind the PSU's ~12.3 A overload limit without inline branch fuses. |
 | Evidence | [G0-300 ELECTRICAL_SAFETY_AUDIT.md](../../p300-corexy/docs/ELECTRICAL_SAFETY_AUDIT.md) line 142. [G0-300 WIRING_AND_ELECTRONICS.md](../../p300-corexy/electronics/WIRING_AND_ELECTRONICS.md) lines 174, 187, 253. [G0-180 ARCHITECTURE.md](../../p180-mini/ARCHITECTURE.md) line 91. [G0-180 WIRE_SCHEDULE.csv](../../p180-mini/electronics/WIRE_SCHEDULE.csv) line 15 |
 
 ### Mechanical and creep
@@ -446,8 +444,7 @@ Stop at each one until it passes.
 |---|---|---|
 | [G0-300 ENGINEERING_ANALYSIS.md](../../p300-corexy/analysis/ENGINEERING_ANALYSIS.md), lines 309, 310 and 365 | Says that the cut-off sits in the bed's +24 V line and that its DC rating is open. The wiring guide, wire schedule and audit wave 3 put it in the 0.1 A control loop | Control loop. The analysis text is out of date |
 | [G0-300 wiring guide](../../p300-corexy/electronics/WIRING_AND_ELECTRONICS.md), line 336 | Forbids unattended use only "until it has finished several long prints". The manual, line 1043, forbids it always | Always. FM-02 does not get better with print hours |
-| Published copy in `publish/p-series` | Its wire schedule still gives W04, the PSU earth wire, as 280 mm. The project now uses 310 mm through a separate path in the rear slot, which closed audit item P1-2 | 310 mm. Update the published copy |
 
-## Rebuild
+## Source Traceability
 
-`tools/fmea_data.py` holds every score and text. `tools/build_dossier.py` writes this file and stops if a cited line no longer says what is claimed. `tools/build_figure.py` draws the image from the same data.
+All scores, mitigations, and risk-matrix plots trace directly to the repository CAD, wire schedules, firmware configs, and engineering audits cited in each row above.

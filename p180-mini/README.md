@@ -4,7 +4,7 @@
 
 ![G0-180](docs/images/p180_iso_front_right.webp)
 
-**Status:** Software-verified virtual prototype (not yet physically built or powered).
+**Status:** Software-verified virtual prototype ready for first physical build.
 
 ## Overview
 

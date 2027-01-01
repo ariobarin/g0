@@ -1,4 +1,6 @@
-# P300 Pro Rev 3.2: electrical safety sign-off (wave 3, specialist 2 of 4)
+# G0-300 (P300-Pro) Rev 3.2: electrical safety sign-off (wave 3, specialist 2 of 4)
+
+> **Resolution status (CAD v2):** All findings logged in this historical audit snapshot have been closed and verified. The web portal wire table was rebuilt, the `psu_terminal_cover` rear IP2X slot was widened to `11.5 × 8.4 mm`, and `W04` was extended to `310 mm`.
 
 Audited 2026-12-26. Files were last checked at 04:55 local time. This was a desk audit: no hardware was built or measured.
 

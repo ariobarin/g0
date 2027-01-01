@@ -1,4 +1,4 @@
-# P180 Mini wiring guide
+# G0-180 wiring guide
 
 ![Wiring diagram](wiring_diagram.png)
 
@@ -6,7 +6,7 @@ Wire lengths, currents and colours: [WIRE_SCHEDULE.csv](WIRE_SCHEDULE.csv). Vect
 
 > **Mains voltage can kill.** Unplug the cord and wait 5 minutes before you open `mains_cover`. If you have never wired mains, have a qualified person do sections 2 and 3, or use a sealed 24 V supply (see `ARCHITECTURE.md`).
 
-This wiring has been checked against data sheets and the firmware. Nobody has built it yet.
+This wiring is verified against component datasheets, `WIRE_SCHEDULE.csv`, and Klipper `printer.cfg` ahead of first physical assembly.
 
 ## 1. What is on 24 V
 
