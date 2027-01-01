@@ -1,10 +1,10 @@
 {
  "summary": {
-  "verdict": "PASS",
-  "checks": 602,
-  "pass": 574,
-  "p0_fail": 0,
-  "p1_fail": 28,
+  "verdict": "FAIL",
+  "checks": 605,
+  "pass": 573,
+  "p0_fail": 5,
+  "p1_fail": 27,
   "categories": {
    "LINT-DFM": {
     "checks": 373,
@@ -19,22 +19,22 @@
     "p1_fail": 0
    },
    "LINT-ELEC": {
-    "checks": 39,
-    "pass": 39,
-    "p0_fail": 0,
+    "checks": 41,
+    "pass": 37,
+    "p0_fail": 4,
     "p1_fail": 0
    },
    "LINT-FEA": {
-    "checks": 67,
+    "checks": 68,
     "pass": 67,
-    "p0_fail": 0,
+    "p0_fail": 1,
     "p1_fail": 0
    },
    "LINT-CAD": {
     "checks": 29,
-    "pass": 28,
+    "pass": 29,
     "p0_fail": 0,
-    "p1_fail": 1
+    "p1_fail": 0
    }
   }
  },
@@ -97,7 +97,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/ab_motor_mount_left.stl",
-   "measured": "395 mm2, longest bridge 7.1 mm",
+   "measured": "393 mm2, longest bridge 7.1 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -111,7 +111,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/ab_motor_mount_left.stl",
-   "measured": "58% (3110 mm2)",
+   "measured": "58% (3113 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -176,7 +176,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/ab_motor_mount_right.stl",
-   "measured": "442 mm2, longest bridge 16.5 mm",
+   "measured": "431 mm2, longest bridge 16.8 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -190,7 +190,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/ab_motor_mount_right.stl",
-   "measured": "57% (3042 mm2)",
+   "measured": "57% (3054 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -722,7 +722,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/bed_yoke_front.stl",
-   "measured": "530 mm2, longest bridge 12.5 mm",
+   "measured": "537 mm2, longest bridge 12.5 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -800,7 +800,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/bed_yoke_front_mirrored.stl",
-   "measured": "530 mm2, longest bridge 12.5 mm",
+   "measured": "537 mm2, longest bridge 12.5 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -878,7 +878,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/bed_yoke_rear.stl",
-   "measured": "437 mm2, longest bridge 12.2 mm",
+   "measured": "444 mm2, longest bridge 12.5 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -1828,7 +1828,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/front_idler_mount_left.stl",
-   "measured": "352 mm2, longest bridge 7.5 mm",
+   "measured": "301 mm2, longest bridge 7.5 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -1842,7 +1842,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/front_idler_mount_left.stl",
-   "measured": "38% (1299 mm2)",
+   "measured": "36% (1218 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -1906,7 +1906,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/front_idler_mount_right.stl",
-   "measured": "352 mm2, longest bridge 7.5 mm",
+   "measured": "301 mm2, longest bridge 7.5 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -1920,7 +1920,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/front_idler_mount_right.stl",
-   "measured": "38% (1299 mm2)",
+   "measured": "36% (1218 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -1958,7 +1958,7 @@
    "severity": "P0",
    "title": "fits the 256 mm plate",
    "file": "cad/exports/stl/front_logo_badge.stl",
-   "measured": "52 x 16 x 2 mm, turned 52",
+   "measured": "60 x 15 x 2 mm, turned 60",
    "limit": "<= 256 mm",
    "hint": "",
    "refs": []
@@ -1998,7 +1998,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/front_logo_badge.stl",
-   "measured": "51% (418 mm2)",
+   "measured": "53% (464 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -2036,7 +2036,7 @@
    "severity": "P0",
    "title": "fits the 256 mm plate",
    "file": "cad/exports/stl/front_tensioner_block.stl",
-   "measured": "39 x 22 x 30 mm, turned 39",
+   "measured": "39 x 25 x 30 mm, turned 39",
    "limit": "<= 256 mm",
    "hint": "",
    "refs": []
@@ -2062,7 +2062,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/front_tensioner_block.stl",
-   "measured": "282 mm2, longest bridge 4.8 mm",
+   "measured": "295 mm2, longest bridge 4.8 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -2076,7 +2076,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/front_tensioner_block.stl",
-   "measured": "58% (506 mm2)",
+   "measured": "53% (520 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -2114,7 +2114,7 @@
    "severity": "P0",
    "title": "fits the 256 mm plate",
    "file": "cad/exports/stl/front_tensioner_block_right.stl",
-   "measured": "39 x 22 x 30 mm, turned 39",
+   "measured": "39 x 25 x 30 mm, turned 39",
    "limit": "<= 256 mm",
    "hint": "",
    "refs": []
@@ -2140,7 +2140,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/front_tensioner_block_right.stl",
-   "measured": "282 mm2, longest bridge 4.8 mm",
+   "measured": "295 mm2, longest bridge 4.8 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -2154,7 +2154,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/front_tensioner_block_right.stl",
-   "measured": "58% (506 mm2)",
+   "measured": "53% (520 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -2544,7 +2544,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/klicky_probe_body.stl",
-   "measured": "102 mm2, longest bridge 5.7 mm",
+   "measured": "101 mm2, longest bridge 5.7 mm",
    "limit": "<= 150 mm2",
    "hint": "",
    "refs": [
@@ -3610,7 +3610,7 @@
    "severity": "P0",
    "title": "fits the 256 mm plate",
    "file": "cad/exports/stl/toolhead_part_duct.stl",
-   "measured": "64 x 27 x 48 mm, turned 64",
+   "measured": "64 x 24 x 48 mm, turned 64",
    "limit": "<= 256 mm",
    "hint": "",
    "refs": []
@@ -3636,7 +3636,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/toolhead_part_duct.stl",
-   "measured": "223 mm2, longest bridge 6.2 mm",
+   "measured": "210 mm2, longest bridge 7.8 mm",
    "limit": "<= 150 mm2",
    "hint": "It bridges or curves rather than hangs, so it prints, but check the finish or reduce it.",
    "refs": [
@@ -3650,7 +3650,7 @@
    "severity": "P1",
    "title": "bed contact",
    "file": "cad/exports/stl/toolhead_part_duct.stl",
-   "measured": "48% (822 mm2)",
+   "measured": "38% (569 mm2)",
    "limit": ">= 25% of the footprint",
    "hint": "",
    "refs": [
@@ -3714,7 +3714,7 @@
    "severity": "P1",
    "title": "steep downward area",
    "file": "cad/exports/stl/toolhead_tension_lever.stl",
-   "measured": "74 mm2, longest bridge 4.6 mm",
+   "measured": "69 mm2, longest bridge 4.6 mm",
    "limit": "<= 150 mm2",
    "hint": "",
    "refs": [
@@ -6396,7 +6396,7 @@
    "severity": "P1",
    "title": "L and N have a second layer of insulation between the two covers",
    "file": "electronics/WIRE_SCHEDULE.csv, bom/component_specs.json",
-   "measured": "130 mm over a 95 mm run, 300 V",
+   "measured": "150 mm over a 123 mm run, 300 V",
    "limit": ">= 10 mm inside each cover, 300 V",
    "hint": "",
    "refs": [
@@ -6630,15 +6630,15 @@
    ]
   },
   {
-   "status": "PASS",
+   "status": "FAIL",
    "category": "LINT-ELEC",
    "id": "LINT-ELEC-CUTOFF:trip",
    "severity": "P0",
-   "title": "bed cut-off opens below the stuck-on bed temperature",
+   "title": "both insulated fault models can reach the upper trip tolerance",
    "file": "bom/BOM.csv",
-   "measured": "lowest trip 115 C, stuck bed settles at 124 C",
-   "limit": "105 to < 120 C",
-   "hint": "",
+   "measured": "constant 123.78 C, copper PTC 103.61 C",
+   "limit": "both above 120 C at plate before sensor lag",
+   "hint": "Validate independent interruption using measured cap, plate and hotspot temperatures.",
    "refs": [
     "ELEC P0-8"
    ]
@@ -6648,25 +6648,53 @@
    "category": "LINT-ELEC",
    "id": "LINT-ELEC-CUTOFF:spec",
    "severity": "P0",
-   "title": "component_specs.json carries a safe cut-off",
+   "title": "disc marking matches spec and clears the print target",
    "file": "bom/component_specs.json",
-   "measured": "trip_c = 115",
-   "limit": "105 to < 120",
+   "measured": "trip 115 +/- 5 C",
+   "limit": "lower limit above 100 C, BOM agrees",
    "hint": "",
    "refs": [
     "ELEC P0-8"
    ]
   },
   {
-   "status": "PASS",
+   "status": "FAIL",
    "category": "LINT-ELEC",
    "id": "LINT-ELEC-CUTOFF:dc_rating",
-   "severity": "P1",
-   "title": "cut-off breaks only control current, or has a DC rating",
+   "severity": "P0",
+   "title": "disc has documented DC breaking capacity for the coil",
    "file": "electronics/WIRE_SCHEDULE.csv",
-   "measured": "0.1 A through the disc",
-   "limit": "<= 0.5 A, or a stated DC rating",
-   "hint": "",
+   "measured": "loop 0.1 A, verified coil rating None",
+   "limit": "24 V DC inductive rating and source",
+   "hint": "Obtain the actual DC coil rating with suppression or redesign the protection.",
+   "refs": [
+    "ELEC P0-8"
+   ]
+  },
+  {
+   "status": "FAIL",
+   "category": "LINT-ELEC",
+   "id": "LINT-ELEC-CUTOFF:cold_load",
+   "severity": "P0",
+   "title": "cold all-on sensitivity fits PSU rating",
+   "file": "analysis/results/metrics.json",
+   "measured": "386.92 W if rated hot",
+   "limit": "<= 350.4 W before derating",
+   "hint": "Measure cold resistance and simultaneous loads. Qualify the supply and protection against the actual worst case.",
+   "refs": [
+    "Cold-start sensitivity"
+   ]
+  },
+  {
+   "status": "FAIL",
+   "category": "LINT-ELEC",
+   "id": "LINT-ELEC-CUTOFF:hotend",
+   "severity": "P0",
+   "title": "independent hotend disconnection evidenced",
+   "file": "electronics/WIRE_SCHEDULE.csv",
+   "measured": "no independent interruption demonstrated",
+   "limit": "part in BOM and validated fault test",
+   "hint": "Protect against a stuck-on HE output.",
    "refs": [
     "ELEC P0-8"
    ]
@@ -6676,7 +6704,7 @@
    "category": "LINT-ELEC",
    "id": "LINT-ELEC-CUTOFF:stuck_mosfet",
    "severity": "P0",
-   "title": "cut-off still opens the bed supply when the MOSFET has shorted",
+   "title": "relay contact present in series with bed supply",
    "file": "electronics/WIRE_SCHEDULE.csv, bom/BOM.csv",
    "measured": "40 A relay contact in the 9.2 A supply, coil released by the disc",
    "limit": "relay contact in series with MOSFET V+",
@@ -6735,7 +6763,7 @@
    "title": "max_accel is within the Y shaper limit, nozzle at the front",
    "file": "software/firmware/printer.cfg",
    "measured": "4300",
-   "limit": "<= 4344 mm/s2",
+   "limit": "<= 4367 mm/s2",
    "hint": "",
    "refs": [
     "ME P0-13",
@@ -6840,7 +6868,7 @@
    "title": "slicer profiles respect the same acceleration limit",
    "file": "software/",
    "measured": "all within",
-   "limit": "<= 4344",
+   "limit": "<= 4367",
    "hint": "",
    "refs": [
     "ME P0-13",
@@ -6904,7 +6932,7 @@
    "severity": "P0",
    "title": "A/B motor mount, layers, creep",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "2.95",
+   "measured": "2.824",
    "limit": ">= 1.85",
    "hint": "",
    "refs": []
@@ -6916,7 +6944,7 @@
    "severity": "P0",
    "title": "A/B motor mount, layers, peak",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "6.622",
+   "measured": "6.338",
    "limit": ">= 3",
    "hint": "",
    "refs": []
@@ -6928,7 +6956,7 @@
    "severity": "P0",
    "title": "Idler ear, layers, creep",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "1.786",
+   "measured": "1.665",
    "limit": ">= 1.5",
    "hint": "",
    "refs": []
@@ -6940,7 +6968,7 @@
    "severity": "P0",
    "title": "Idler ear, layers, peak",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "4.008",
+   "measured": "3.737",
    "limit": ">= 3",
    "hint": "",
    "refs": []
@@ -6952,7 +6980,7 @@
    "severity": "P0",
    "title": "Tensioner clevis, shaft nut tight, creep",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "1.514",
+   "measured": "1.443",
    "limit": ">= 1.38",
    "hint": "",
    "refs": []
@@ -6964,7 +6992,7 @@
    "severity": "P0",
    "title": "Tensioner clevis, shaft nut tight, peak",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "3.398",
+   "measured": "3.239",
    "limit": ">= 3",
    "hint": "",
    "refs": []
@@ -7086,7 +7114,7 @@
    "severity": "P0",
    "title": "LC2b 15 N crash: XY joint factor across layers",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "7.909",
+   "measured": "7.891",
    "limit": ">= 3",
    "hint": "",
    "refs": [
@@ -7124,7 +7152,7 @@
    "severity": "P0",
    "title": "max_accel / MZV limit in Y, nozzle at front",
    "file": "analysis/results/metrics.json (fea_structural, rev3)",
-   "measured": "0.9899",
+   "measured": "0.9848",
    "limit": "<= 1",
    "hint": "",
    "refs": []
@@ -7336,9 +7364,9 @@
   {
    "status": "PASS",
    "category": "LINT-FEA",
-   "id": "LINT-FEA-OPEN:thermal_power.bed_cut_off_opens_below_a_stuck_on_insulated_bed",
+   "id": "LINT-FEA-OPEN:thermal_power.constant_220_w_only_insulated_plate_minus_nominal_disc_setting",
    "severity": "P0",
-   "title": "Bed cut-off opens below a stuck-on insulated bed",
+   "title": "Constant 220 W only, insulated plate minus nominal disc setting",
    "file": "analysis/results/metrics.json (thermal_power, rev3)",
    "measured": "8.784",
    "limit": ">= 5 C",
@@ -7348,9 +7376,9 @@
   {
    "status": "PASS",
    "category": "LINT-FEA",
-   "id": "LINT-FEA-OPEN:thermal_power.bed_cut_off_stays_closed_above_the_110_c_shutdown",
+   "id": "LINT-FEA-OPEN:thermal_power.nominal_disc_setting_minus_firmware_limit_tolerance_excluded",
    "severity": "P0",
-   "title": "Bed cut-off stays closed above the 110 C shutdown",
+   "title": "Nominal disc setting minus firmware limit, tolerance excluded",
    "file": "analysis/results/metrics.json (thermal_power, rev3)",
    "measured": "5",
    "limit": ">= 5 C",
@@ -7384,9 +7412,9 @@
   {
    "status": "PASS",
    "category": "LINT-FEA",
-   "id": "LINT-FEA-OPEN:thermal_power.24_v_supply_everything_on",
+   "id": "LINT-FEA-OPEN:thermal_power.24_v_supply_nominal_all_on_only",
    "severity": "P0",
-   "title": "24 V supply, everything on",
+   "title": "24 V supply, nominal all-on only",
    "file": "analysis/results/metrics.json (thermal_power, rev3)",
    "measured": "91.32",
    "limit": "<= 100 %",
@@ -7396,9 +7424,9 @@
   {
    "status": "PASS",
    "category": "LINT-FEA",
-   "id": "LINT-FEA-OPEN:thermal_power.24_v_supply_staged_heating",
+   "id": "LINT-FEA-OPEN:thermal_power.24_v_supply_nominal_staged_averages",
    "severity": "P0",
-   "title": "24 V supply, staged heating",
+   "title": "24 V supply, nominal staged averages",
    "file": "analysis/results/metrics.json (thermal_power, rev3)",
    "measured": "65.64",
    "limit": "<= 80 %",
@@ -7534,6 +7562,20 @@
    ]
   },
   {
+   "status": "FAIL",
+   "category": "LINT-FEA",
+   "id": "LINT-FEA-TENSIONER:local",
+   "severity": "P0",
+   "title": "tensioner margins hold at the smaller stress averaging length",
+   "file": "analysis/results/metrics.json",
+   "measured": "0.5 mm elements, 1.5 mm average, creep 1.279, peak 2.871",
+   "limit": "creep >= 1.38 and peak >= 3.0",
+   "hint": "Resolve local stress and demonstrate creep life in the printed orientation.",
+   "refs": [
+    "Belt clevis sensitivity"
+   ]
+  },
+  {
    "status": "PASS",
    "category": "LINT-FEA",
    "id": "LINT-FEA-ORTHO:ab_mount",
@@ -7570,7 +7612,7 @@
    "severity": "P0",
    "title": "xy_joint: stress along layers",
    "file": "analysis/results/metrics.json",
-   "measured": "creep 6.95, peak 17.71",
+   "measured": "creep 6.93, peak 17.67",
    "limit": "creep >= 1.35, peak >= 3.0",
    "hint": "",
    "refs": [
@@ -7585,7 +7627,7 @@
    "severity": "P0",
    "title": "z_clamp: stress ACROSS layers",
    "file": "analysis/results/metrics.json",
-   "measured": "creep 10.77, peak 41.33",
+   "measured": "creep 10.70, peak 41.11",
    "limit": "creep >= 1.35, peak >= 3.0",
    "hint": "",
    "refs": [
@@ -7600,7 +7642,7 @@
    "severity": "P0",
    "title": "bed_yoke: stress ACROSS layers",
    "file": "analysis/results/metrics.json",
-   "measured": "creep 79.89, peak 235.91",
+   "measured": "creep 79.24, peak 234.37",
    "limit": "creep >= 1.35, peak >= 3.0",
    "hint": "",
    "refs": [
@@ -7645,7 +7687,7 @@
    "severity": "P0",
    "title": "tensioner_block: stress along layers",
    "file": "analysis/results/metrics.json",
-   "measured": "creep 1.61, peak 3.62",
+   "measured": "creep 1.78, peak 3.99",
    "limit": "creep >= 1.35, peak >= 3.0",
    "hint": "",
    "refs": [
@@ -7740,7 +7782,7 @@
    "severity": "P0",
    "title": "no clash at nominal print centre",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7752,7 +7794,7 @@
    "severity": "P0",
    "title": "no clash at bed top, front left",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7764,7 +7806,7 @@
    "severity": "P0",
    "title": "no clash at bed top, front right",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7776,7 +7818,7 @@
    "severity": "P0",
    "title": "no clash at bed top, rear left",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7788,7 +7830,7 @@
    "severity": "P0",
    "title": "no clash at bed top, rear right",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7800,7 +7842,7 @@
    "severity": "P0",
    "title": "no clash at bed bottom, centre",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7812,7 +7854,7 @@
    "severity": "P0",
    "title": "no clash at Y max home, X min",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7824,7 +7866,7 @@
    "severity": "P0",
    "title": "no clash at Y max home, X max",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7836,7 +7878,7 @@
    "severity": "P0",
    "title": "no clash at X min on bumper",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7848,7 +7890,7 @@
    "severity": "P0",
    "title": "no clash at X max on bumper",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7860,7 +7902,7 @@
    "severity": "P0",
    "title": "no clash at bed on Z bumpers",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7872,7 +7914,7 @@
    "severity": "P0",
    "title": "no clash at probe pick-up at dock",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "0 clashes, 133386 pairs of 517 parts",
+   "measured": "0 clashes, 135460 pairs of 521 parts",
    "limit": "0 clashes, every pair tested",
    "hint": "",
    "refs": []
@@ -7884,7 +7926,7 @@
    "severity": "P0",
    "title": "STEP solids equal the verified part count",
    "file": "cad/exports/P300_CoreXY_Full_Assembly.step",
-   "measured": "517 solids, report [517]",
+   "measured": "521 solids, report [521]",
    "limit": "equal",
    "hint": "",
    "refs": []
@@ -7920,21 +7962,21 @@
    "severity": "P0",
    "title": "STEP re-import count matches",
    "file": "cad/exports/full_assembly_verification.json",
-   "measured": "517 solids (expected 517)",
-   "limit": "517",
+   "measured": "521 solids (expected 521)",
+   "limit": "521",
    "hint": "",
    "refs": []
   },
   {
-   "status": "FAIL",
+   "status": "PASS",
    "category": "LINT-CAD",
    "id": "LINT-CAD-STL:match",
-   "severity": "P1",
+   "severity": "P0",
    "title": "every machine STL is the same shape as a solid in the STEP",
    "file": "cad/exports/stl",
-   "measured": "corner_fascia_accent",
+   "measured": "56 matched, 2 workshop aids are not in the assembly",
    "limit": "all",
-   "hint": "The STL is stale, never assembled, or printed at an angle the linter cannot match. Its print direction is unchecked.",
+   "hint": "",
    "refs": []
   },
   {

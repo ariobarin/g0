@@ -98,13 +98,13 @@ NEMA17_PILOT_D = 22.0
 NEMA17_SHAFT_D = 5.0
 NEMA17_SHAFT_LEN = 24.0
 
-AB_MOTOR_A_XY = (-189.0, 199.0)        # Rear-left
-AB_MOTOR_B_XY = (189.0, 199.0)         # Rear-right
+AB_MOTOR_A_XY = (-188.6, 198.5)        # Rear-left
+AB_MOTOR_B_XY = (188.6, 198.5)         # Rear-right
 AB_MOTOR_Z_RANGE = (398.0, 438.0)      # Body below top mount plate; shaft extends 438..462
 
 # Front tensioned idler pulley centers
-FRONT_IDLER_L_XY = (-189.0, -214.0)
-FRONT_IDLER_R_XY = (189.0, -214.0)
+FRONT_IDLER_L_XY = (-188.6, -214.0)
+FRONT_IDLER_R_XY = (188.6, -214.0)
 
 # Nominal display position for assembly renders (bed center)
 BED_CENTER_X = 0.0

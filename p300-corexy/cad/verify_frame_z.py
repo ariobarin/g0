@@ -181,8 +181,9 @@ def main() -> int:
         y, nut = top[yoke[s]][0], top[f"brass_nut_{s}"][0]
         v = max(nut.translate(cq.Vector(NUT_FLOAT * math.cos(a), NUT_FLOAT * math.sin(a), 0)).intersect(y).Volume()
                 for a in (k * math.pi / 8 for k in range(16)))
-        slack = (NUT_HOLE_D - 3.0) / 2
-        w = max(top[f"M3_nut_float_{s}_{i}"][0].translate(cq.Vector(slack * 0.98 * math.cos(a), slack * 0.98 * math.sin(a), 0)).intersect(y).Volume()
+        slack = NUT_FLOAT
+        check((NUT_HOLE_D - 3.0) / 2 >= slack, f"{s} screw pattern follows entire nut translation")
+        w = max(top[f"M3_nut_float_{s}_{i}"][0].translate(cq.Vector(slack * math.cos(a), slack * math.sin(a), 0)).intersect(y).Volume()
                 for i in range(1, 5) for a in (k * math.pi / 4 for k in range(8)))
         check(v < VOL_TOL and w < VOL_TOL, f"{s} nut floats +/-{NUT_FLOAT} in 16 directions, its screws +/-{slack:.1f} in 8: overlap {max(v, w):.4f} mm3")
         b, c = top[f"shim_8x12x05_{s}_2"][1], top[f"lock_collar_t8_8x14x7_{s}"][1]

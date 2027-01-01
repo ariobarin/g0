@@ -1,5 +1,7 @@
 # G0: Open Parametric 3D Printers
 
+> **G0-300 build hold. Keep the machine unpowered.** The heater fault analysis, mains protection and mechanical fit checks still have open findings. See the [build review](p300-corexy/docs/BUILD_REVIEW.md) before buying, printing or assembling. Published v1.0 files predate this revision.
+
 **Two open-source 3D printers (`G0-300` and `G0-180`). Every bracket, gear bay, wiring schematic, and Klipper config is generated deterministically from Python.**
 
 ![G0-300 and G0-180 rendered in one scene at the same scale](docs/media/p-series-same-scale.webp)
@@ -14,7 +16,7 @@
 
 **G0** is a two-printer open hardware family engineered from scratch in CadQuery Python. **G0-300** (`p300-corexy/`) is a 300 × 300 × 300 mm open-frame CoreXY with a belted triple-leadscrew Z stage and 9.576:1 geared direct drive. **G0-180** (`p180-mini/`) is a 180 × 180 × 180 mm desktop Klipper machine built from four aluminum extrusions and 16 printed designs for $321 in components. Zero external STLs or STEPs were imported; every solid, fastener, earth bond, and motion envelope is verified in code across FEA, orthotropic FDM manufacturability, 12-pose collision sweeps, and 3D insertion-path checks.
 
-> **Prototype status:** Software-verified virtual prototypes ready for first physical build. Purchased-part interfaces follow vendor specifications; complete the [incoming caliper check](#measure-before-you-print) before printing and have mains wiring inspected by a qualified person before first power-on. Coding agents authored the CAD and engineering checks under human direction, with separate multi-agent reviews archived in full.
+> **Prototype status.** G0-300 procurement, fabrication and power-on remain on hold. Both machines require physical validation. See the [incoming caliper check](#measure-before-you-print).
 
 ---
 
@@ -29,11 +31,11 @@
 | **Heated bed** | 100 °C textured PEI on 120 °C magnetic base (220 W) | 100 °C textured PEI (90 °C sustained), direct 24 V |
 | **Firmware limits** | Klipper · 300 mm/s · 4,300 mm/s² (modeled) | Klipper · 300 mm/s · 3,300 mm/s² (modeled) |
 | **Printed parts** | 58 designs (including 2 alignment jigs) | 16 designs |
-| **Modeled parts (solids)** | 517 (517) | 367 (389) |
+| **Modeled parts (solids)** | 521 (521), 624 with wiring | 367 (389) |
 | **Component BOM** | **$787.09** (open frame) | **$320.94** ($338.19 with Pi Zero 2 W) |
 | **Full documentation** | [p300-corexy/README.md](p300-corexy/README.md) | [p180-mini/README.md](p180-mini/README.md) |
 
-*Component pricing recorded December 25–26, 2026, excluding shipping, tax, filament, and G0-300 enclosure panels/Klipper host. A low-cost parts-only BOM variant (`G0-300 Eco`, $297.78, concept BOM) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md).*
+*Component pricing recorded December 25–26, 2026, excluding shipping, tax, filament, and G0-300 enclosure panels/Klipper host. A low-cost parts-only BOM variant (`G0-300 Eco`, $301.42, concept BOM) is documented in [BUDGET_OPTIONS.md](p300-corexy/bom/BUDGET_OPTIONS.md).*
 
 ---
 
@@ -42,7 +44,7 @@
 | **G0-300** | **G0-180** |
 |:---:|:---:|
 | [![G0-300 exploded into five subsystems](p300-corexy/docs/images/full_exploded.webp)](p300-corexy/README.md) | [![G0-180 exploded](p180-mini/docs/images/p180_exploded.webp)](p180-mini/README.md) |
-| 517 modeled parts across five modular subsystems | 367 modeled parts on four square-cut 2040 aluminum extrusions |
+| 521 mechanical parts on this branch. The v1.0 preview shows 517 | 367 modeled parts on four square-cut 2040 aluminum extrusions |
 | [![G0-300 toolhead cutaway](p300-corexy/docs/images/toolhead_cutaway_side.webp)](p300-corexy/cad/toolhead.py) | [![G0-180 toolhead](p180-mini/docs/images/p180_toolhead_detail.webp)](p180-mini/cad/toolhead.py) |
 | Sectioned 9.576:1 open-bay HGX-Lite gear drive & TZ-V6 hotend | Compact direct-drive carriage with 3 printed parts |
 | [![G0-300 wiring diagram](docs/media/p300_wiring.webp)](p300-corexy/electronics/WIRING_AND_ELECTRONICS.md) | [![G0-180 wiring diagram](docs/media/p180_wiring.webp)](p180-mini/electronics/WIRING_AND_ELECTRONICS.md) |
@@ -102,7 +104,7 @@ Both printers went through multi-wave mechanical, electrical, fastener, and DFM 
 | **Open-bay extruder (`toolhead_extruder_body`)** | An early enclosed housing passed 584 static checks with zero blocking failures yet physically trapped the 37T gear with no assembly path. Redesigned with an open rear gear bay and low-profile button-head fasteners; gears, pins, and bearings now clear with `0.0000 mm³` swept interference. |
 | **Triple-screw Z plane (`z_stage.py`)** | Three `TR8×2` self-locking screws provide three-point vertical bed support with **free top ends**, `±1.10 mm` radial nut float, and slotted upper rod clamps so rolled-screw runout never fights the three hardened Ø8 mm smooth rods. |
 | **Compression bed yoke (`bed_yoke_cap`)** | An initial split-clamp LM8LUU holder pulled FDM plastic across layer lines (modeled FoS `0.73`). Replaced with a 4-screw solid compression V-block loading along the strong XY plane (modeled FoS **`3.74`**). |
-| **Clamped belt tensioner (`front_tensioner_block`)** | Thickened from a thin 1.4 mm nut pocket to a 4 mm housing where the tightened M5×40 idler bolt acts as a structural compression strut tying top and bottom clevis arms together (creep FoS **`1.51`** clamped vs. `0.77` if left loose). |
+| **Clamped belt tensioner (`front_tensioner_block`)** | Thickened from a thin 1.4 mm nut pocket to a 4 mm housing where the tightened M5×40 idler bolt acts as a structural compression strut tying top and bottom clevis arms together (creep FoS **`1.45`** clamped vs. `0.81` loose. Local sensitivity drops below target even when clamped). |
 | **Braced spool mount** | Side-mounting a 1.25 kg spool to one vertical 2020 column resonated at `14.5 Hz`; adding a diagonal brace into the bottom beam raised first structural resonance to **`24.3 Hz`** on firm feet (`24.5 Hz` empty; `12.0 Hz` rigid-body rock on soft TPU feet). |
 | **Shielded mains & DC thermal safety** | Corrected PSU terminal pitch (`10.8 mm → 9.5 mm`), left terminal #4 empty beside the UL 94 V-0 filament barrier wall, fixed a reversed controller `POWER` schematic polarity, and replaced direct AC-rated thermal discs with a 115 °C disc driving a 24 V DC relay coil (G0-300) and a DC-rated 5 A cut-off (G0-180). |
 
@@ -188,7 +190,7 @@ pip install -r requirements.txt
 |---|---|
 | Shift-left firmware, wiring, BOM & link preflight | `python tools/preflight_check.py` |
 | Rebuild & diff all 74 STLs from Python | `python tools/rebuild_stls.py` (or `python build.py`) |
-| Firmware & slicer test suites (214 + 106 tests) | `python -m pytest p300-corexy/software/tests` · `python -m pytest p180-mini/software/tests` |
+| Firmware & slicer test suites (247 + 106 tests) | `python -m pytest p300-corexy/software/tests` · `python -m pytest p180-mini/software/tests` |
 | BOM & cost checks | `python p300-corexy/bom/verify_bom.py` · `python p180-mini/bom/verify_bom.py` |
 | Export full CAD & hierarchical STEP | `python p300-corexy/cad/assembly.py` · `python p180-mini/cad/assembly.py --all` |
 | Structural FEA | `python p300-corexy/analysis/fea_structural.py` · `python p180-mini/analysis/fea_p180.py` |
@@ -207,7 +209,7 @@ pseries_kit/     Shared geometric verification modules (DFM, clashes, build-orde
 tools/           Deterministic STL rebuilder and family renderer
 ```
 
-Start building: **[G0-300 Assembly Manual](p300-corexy/docs/ASSEMBLY_MANUAL.md)** · **[G0-180 Assembly Manual](p180-mini/docs/ASSEMBLY_MANUAL.md)**
+**Review only.** [G0-300 build holds](p300-corexy/docs/BUILD_REVIEW.md) · **[G0-300 Assembly Manual](p300-corexy/docs/ASSEMBLY_MANUAL.md)** · **[G0-180 Assembly Manual](p180-mini/docs/ASSEMBLY_MANUAL.md)**
 
 ## Credits & License
 

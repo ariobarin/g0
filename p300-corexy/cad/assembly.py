@@ -1,6 +1,7 @@
 """P300 CoreXY - master assembly: every subsystem in one machine, exact clash checks and studio renders.
 
     python assembly.py              export, verify and render everything
+    python assembly.py --wired      build the nominal wired variant (combine with --export, --verify or --render)
     python assembly.py --verify     only the BREP verification
     python assembly.py --render     only the renders
     python assembly.py --export     only STEP + STL files
@@ -38,7 +39,7 @@ OUT = Path(__file__).resolve().parent / "exports"
 STL, REN = OUT / "stl", OUT / "renders"
 FULL_STEP = "P300_CoreXY_Full_Assembly"
 SUBSYSTEMS = ("Frame", "Spool", "Z_Stage", "XY_Gantry", "Toolhead")
-Y_MAX = G.X_BEAM_Y_MAX + P.NOZZLE_OFFSET_Y_FROM_BEAM            # nozzle Y with the beam at its +174 home, = 133
+Y_MAX = 311.0 + P.BED_CENTER_Y - P.BUILD_Y / 2                # firmware Y limit, nozzle at CAD Y134
 
 # --------------------------------------------------------------------------- reverse-Bowden tube
 TUBE_FREE_LEN = 670.0                                           # guide top to collet, same tube in every pose
@@ -446,12 +447,195 @@ def _explode_labels(path: Path, a: dict) -> None:
     _caption(path, "Exploded view", "Five subsystems, separated along the assembly directions")
 
 
+def render_wired(machine, wiring):
+    """Full machine, routing overview, power bay and left side of the toolhead."""
+
+    import wiring as W
+
+    def below(poly, height):
+        plane = vtk.vtkPlane()
+        plane.SetOrigin(0, 0, height)
+        plane.SetNormal(0, 0, -1)
+        clip = vtk.vtkClipPolyData()
+        clip.SetInputData(poly)
+        clip.SetClipFunction(plane)
+        clip.Update()
+        return clip.GetOutput()
+
+    parts = [
+        (n, shape_to_vtk_polydata(w.val(), 0.06, 0.2), PALETTE[c], sub)
+        for sub, ps in machine.items()
+        for n, w, c, _ in ps
+    ]
+    cables = [
+        (n, shape_to_vtk_polydata(w.val(), 0.04, 0.18), rgb, sub) for sub, ps in wiring.items() for n, w, rgb, _ in ps
+    ]
+    views = [
+        ("wired_assembly", "G0-300", "Toolhead and bed harnesses at print centre", (1.0, -1.6, 0.87), (0, 0, 1)),
+        (
+            "wired_routes",
+            "Cable routing",
+            "Orange   Toolhead      Blue   Bed      Violet   Motors      Green   Earth",
+            (-1, 1.45, 0.76),
+            (0, 0, 1),
+        ),
+        ("wired_bay", "Electronics bay", "Power supply, controller, bed module and relay", (0, -0.45, 1), (0, 1, 0)),
+        (
+            "wired_head",
+            "Direct-drive toolhead",
+            "Heater, thermistor, fans, probe and motor leads",
+            (-1, 0.57, 0.23),
+            (0, 0, 1),
+        ),
+    ]
+    for name, title, sub, camera, up in views:
+        items = []
+        for n, poly, color, group in parts + cables:
+            wire = group.startswith("08")
+            if name == "wired_routes":
+                if n.startswith("cover_"):
+                    continue
+                if n.startswith("W14_W15"):
+                    color = W.RGB["loom"]
+                elif n.startswith("W09_W10"):
+                    color = W.RGB["bed"]
+                elif n.startswith(("W11_", "W12_", "W13_")):
+                    color = W.RGB["motor"]
+            elif n.startswith("W"):
+                color = (0.10, 0.11, 0.13)
+            if name == "wired_routes" and not wire and (group == "Spool" or n.startswith(("heated_", "pei_"))):
+                continue
+            if name == "wired_bay":
+                if wire:
+                    if n.startswith("W05") or poly.GetBounds()[4] > 100:
+                        continue
+                    poly = below(poly, 100)
+                elif not n.startswith(
+                    (
+                        "iec_",
+                        "psu_",
+                        "electronics_",
+                        "mosfet_",
+                        "mcu_",
+                        "skr_",
+                        "bed_mosfet_",
+                        "bed_relay_",
+                        "z_motor_",
+                        "extrusion_base_",
+                        "extrusion_x_bottom_rear",
+                    )
+                ):
+                    continue
+            if name == "wired_head":
+                if n.endswith("_free_umbilical"):
+                    poly = below(poly, 551)
+                elif not (
+                    group == "Toolhead"
+                    and n not in T.STATIC_PARTS
+                    or n == "boot_head"
+                    or group.startswith("08e")
+                    and poly.GetBounds()[3] < 20
+                ):
+                    continue
+            alpha = 0.16 if name == "wired_routes" and not wire else 1.0
+            items.append((poly, color, alpha))
+        path = render_parts(
+            items,
+            REN / f"{name}.png",
+            camera_dir=camera,
+            up_vec=up,
+            resolution=RES,
+            show_axes=False,
+            fit_margin=0.15,
+            edge_width=0.55,
+            supersample=2,
+            head_light=0.5,
+            parallel_projection=True,
+        )
+        _caption(path, title, sub)
+        print(f"  {path}", flush=True)
+
+
+def wired_assembly(export: bool, render: bool, verify_routes: bool) -> int:
+    """Separate nominal-pose variant. Keep the release tree and mechanical pose tests unchanged."""
+    import clash
+    import export_hierarchical_step as H
+    import wiring as W
+    from pseries_kit import export_hierarchical_step
+
+    machine = build_printer()
+    i = next(j for j, p in enumerate(machine["Toolhead"]) if p[0] == "toolhead_backplate")
+    name, stock, colour, printed = machine["Toolhead"][i]
+    plate = W.wired_plate(stock)
+    if not plate.val().isValid() or len(plate.val().Solids()) != 1:
+        raise ValueError("Wired backplate is invalid")
+    machine["Toolhead"][i] = (name, plate, colour, printed)
+    parts = [p for ps in machine.values() for p in ps]
+    preview = []
+    wiring = W.build_wiring(preview if export else None)
+    leads = [(n, w) for ps in wiring.values() for n, w, _, _ in ps]
+    out = OUT / "wired"
+    out.mkdir(parents=True, exist_ok=True)
+    if verify_routes:
+        names = {n for n, _ in leads}
+        invalid = [n for n, w in leads if len(w.val().Solids()) != 1 or not w.val().isValid()]
+        hits, tested = clash.clashes(
+            [(n, w) for n, w, _, _ in parts] + leads, VOL_TOL, skip_same=lambda a, b: a not in names and b not in names
+        )
+        report = dict(
+            pose="nominal",
+            wiring_solids=len(leads),
+            invalid=invalid,
+            pairs_tested=tested,
+            tolerance_mm3=VOL_TOL,
+            clashes=hits,
+        )
+        (out / "wiring_verification.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        print(report, flush=True)
+        if hits or invalid:
+            return 1
+        import verify_wiring
+
+        verify_wiring.verify(machine, wiring, [p[0] for p in Z._carriage_parts()], T.STATIC_PARTS, out)
+    if export:
+        root = "P300_CoreXY_Wired_Assembly"
+        groups = H.build_groups(parts)
+        groups["08_Wiring"] = wiring
+        for n, _, _, meta in groups["04_Direct_Drive_Toolhead"]["04a_Backplate_And_Belt_Clamps"]:
+            if n == "toolhead_backplate":
+                meta.clear()
+                meta.update(source="CONCEPT", process="Wired backplate with lead passages")
+        r = export_hierarchical_step(root, groups, out / f"{root}.step", mates=H.build_mates())
+        if r["mates_not_found_in_geometry"] or r["verification"]["solids"] != len(parts) + len(leads):
+            raise RuntimeError("Wired assembly mate or solid count mismatch")
+        motion = dict(
+            bed=[p[0] for p in Z._carriage_parts()], dock=T.STATIC_PARTS, wires=preview,
+            replacements={n: W.mesh_data(w) for n, w, _, _ in parts if n.startswith((
+                "bed_yoke_front_", "bed_yoke_rear", "toolhead_tension_lever", "skr_pico_power_terminal",
+                "tension_thumbscrew", "klicky_probe_body", "klicky_d2f_switch", "front_tensioner_block_", "front_idler_", "front_spacer_", "front_shaft_",
+                "ab_motor_mount_", "motor_a_", "motor_b_", "m3_motor_", "drive_pulley_", "tension_screw_",
+                "xy_joint_", "xy_idler_", "xy_shaft_", "xy_spacer_", "belt_a_", "belt_b_",
+            ))},
+            **W.extras(wiring, plate)
+        )
+        motion["mounts"].extend(dict(name=n, **W.mesh_data(w)) for n, w, _, _ in parts
+                                if n.startswith(("front_tensioner_nut_", "klicky_probe_screw_")))
+        W.route_review(wiring, out / "route_review.csv")
+        (out / "motion.json").write_text(json.dumps(motion, separators=(",", ":")), encoding="utf-8")
+        print(r, flush=True)
+    if render:
+        render_wired(machine, wiring)
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    for flag in ("export", "verify", "render"):
+    for flag in ("export", "verify", "render", "wired"):
         ap.add_argument(f"--{flag}", action="store_true")
     a = ap.parse_args()
     every = not (a.export or a.verify or a.render)
+    if a.wired:
+        return wired_assembly(a.export or every, a.render or every, a.verify or every)
     if a.export or every:
         export_all()
     if a.render or every:

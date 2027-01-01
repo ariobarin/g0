@@ -153,7 +153,7 @@ def gearbox_paths(th):
     out["idler gear out of the lever"] = {"max_overlap_mm3": max(v, p), "positions": n}
     check("idler gear and pin into the tension lever", max(v, p) < 1e-4, f"gear at {math.degrees(a):.0f} deg toward the filament side {v:.4f} mm3, pin {p:.4f} mm3")
     v = max(_hits(s[k].rotate(cq.Vector(T.PIVOT[0], 0, T.PIVOT[1]), cq.Vector(T.PIVOT[0], 1, T.PIVOT[1]), -g), q)
-            for k in ("toolhead_tension_lever", "gear_idler_37t", "gear_idler_hob") for g in (2, 4, 6, 8) for q in (body, s["m3_extruder_3"]))
+            for k in ("toolhead_tension_lever", "gear_idler_37t", "gear_idler_hob") for g in (2, 4, 6, 8) for q in (body, s["m3_extruder_3"], s["tension_thumbscrew"]))
     check("tension lever opens to load filament", v < 1e-4, f"0..8 deg = {math.sin(math.radians(8)) * (T.IDL[1] - T.PIVOT[1]):.1f} mm at the idler gear: {v:.4f} mm3")
 
     # rear M3x8 screws: down from the bays, then a straight 2 mm hex key from the top
@@ -276,6 +276,9 @@ def main():
               ("probe at dock", *dock, "attached"), ("dock approach 5 mm", dock[0], dock[1] - 5, "attached"),
               ("dock approach 20 mm", dock[0], dock[1] - 20, "attached"),
               ("shear off +8 mm", dock[0] + 8, dock[1], "docked"), ("shear off +35 mm", dock[0] + 35, dock[1], "docked")]
+    # Retain the 174 mm beam clearance checks. Also test the extra
+    # millimetre to the firmware sensorless endstop at Y311.
+    poses += [(f"Y311 home at X{x:+g}", x, y0 + 311, "docked") for x in (-G.X_STOP, G.X_STOP)]
     for tag, x, y, probe in poses:
         items = [(n, w) for n, w, *_ in G.build_xy_gantry(x, y) + T.build_toolhead(x, y, probe)] + fc
         hits, n = clashes(items)
@@ -303,9 +306,9 @@ def main():
     # --- front tensioner over its slide range, with the toolhead parked at the front corners
     for dy in G.TENSION_RANGE:
         for x in (-xh, xh):
-            slide = ("front_tensioner_block", "front_idler_left", "front_idler_right", "front_shaft", "front_spacer")
+            slide = ("front_tensioner_", "front_idler_left", "front_idler_right", "front_shaft", "front_spacer")
             pose = [p for p in G.build_xy_gantry(x, y0) if not p[0].startswith("belt")] + T.build_toolhead(x, y0)
-            items = [(n, w.translate((0, dy, 0)) if n.startswith(slide) else w) for n, w, *_ in pose if not n.startswith("tension_screw")]
+            items = [(n, w.translate((0, dy, 0)) if n.startswith(slide) else w) for n, w, *_ in pose]
             hits, n = clashes(items + fc)
             check(f"tensioner slide {dy:+g} mm, toolhead front {x:+.0f}", not hits, f"{n} pairs, clashes: {hits}")
 

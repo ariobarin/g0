@@ -2,7 +2,7 @@
 
 DESIGN NOTES (where the SSOT coordinates collide with each other)
 -----------------------------------------------------------------
-The side belt runs are at |X| = 189 +/- 6.37 (182.6 and 195.4) on planes Z=446/456 and must pass the X
+The side belt runs are at |X| = 188.6 +/- 6.37 (182.2 and 195.0) on planes Z=446/456 and must pass the X
 beam's Y position. No metal is machined for that: the X beam is a square-cut X_BEAM_LEN = 359 mm bar that
 ends at |X| = 179.5, inside the belts, and the X rail is a stock 350 mm MGN12H. The part of the XY-joint
 pocket outside the beam end is solid plastic with two slots, one per belt run, on the plane that side uses
@@ -22,6 +22,7 @@ Belt topology (each belt): toolhead clamp -> XY-joint idler (belt back) -> rear 
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 
 import cadquery as cq
 
@@ -33,9 +34,9 @@ R_PITCH = P.PULLEY_20T_PD / 2                       # belt pitch-line radius, te
 BELT_BACK = 0.376                                   # pitch line -> belt back
 BELT_TEETH = 1.004                                  # pitch line -> tooth tips (GT2 total 1.38)
 R_BACK = R_PITCH - 0.254 + BELT_BACK                # pitch radius when the belt BACK rides the idler
-MX, MY = P.AB_MOTOR_B_XY                            # 189, 199
-FX, FY = P.FRONT_IDLER_R_XY                         # 189, -214
-X_BELT_IN, X_BELT_OUT = MX - R_PITCH, MX + R_PITCH  # 182.63 / 195.37
+MX, MY = P.AB_MOTOR_B_XY                            # 188.6, 198.5
+FX, FY = P.FRONT_IDLER_R_XY                         # 188.6, -214
+X_BELT_IN, X_BELT_OUT = MX - R_PITCH, MX + R_PITCH  # 182.23 / 194.97
 
 BELT_Y_FROM_BEAM = -39.0                            # belt pitch line along X, relative to beam centre
 S1 = (X_BELT_IN - R_BACK, BELT_Y_FROM_BEAM + R_BACK)   # |X|, dY of joint idler on the motor run
@@ -61,12 +62,13 @@ MOTOR_B_DROP = P.AB_MOTOR_Z_RANGE[1] - (_B_TOP - MOUNT_PLATE_T)      # 4.2
 MOTOR_B_Z = tuple(z - MOTOR_B_DROP for z in P.AB_MOTOR_Z_RANGE)      # 393.8 .. 433.8
 MOTOR_A_Z = MOTOR_B_Z                                # same height, so both plates pass a tongue under the X beam
 TONGUE_TOP = P.FRAME_Z - 0.7                         # 439.3, under the X beam (Z 440)
-FRONT_SCREW = (183.5, 3.8)                           # Y of the two front motor screws, plastic under their heads
+FRONT_SCREW = (MY - P.NEMA17_HOLES / 2, 3.8)                           # Y of the two front motor screws, plastic under their heads
 MOTOR_SEAT = 4.0                                     # plastic under the rear motor screw heads: M3x8 goes 4.0 deep of 4.5
-TENSION_RANGE = (-1.9, 2.0)                          # idler slide in Y: forward (tightens) limited by the front beam
+TENSION_RANGE = (-1.9, 0.5)                          # idler slide in Y: forward (tightens) limited by the front beam
 
 
 # --------------------------------------------------------------------------- printed parts (LEFT hand)
+@lru_cache(maxsize=None)
 def ab_motor_mount(belt_channel: bool = False) -> cq.Workplane:
     """Rear-left motor bracket. One flat top at MOUNT_TOP is the print face, everything below only gets smaller."""
     zb, z0, zt = P.FRAME_Z, MOTOR_A_Z[1], MOUNT_TOP
@@ -80,7 +82,7 @@ def ab_motor_mount(belt_channel: bool = False) -> cq.Workplane:
     tongue = PX([(y_front + 1, TONGUE_TOP), (y_front - 2.9, TONGUE_TOP), (yt, TONGUE_TOP - (y_front - 2.9 - yt)), (yt, z0), (y_front + 1, z0)],
                 xo + .2, xin)
     # cradle wall beside the motor can
-    wall = PX([(yt, z0 + 1.2), (yo - .1, z0 + 1.2), (yo - .1, z0), (yo - 34.1, z0 - 34), (yt, z0 - 34)], -MX + 21.2, xin + .4)
+    wall = PX([(yt, z0 + 1.2), (yo - .1, z0 + 1.2), (yo - .1, z0), (yo - 34.1, z0 - 34), (yt, z0 - 34)], -MX + 21.45, xin + .4)
     body = fuse(plate, side, pad, tongue, wall.intersect(B(-300, xin, 0, 300, 300, 500)))
     q = P.NEMA17_HOLES / 2
     cuts = [CZ(-MX, MY, P.NEMA17_PILOT_D / 2 + .1, z0 - 1, 470)]
@@ -102,12 +104,15 @@ def ab_motor_mount(belt_channel: bool = False) -> cq.Workplane:
 MOTOR_MOUNT_M5 = [(-196.0, P.Y_REAR_COL), (-172.0, P.Y_REAR_COL), (P.X_LEFT_COL, 210.0), (-150.0, P.Y_REAR_COL)]
 FRONT_MOUNT_M5 = [(P.X_LEFT_COL, -211.0), (-160.0, P.Y_FRONT_COL), (-143.0, P.Y_FRONT_COL)]
 TB_TOP, TB_BOT = 471.0, 432.0
+TB_SEAT = TB_BOT + 5.2     # roof of the shaft locknut pocket
+TB_LO_PAD, TB_HI_PAD = IDL_LO - .15, IDL_HI + .15  # unloaded faces
 TS_Z = 466.0
-TB_FRONT = -227.0                                    # block nose: 4.0 mm of solid plastic in front of the nyloc pocket
-NUT_Y = (-223.0, -217.8)                             # 5.2 mm pocket for a DIN 985 M5 nut
+TB_FRONT = -229.9                                    # block nose: 4.0 mm of solid plastic in front of the nyloc pocket
+NUT_Y = (-225.9, -220.7)                             # 5.2 mm pocket for a DIN 985 M5 nut
 EAR_W = 16.0                                         # inboard ear of the idler mount
 
 
+@lru_cache(maxsize=None)
 def front_idler_mount() -> cq.Workplane:
     """Front-left bracket. Prints upside down on its flat top: the tension screw (90 N, Y) and the belt resultant on the
     inboard ear (90 N, X) then both load the filament loops, never the layer bond. All feet flare out at 45 degrees."""
@@ -126,14 +131,20 @@ def front_idler_mount() -> cq.Workplane:
     )
     body = body.edges(cq.selectors.BoxSelector((-231, -241, 439), (-133, -239, 475))).edges("|Z").chamfer(2.0)
     body = body.union(B(-207.5, -205.25, -228.5, -204.6, 464, 468))        # guide key for the groove in the tensioner block
-    cuts = [B(-179.5, -177.5 + g, -230, -200, 464 - g, 468 + g),
-            B(-207 - g, ex0, TB_FRONT + TENSION_RANGE[0] - .5, -200, 460.6, 480).cut(B(-208, -205.25, -229.5, -200, 464, 468)),   # room for the block nose
+    # The extended locknut nose needs a deeper recess. Ramp its underside
+    # back to the inner face so the inverted print has no 4.3 mm shelf.
+    nose = TB_FRONT + TENSION_RANGE[0] - .5
+    cuts = [PX([(nose, 460.6), (nose, 461), (yi + .1, 461), (yi + .1, 460.5 - yi + nose)],
+               -207 - g, ex0),
+            B(-179.5, -177.5 + g, -230, -200, 464 - g, 468 + g),
+            B(-207 - g, ex0, nose, -200, 460.6, 480).cut(B(-208, -205.25, -229.5, -200, 464, 468)),   # room for the block nose
             CY(-FX, TS_Z, P.M5_CLEAR_D / 2, -245, -220), CY(-FX, TS_Z, P.M5_COUNTERBORE_D / 2 + .3, -245, -237)]
     for x, y in FRONT_MOUNT_M5:
         cuts += [CZ(x, y, P.M5_CLEAR_D / 2, zb - 1, 480), CZ(x, y, P.M5_COUNTERBORE_D / 2 + .3, 444, 480)]
     return carve(body, *cuts)
 
 
+@lru_cache(maxsize=None)
 def front_tensioner_block() -> cq.Workplane:
     """C-clevis for the two front idlers. Prints flat on its outboard (-X) face without supports, so the wall and both
     arms are laid down as continuous loops in the plane of the belt pull. The outboard guide is a groove (key on the mount)."""
@@ -149,13 +160,13 @@ def front_tensioner_block() -> cq.Workplane:
                 B(xw - .1, xw + r, -217.4, yr, zb1 - .1, zb1 + r).cut(CY(xw + r, zb1 + r, r, -220, -200)))    # R3 arm roots
     body = body.union(root)
     body = fuse(body, B(x1 - .5, -177.5, -222, yr - 2, 464, 468),
-                CZ(-FX, FY, 4.2, IDL_HI + .15, IDL_HI + 1), CZ(-FX, FY, 3.4, IDL_LO - .6, IDL_LO - .15))
+                CZ(-FX, FY, 4.2, TB_HI_PAD, IDL_HI + 1), CZ(-FX, FY, 3.4, IDL_LO - .6, TB_LO_PAD))
     return carve(body,
-                 B(x0 - 1, x0 + 2.0, -230, yr + 1, 463.75, 468.25),
+                 B(x0 - 1, x0 + 2.0, TB_FRONT - 1, yr + 1, 463.75, 468.25),
                  CZ(-FX, FY, P.M5_CLEAR_D / 2, 400, 500),
-                 HEXZ(-FX, FY, 8.2, TB_BOT - 1, TB_BOT + 5.2),
-                 CY(-FX, TS_Z, P.M5_CLEAR_D / 2, -230, -217.2),
-                 HEXY(-FX, TS_Z, 8.2, *NUT_Y),
+                 HEXZ(-FX, FY, 8.2, TB_BOT - 1, TB_SEAT),
+                 CY(-FX, TS_Z, P.M5_CLEAR_D / 2, TB_FRONT - 1, -216.9),  # 0.20 mm tip clearance at full tightening
+                 HEXY(-FX, TS_Z, 8.2, *NUT_Y).rotate((-FX, 0, TS_Z), (-FX, 1, TS_Z), 30),
                  B(-FX - 4.1, -FX + 4.1, *NUT_Y, TS_Z, 480))
 
 
@@ -215,6 +226,7 @@ JOINT_DOWEL = [(-204.0, -44.0), (-189.0, -5.5)]          # 4 x 10 mm steel pins 
 DOWEL_L = 10.0
 
 
+@lru_cache(maxsize=None)
 def xy_joint_parts(side: str = "left") -> tuple[cq.Workplane, cq.Workplane]:
     """(upper body, lower plate) split at the floor of the idler bay, so both print flat without supports."""
     full, z = xy_joint(side), IDL_LO - .75
@@ -334,7 +346,10 @@ def build_xy_gantry(nozzle_x: float = P.NOMINAL_NOZZLE_X, nozzle_y: float = P.NO
         gap0, gap1 = IDL_LO + P.IDLER_20T_H, IDL_HI - P.IDLER_20T_H
         add(f"front_spacer_{tag}", CZ(s * FX, FY, 4, gap0, gap1).cut(CZ(s * FX, FY, 2.55, 440, 470)), "steel")
         add(f"front_shaft_{tag}", shcs_z(s * FX, FY, 5, TB_TOP, M5L), "steel")
-        add(f"front_shaft_nut_{tag}", m5_nut_z(s * FX, FY, TB_BOT), "steel")
+        shaft_nut = m5_nut_z(s * FX, FY, TB_BOT)
+        add(f"front_shaft_nut_{tag}", shaft_nut.translate((0, 0, TB_SEAT - shaft_nut.val().BoundingBox().zmax)), "steel")
+        nut = m5_nut_z(0, 0, 0).rotate((0, 0, 0), (0, 0, 1), 30).rotate((0, 0, 0), (1, 0, 0), -90)
+        add(f"front_tensioner_nut_{tag}", nut.translate((s * FX, NUT_Y[0], TS_Z)), "steel")
         add(f"tension_screw_{tag}", bhcs("+Y", s * FX, -237, TS_Z, 5, 18), "red_accent")
         for i, (mx, my) in enumerate(FRONT_MOUNT_M5):
             add(f"m5_front_mount_{tag}_{i}", bhcs("-Z", -s * mx, my, 444, 5, 8), "steel")

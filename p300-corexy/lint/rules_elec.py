@@ -30,7 +30,6 @@ IO_PINS = {
     ("tmc2209 stepper_z", "uart_address"): "1", ("tmc2209 extruder", "uart_address"): "3",
 }
 SCREW_R = 3.0                                        # mm, half of the fork terminal on an M3.5 screw of the PSU
-CONTROL_A = 0.5                                      # most an AC-rated disc may switch at 24 V DC
 # Real motor sockets E, X, Y, Z1, from BTT's STEP model (ELECTRICAL_SAFETY_AUDIT P0-9): board x, board y, height above the PCB
 SOCKETS = ((6.5, 58.4), (52.2, 59.9), (0.0, 12.0))
 DRIVERS = [(x, 39.8) for x in (12.8, 25.9, 39.0, 52.1)]
@@ -256,21 +255,42 @@ def pico_keepout(L, p):
 def bed_cutoff(L, p):
     rows = p.bom_match(r"cut-?off|thermal (fuse|switch|protector)|thermostat|bimetal")
     trips = {float(t) for r in rows for t in re.findall(r"(?<![\d.])(\d{2,3})\s*°?\s*C\b", r.text)}
-    low, stuck = min(trips, default=None), p.metrics["thermal_power"]["bed_heating"]["foam"]["max_plate_c"]
-    lim = min(120.0, stuck)
-    L.add("LINT-ELEC-CUTOFF:trip", "P0", low is not None and 105 <= low < lim, "bed cut-off opens below the stuck-on bed temperature", BOM,
-          f"lowest trip {low:.0f} C, stuck bed settles at {stuck:.0f} C" if low else "no cut-off in the BOM", f"105 to < {lim:.0f} C",
-          "Add a 115 C manual-reset, normally closed bimetal cut-off that releases a relay in the bed +24 V supply. Keep the 130 C one-shot as backup.", "ELEC P0-8")
-    spec = p.specs["bed_thermal_cutoff"]["trip_c"]
-    L.add("LINT-ELEC-CUTOFF:spec", "P0", 105 <= spec < lim, "component_specs.json carries a safe cut-off", "bom/component_specs.json", f"trip_c = {spec}",
-          f"105 to < {lim:.0f}", "Set bed_thermal_cutoff.trip_c to 115.", "ELEC P0-8")
-    # An AC-rated disc may not interrupt 9 A of direct current, so it may only sit in a control wire, unless it states a DC rating.
+    low = min(trips, default=None)
+    model = p.metrics["thermal_power"]["bed_heating"]
+    eq = {k: model[k]["max_plate_c"] for k in ("foam", "foam_copper_ptc")}
+    cutoff = p.specs["bed_thermal_cutoff"]
+    spec, tol = cutoff["trip_c"], cutoff["tolerance_c"]
+    hottest_trip = spec + tol
+    L.add("LINT-ELEC-CUTOFF:trip", "P0", min(eq.values()) > hottest_trip,
+          "both insulated fault models can reach the upper trip tolerance", BOM,
+          f"constant {eq['foam']:.2f} C, copper PTC {eq['foam_copper_ptc']:.2f} C",
+          f"both above {hottest_trip:g} C at plate before sensor lag",
+          "Validate independent interruption using measured cap, plate and hotspot temperatures.", "ELEC P0-8")
+    L.add("LINT-ELEC-CUTOFF:spec", "P0", low == spec and spec - tol > 100,
+          "disc marking matches spec and clears the print target", "bom/component_specs.json",
+          f"trip {spec} +/- {tol} C", "lower limit above 100 C, BOM agrees",
+          "Reconcile disc markings with the purchased part and its tolerance.", "ELEC P0-8")
     disc = [w for w in p.wires.values() if re.search(r"cut-?off|disc", w["From"] + " " + w["To"], re.I)]
     amps = max((float(w["Current_A"]) for w in disc), default=None)
-    dc = [r.id for r in rows if re.search(r"V\s?DC\b|\bDC\b", r.text) and "relay" not in r.text.lower()]
-    L.add("LINT-ELEC-CUTOFF:dc_rating", "P1", amps is not None and (amps <= CONTROL_A or bool(dc)), "cut-off breaks only control current, or has a DC rating",
-          WIRES, "cut-off is not in the wire schedule" if amps is None else f"{amps:g} A through the disc" + (f", DC rating on {', '.join(dc)}" if dc else ""),
-          f"<= {CONTROL_A} A, or a stated DC rating", "Put the disc in the HB +24 V wire, or choose a part with a datasheet DC rating.", "ELEC P0-8")
+    rating = cutoff.get("coil_break_24vdc_a")
+    L.add("LINT-ELEC-CUTOFF:dc_rating", "P0",
+          amps is not None and rating is not None and rating >= amps and bool(cutoff.get("dc_rating_source")),
+          "disc has documented DC breaking capacity for the coil", WIRES,
+          f"loop {amps} A, verified coil rating {rating}", "24 V DC inductive rating and source",
+          "Obtain the actual DC coil rating with suppression or redesign the protection.", "ELEC P0-8")
+    supply = p.metrics["thermal_power"]["electrical"]
+    cold = supply.get("cold_all_on_if_hot_rating_w")
+    L.add("LINT-ELEC-CUTOFF:cold_load", "P0", cold is not None and cold <= supply["psu_w"],
+          "cold all-on sensitivity fits PSU rating", "analysis/results/metrics.json",
+          f"{cold} W if rated hot", f"<= {supply['psu_w']} W before derating",
+          "Measure cold resistance and simultaneous loads. Qualify the supply and protection against the actual worst case.",
+          "Cold-start sensitivity")
+    heater = p.specs.get("independent_hotend_disconnect", {})
+    L.add("LINT-ELEC-CUTOFF:hotend", "P0",
+          bool(heater.get("test_record") and heater.get("part_id") in {r.id for r in p.bom_match(r".")}),
+          "independent hotend disconnection evidenced", WIRES,
+          str(heater.get("test_record", "no independent interruption demonstrated")),
+          "part in BOM and validated fault test", "Protect against a stuck-on HE output.", "ELEC P0-8")
     # A shorted MOSFET ignores its input and draws the normal current, so neither the disc in the control wire nor the fuse can stop it.
     # Something that the disc releases has to open the supply of the module.
     bed_a = p.specs["heated_bed"]["power_w"] / p.specs["heated_bed"]["voltage"]
@@ -281,7 +301,7 @@ def bed_cutoff(L, p):
             "disc between HB +24 V and IN+": "HB" in w["W22"][0] and "MOSFET IN+" in w["W22"][0] and "disc" in w["W22"][1],
             "coil fed from the disc": "MOSFET IN+" in w["W23"][0] and "relay 86" in w["W23"][1]}
     miss = [k for k, ok in path.items() if not ok] + ([] if cap >= 1.5 * bed_a else [f"24 V relay in the BOM with a contact of {1.5 * bed_a:.0f} A or more"])
-    L.add("LINT-ELEC-CUTOFF:stuck_mosfet", "P0", not miss, "cut-off still opens the bed supply when the MOSFET has shorted", f"{WIRES}, {BOM}",
+    L.add("LINT-ELEC-CUTOFF:stuck_mosfet", "P0", not miss, "relay contact present in series with bed supply", f"{WIRES}, {BOM}",
           "missing: " + "; ".join(miss) if miss else f"{cap:.0f} A relay contact in the {bed_a:.1f} A supply, coil released by the disc", "relay contact in series with MOSFET V+",
           "Let the disc feed the coil of a 24 V relay whose normally open contact carries the module supply.", "ELEC P0-8")
 

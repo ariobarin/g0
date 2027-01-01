@@ -4,15 +4,15 @@ Geometry, masses and ratings come from [params.py](../cad/params.py) and [compon
 
 ## Verdict
 
-**All 53 checks pass.** Rev 3.0 puts the belt and clamp loads along the printed layers, replaces the milled X beam with a square-cut 359 mm one, and lowers `max_accel` to 4,300 mm/s².
+**Build hold.** The [review](../docs/BUILD_REVIEW.md) identifies release blockers in heater protection, cold load and tensioner stress. Earlier revision results below are simulation history. The printed-part results use the revised geometry.
 
 Read these limits with it:
 
 - **The plastic strengths are assumed**, not measured on your printer or filament. See [Main assumptions](#main-assumptions).
-- **The tensioner result depends on assembly.** Its idler shaft nut must be tight. With a loose nut the creep factor is 0.77 and the part will slowly open.
-- **The tensioner margin depends on how stress at a corner is averaged.** Over 2.25 mm (five printed lines, used here) the creep factor is 1.51. Over 1.5 mm it is 1.23 and the peak factor is 2.76, both below the limits.
+- **The tensioner result depends on assembly.** Its idler shaft nut must be tight. With a loose nut the creep factor is 0.81 and the part will slowly open.
+- **The tensioner margin depends on how stress at a corner is averaged.** Over 2.25 mm (five printed lines, used here) the creep factor is 1.45. Over 1.5 mm it is 1.28 and the peak factor is 2.88, both below the limits.
 - **One check passes because it was redefined.** Rev 2 failed "15 N on the nozzle, 0.05 mm". That is a crash load, not a print load. The deflections at 15 N have not changed: 0.053 mm at the beam and 0.069 mm net at the nozzle.
-- **Margins under 2 %:** acceleration at the front of the bed (0.99 of the limit), first mode with a full spool (24.3 Hz against 24) and the motor mount in the beam model (1.847; the solid model gives 2.95).
+- **Margins under 2 %:** acceleration at the front of the bed (0.99 of the limit), first mode with a full spool (24.3 Hz against 24) and the motor mount in the beam model (1.847; the solid model gives 2.82).
 
 ## Rev 1 to Rev 2 to Rev 3.0 orthotropic verification
 
@@ -20,16 +20,16 @@ All revisions are judged against the same limit. A dash means that revision was 
 
 ### Printed parts, layer by layer
 
-| Part | Print direction | Check | Limit | Rev 1 | Rev 2 | Rev 3.0 |
+| Part | Print direction | Check | Limit | Rev 1 | Rev 2 | Current branch |
 |---|---|---|---|---|---|---|
-| A/B motor mounts | Plate down, 4 bolts | Creep, solid model | ≥ 1.85 | – | 0.73 **fail** | **2.95 pass** |
-| | | Peak, solid model | ≥ 3 | – | 2.74 **fail** | **6.62 pass** |
+| A/B motor mounts | Plate down, 4 bolts | Creep, solid model | ≥ 1.85 | – | 0.73 **fail** | **2.82 pass** |
+| | | Peak, solid model | ≥ 3 | – | 2.74 **fail** | **6.34 pass** |
 | | | Creep, beam model | ≥ 1.38 | 0.92 **fail** | 1.46 pass | **1.85 pass** |
-| Front idler mount, 16 mm ear, 45° gusset | Flat, solid | Creep | ≥ 1.5 | – | 0.19 **fail** | **1.79 pass** |
-| | | Peak | ≥ 3 | – | 0.74 **fail** | **4.01 pass** |
+| Front idler mount, 16 mm ear, 45° gusset | Flat, solid | Creep | ≥ 1.5 | – | 0.19 **fail** | **1.66 pass** |
+| | | Peak | ≥ 3 | – | 0.74 **fail** | **3.74 pass** |
 | Front idler mount, foot | | Creep, beam model | ≥ 1.38 | 1.41 | 1.41 | **1.41 pass** |
-| Front tensioner, shaft nut tight | On its outer side, solid | Creep | ≥ 1.38 | – | – | **1.51 pass** |
-| | | Peak | ≥ 3 | – | – | **3.40 pass** |
+| Front tensioner, shaft nut tight | On its outer side, solid | Creep | ≥ 1.38 | – | – | **1.45 nominal, 1.28 local fail** |
+| | | Peak | ≥ 3 | – | – | **3.25 nominal, 2.88 local fail** |
 | Plastic in front of the tension nut | | Creep, shear | ≥ 1.5 | – | – | **3.55 pass** |
 | Bed yoke cap | Split face down, solid | Peak while tightening | ≥ 3 | – | 0.73 **fail** | **3.74 pass** |
 | Bed yoke seat | Flat back down | Peak while tightening | ≥ 3 | – | 0.73 **fail** | **3.99 pass** |
@@ -66,7 +66,7 @@ The Rev 2 values for the yoke are for its one-piece printed jaw (11 MPa across t
 | Bed screw clearance in the plate, 100 °C | ≥ 0.1 mm | -0.11 **fail** | 0.19 | **0.19 pass** |
 | Screw head clearance in the magnetic sheet | ≥ 0.1 mm | – | 0.19 | **0.69 pass** |
 | Screw head still covers the hole edge | ≥ 0.3 mm | – | – | **0.69 pass** |
-| Cut-off opens below a stuck-on, insulated bed | ≥ 5 °C | – | -6.2 **fail** | **8.8 pass** |
+| Insulated plate minus nominal disc setting at constant power only | ≥ 5 °C | – | -6.2 **fail** | **8.8 pass** |
 | Cut-off stays closed above the firmware limit | ≥ 5 °C | – | 20 | **5 pass** |
 | Bed switch load / coldest-bed fuse load | ≤ 80 / 100 % | 92 **fail** / – | 37 / 80 | **37 / 80 pass** |
 | 24 V supply, everything on / staged | ≤ 100 / 80 % | 91 / 65 | 91 / 65 | **91 / 66 pass** |
@@ -82,7 +82,7 @@ LC2a adds the two loads as if they pointed the same way. In reality extrusion pu
 
 ## Do these before and after building
 
-1. **Print the two tensioner blocks, two idler mounts and three yoke caps solid** (100 % infill). At 40 % infill their factors fall to 1.17, 1.49 and 0.87 for creep, and 2.63, 3.36 and 3.50 for peak. The two cap figures were solved before Rev 3.2 opened its insert holes to 5.6 mm; that change alone took 7 % off the solid cap.
+1. **Print the two tensioner blocks, two idler mounts and three yoke caps solid** (100 % infill). At 40 % infill their factors fall to 1.14, 1.32 and 0.87 for creep, and 2.56, 2.96 and 3.50 for peak. The two cap figures were solved before Rev 3.2 opened its insert holes to 5.6 mm; that change alone took 7 % off the solid cap.
 2. **Tighten the front idler shaft nuts** until the idler stack is clamped. See the verdict.
 3. **Tighten each yoke cap screw to 0.2 N·m only**, then check that the bearing still slides freely.
 4. **Measure the input shaper with an ADXL345.** The 56 and 41 Hz in printer.cfg are starting estimates. Then set `max_accel` from the result.
@@ -186,21 +186,21 @@ Recipe: 0.20 mm layers, 4 to 5 perimeters, 40 % gyroid, low cooling. Parts liste
 - **Loads.** 45 N per belt span all the time. For the peak, 80 N, the pull at which a motor loses steps.
 - **Notches.** The solid model shows corner stresses directly, averaged over 2.25 mm. The beam model cannot, so it multiplies by 2.5 instead. Only one of the two is ever applied.
 - **Contact patches** within 2 mm of a load or support are left out.
-- **Solver check.** A test cantilever matches beam theory to 0.02 % in deflection and stress. Halving the element size from 0.75 to 0.375 mm changes the tensioner's stress by about 10 % at equal averaging length.
+- **Resolution check.** With 0.5 mm elements the predicted tensioner creep factor is 1.50 at 2.5 mm averaging and 1.28 at 1.5 mm. Mesh resolution and averaging length are separate sensitivities. The smaller window misses both acceptance thresholds.
 
 | Part | Creep, along / across | Peak, along / across | Movement |
 |---|---|---|---|
-| Tensioner block, solid, shaft tight | 1.61 / **1.51** | 3.62 / **3.40** | 0.19 mm |
-| Same, shaft nut loose | 0.82 / **0.77** | 1.85 / **1.74** | 1.08 mm |
-| Same, 40 % infill | 1.38 / **1.17** | 3.10 / **2.63** | 0.22 mm |
-| Idler mount, solid | 1.95 / **1.79** | 4.39 / **4.01** | 0.20 mm |
-| Same, 40 % infill | 1.56 / **1.49** | 3.51 / **3.36** | 0.28 mm |
-| Left motor mount | 4.57 / **2.95** | 10.3 / **6.62** | 0.20 mm |
-| Right motor mount | **4.37** / 5.87 | **9.82** / 13.2 | 0.05 mm |
+| Tensioner block, solid, shaft tight | 1.78 / **1.45** | 4.00 / **3.25** | 0.18 mm |
+| Same, shaft nut loose | 0.84 / **0.81** | 1.88 / **1.81** | 1.09 mm |
+| Same, 40 % infill | 1.50 / **1.14** | 3.37 / **2.56** | 0.21 mm |
+| Idler mount, solid | 2.21 / **1.66** | 4.97 / **3.74** | 0.22 mm |
+| Same, 40 % infill | 1.98 / **1.32** | 4.45 / **2.96** | 0.31 mm |
+| Left motor mount | 4.40 / **2.82** | 9.89 / **6.34** | 0.21 mm |
+| Right motor mount | **4.19** / 5.57 | **9.41** / 12.51 | 0.06 mm |
 | Yoke cap, solid, tightening load | 1.26 / 0.94 | 5.06 / **3.74** | 0.10 mm |
 | Front yoke, tightening load | 2.21 / 1.00 | 8.84 / **3.99** | 0.17 mm |
 
-**The yoke screws will relax, and that is acceptable.** Four M3 screws at 0.2 N·m press about 1,330 N onto the bearing. That is close to or above the long-term limit across the layers, so part of the preload fades. The bed needs only about 38 N to stay seated in the worst case, 9 times less than half the starting clamp. The rear yoke was solved once with the same seat and came out 3 % better than the front one.
+**Validate clamp relaxation and retention on printed yokes.** Four M3 screws at 0.2 N·m press about 1,330 N onto the bearing. That is close to or above the long-term limit across the layers, so part of the preload fades. The bed needs only about 38 N to stay seated in the worst case, 9 times less than half the starting clamp. The rear yoke was solved once with the same seat and came out 3 % better than the front one.
 
 ### Safety factors from the frame model
 
@@ -303,12 +303,10 @@ Push force is **57 N at full current**, 1.4 times the 40 N upper need at 20 mm³
 
 ### Electrical
 
-- **Supply:** 320 W leaves 30 W. By the datasheet derating curve this holds up to 54 °C ambient at the supply. Below 100 V AC the supply is derated (80 % at 90 V) and could not carry it.
-- **Heat in stages:** bed first (230 W, 66 %), then hotend. Average load while printing is about 137 W for PLA and 238 W for ABS. Brief full-power bed pulses can still coincide with the hotend, so 320 W remains the true peak.
+- **Supply hold.** 320 W assumes a 220 W bed. If the rating is at 100 °C, the copper model predicts about 287 W at 22 °C. With both heaters and logic that gives 357 W before motors and 387 W with motors, exceeding the 350 W nameplate. Measure the actual resistance, line and ambient derating, peak overlap and protection behaviour.
+- **Staging.** PRINT_START commands the hotend off until the bed reaches target. Estimated stage averages exclude motor holding current and cannot guarantee peak clearance during PWM overlap.
 - **MOSFET:** the bed's 9.17 A runs through a 25 A module at 37 %, instead of 92 % of the SKR Pico's reported 10 A.
-- **Protection:** a 15 A fuse and a 115 °C manual-reset cut-off sit in the bed's +24 V line. A stuck-on insulated bed settles at 124 °C, so Rev 2's 130 °C part would never have opened. With its ±5 °C tolerance the new one opens at 110 to 120 °C.
-- **Open: DC rating.** The cut-off's listing gives a mains rating only. I found no figure for breaking 9 A at 24 V DC. Ask the maker, or let it switch a relay coil instead.
-- **Limit of the cut-off:** without foam, or if the bed's 220 W is its cold rating, a stuck bed can settle at 92 to 107 °C. The cut-off then never opens. The firmware's checks are the only guard in that range.
+- **Heater fault hold.** W22 puts the disc in the relay control circuit. The constant-power model reaches about 124 °C while the insulated copper-PTC case reaches only 103.6 °C. The latter cannot demonstrate opening even at the assumed low trip limit of 110 °C. Disc DC switching, thermal contact, independent interruption of both heaters and fuse coordination remain unproven.
 
 | Wire run, from [WIRE_SCHEDULE.csv](../electronics/WIRE_SCHEDULE.csv) | Current | Voltage drop | Heat | Rise |
 |---|---|---|---|---|
@@ -335,7 +333,7 @@ These use copper at 45 °C, so they read slightly higher than the schedule.
 - **Y rails.** Hiwin allows 9 µm of parallelism error and 18 µm of height error; cut lengths give up to 1 mm. Each 0.1 mm of error puts about 77 N sideways on the carriages if both joints are locked. Bolt the left joint, leave the right one loose, slide the gantry end to end, then tighten the second rail and the joint.
 - **X beam length.** The beam is cut square to 359 mm (+0, -0.5) and needs no milling. Its ends sit in blind pockets in the XY joints. If the rails end up 1.2 mm closer than nominal, the joints must slide inwards by that much, and the pockets leave 1.28 mm.
 - **Z rods.** The upper clamps slide along the beams and are slotted ±1.5 mm across them, against ±1.35 mm worst case. Tighten them with the bed run to each end.
-- **Z nuts.** Each nut floats ±1.10 mm on four M3x20 screws in 4.7 mm holes, against ±0.74 mm (3σ) as assembled and ±1.05 mm worst case after alignment. A printed ring spreads the screws over the larger holes. A rigid nut would see about 115 N of side load with the bed low. Tighten the nylocs only until the washers just turn, then check that every nut still slides at both ends of travel.
+- **Z nuts.** Each nut floats ±1.10 mm on four M3x20 screws in 5.4 mm holes, against ±0.74 mm (3σ) as assembled and ±1.05 mm worst case after alignment. A printed ring spreads the screws over the larger holes. A rigid nut would see about 115 N of side load with the bed low. Tighten the nylocs only until the ring can still slide, then check that every nut still slides at both ends of travel.
 
 ### Printed fits
 

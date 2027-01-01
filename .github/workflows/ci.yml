@@ -14,9 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install lightweight test dependencies
-        run: pip install pytest pyyaml numpy
+        run: pip install pytest pyyaml numpy trimesh jinja2
       - name: Run shift-left preflight checks
         run: python tools/preflight_check.py
+      - name: Check G0-300 wiring over the print volume
+        run: node p300-corexy/software/explorer/travel.mjs
       - name: Run G0-300 firmware and software tests
         run: pytest p300-corexy/software/tests
       - name: Run G0-180 firmware and software tests

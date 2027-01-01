@@ -691,9 +691,11 @@ def mcu_parts() -> list[Part]:
         w = box(xa, xa + 12.4, ya, ya + 7.7, PCB_Z1, PCB_Z1 + 6.0)
         w = w.cut(box(xa + 0.8, xa + 11.6, ya + 2.0, ya + 9, PCB_Z1 + 0.8, PCB_Z1 + 5.2))
         out.append((f"skr_pico_jst_{i + 1}", w, "printed_light", False))
-    term = box(x0 + 66, x0 + 78, y0 + 34, y0 + 52, PCB_Z1, PCB_Z1 + 10)
-    for k in range(3):
-        term = term.cut(cyl(x0 + 72, y0 + 37 + k * 6, PCB_Z1 + 8, PCB_Z1 + 11, 4))
+    # Two POWER pads on the right edge. Motor headers face +Y. Positive is
+    # the corner pad (smaller Y), GND is adjacent to the bed output.
+    term = box(x0 + 75, x0 + 85, y0, y0 + 10, PCB_Z1, PCB_Z1 + 10)
+    for k in range(2):
+        term = term.cut(cyl(x0 + 80, y0 + 2.5 + k * 5, PCB_Z1 + 8, PCB_Z1 + 11, 4))
     out.append(("skr_pico_power_terminal", term, "motor", False))
     for i, xy in enumerate(FAN_XYS):
         out.append((f"skr_pico_fan_3010_{i + 1}", fan_3010(*xy, FAN_Z0), "fan", False))

@@ -59,8 +59,8 @@ PLATE_Z1 = PLATE_Z0 + P.BED_PLATE_THK
 
 Z_STOP_PRINT = 301.0                            # carriage rests on the printed bumpers here
 SLOT_UPPER = 1.5                                # +/- slide of the upper clamp M5 holes, across the beam
-NUT_FLOAT = 1.10                                # +/- lateral float of the brass nuts (4.7 yoke + 3.5 flange holes on M3)
-NUT_HOLE_D = 4.7                                # oversized nut-flange hole in the yokes
+NUT_FLOAT = 1.10                                # translation of the complete captured assembly
+NUT_HOLE_D = 3.0 + 2 * NUT_FLOAT + 0.20         # shank follows hub, 0.10 radial design reserve
 BED_HOLE_D = 4.0                                # straight hole in the heated plate
 
 
@@ -433,9 +433,9 @@ def nut_float_ring() -> cq.Workplane:
 
 @lru_cache(maxsize=None)
 def nut_float_screw(grip: float) -> cq.Workplane:
-    """M3x20 button head on the nut flange, washer and nyloc under the yoke. z = 0 is the flange top.
+    """M3x20 button head on the nut flange, printed ring and nyloc under the yoke. z = 0 is the flange top.
 
-    The nyloc is run up until the washer just turns, so the joint carries weight but slides sideways.
+    The nyloc is run up until the ring just slides, so the joint carries weight but slides sideways.
     """
     z = -NUT_FL - grip
     b = cyl(0, 0, -20, 0, 3.0).union(cyl(0, 0, 0, 1.65, 5.7).faces(">Z").edges().fillet(0.7))

@@ -19,7 +19,6 @@ GEARBOX = {"drive gear": ("gear_drive_hob", "gear_drive_37t"), "idler gear": ("g
            "drive pin": ("drive_shaft",), "idler pin": ("idler_pin",), "lever pin": ("lever_pivot_pin",),
            "front bearing": ("bearing_mr63_0",), "rear bearing": ("bearing_mr63_1",)}
 HOUSINGS = ("toolhead_extruder_body", "toolhead_motor_plate", "toolhead_tension_lever")
-COSMETIC = {"corner_fascia_accent"}          # carries no load and is printed at an angle register() cannot match
 
 
 def workshop_aids(p) -> set[str]:
@@ -126,7 +125,7 @@ def step_integrity(L, p):
           m.group(0) if m else "no re-import check", f"{s.n_brep}", "Rerun cad/assembly.py --verify.")
     aids = workshop_aids(p) & set(p.stls)
     orphan = sorted(set(p.stls) - set(p.placed) - aids)
-    L.add("LINT-CAD-STL:match", "P0" if set(orphan) - COSMETIC else "P1", not orphan, "every machine STL is the same shape as a solid in the STEP", "cad/exports/stl",
+    L.add("LINT-CAD-STL:match", "P0", not orphan, "every machine STL is the same shape as a solid in the STEP", "cad/exports/stl",
           ", ".join(orphan) or f"{len(p.placed)} matched, {len(aids)} workshop aids are not in the assembly",
           "all", "The STL is stale, never assembled, or printed at an angle the linter cannot match. Its print direction is unchecked.")
     d = next((c["detail"] for c in v["checks"] if "STL" in c["name"] and re.match(r"\d+ files", c["detail"])), "")

@@ -58,8 +58,12 @@ def tensioner_block(h, core, clamped=True):
     rad = lambda x, y: np.hypot(x - fx, y - fy)                                                          # noqa: E731
     sh, z0, z1 = G.front_tensioner_block(), G.IDL_LO - 0.75, G.IDL_HI + 0.75
     if clamped:
-        sh = sh.union(CZ(fx, fy, TIE_R, G.TB_BOT + 5.3, G.TB_TOP)).union(CZ(fx, fy, STACK_R, z0, z1 + 0.3))
-        p = part(sh.val(), h, build, core, lambda x, y, z: rad(x, y) < np.where((z > z0 + .6) & (z < z1 - .3), STACK_R + .1, TIE_R))
+        # Ideal steel tie between the actual printed pad faces. Do not
+        # extend it into the lower arm and label the extra annulus plastic.
+        bottom, top = G.TB_LO_PAD, G.TB_HI_PAD
+        sh = sh.union(CZ(fx, fy, TIE_R, G.TB_SEAT, G.TB_TOP)).union(CZ(fx, fy, STACK_R, bottom, top))
+        p = part(sh.val(), h, build, core, lambda x, y, z: rad(x, y) <= np.where(
+            (z >= bottom) & (z <= top), STACK_R, TIE_R))
         for zb in (P.BELT_LOWER_Z, P.BELT_UPPER_Z):
             p.load(lambda x, y, z: (abs(rad(x, y) - STACK_R) < .8 * h) & (abs(z - zb) < 3), (T, T, 0))
     else:

@@ -1,21 +1,21 @@
 # P300 budget options
 
-Prices read 2026-12-25 and 26. Parts lists: [BOM_BUDGET_300.csv](BOM_BUDGET_300.csv) (Eco), [BOM.csv](BOM.csv) (Pro). Check: [verify_budget_300.py](verify_budget_300.py), 26 of 26 pass.
+Prices read 2026-12-25 and 26. Parts lists: [BOM_BUDGET_300.csv](BOM_BUDGET_300.csv) (Eco), [BOM.csv](BOM.csv) (Pro). Check: [verify_budget_300.py](verify_budget_300.py), both price targets fail.
 
 ## Result
 
-**P300-Eco costs $297.78 in parts.** That excludes shipping, tax, items you are assumed to own, and two safety parts I recommend.
+**P300-Eco lists $301.42 in parts.** Shipping, tax, assumed-owned items and safety provisions are additional. Eco has no released CAD or verified harness.
 
 | What you count | USD |
 |---|---:|
-| **Parts to buy (the BOM total)** | **297.78** |
-| Plus fuse holders and a bed thermal cut-off, recommended | 320.51 |
-| Plus the assumed-owned items, if you own none of them | 385.16 |
+| **Parts to buy (the BOM total)** | **301.42** |
+| Plus fuse holders and a bed thermal cut-off, recommended | 324.15 |
+| Plus the assumed-owned items, if you own none of them | 388.80 |
 | Shipping from 11 shops | not quoted; one parcel alone is about $48 |
 
-So $300 covers the parts, **not the delivered cost**. Expect about $350-$400 delivered if you already own the consumables. That range is my estimate, since only one shop publishes a rate.
+The $300 parts target is missed even before safety provisions and freight.
 
-There is $0.22 to spare against $298 and $2.22 against $300. One price change breaks it: the SKR Pico is listed at its AliExpress price of $25.55, and at Amazon's $29.99 the total is $302.22.
+The former $297.78 estimate used 1,524 mm per colour. The referenced W07 and W09 cuts require 570 + 1,010 = 1,580 mm, before slack. Pricing the Pro 10 ft pair instead adds $3.64. Validate actual lengths against a routed Eco design before buying.
 
 **The Eco version has no CAD yet.** The existing models are for the Pro. The wheel plates, dual-Z mounts, bed frame and toolhead still have to be drawn before anyone orders parts.
 
@@ -23,7 +23,7 @@ There is $0.22 to spare against $298 and $2.22 against $300. One price change br
 
 | | Tier 1: P300-Eco | Tier 2: P300-Donor | Tier 3: P300-Pro |
 |---|---|---|---|
-| **Parts cost** | **$297.78** | **$514.15** | **$787.09** as listed, $719.12 at the lowest price seen for each part |
+| **Parts cost** | **$301.42** | **$514.15** | **$787.09** as listed, $719.12 at the lowest price seen for each part |
 | How | All new parts | Used Ender 3 Max at $90, plus new frame and motion | All new parts |
 | Build volume | 300x300x300 | 300x300x300 | 300x300x300 |
 | XY motion | V-slot wheels on 2020 | 3x MGN12H rails | 3x MGN12H rails |
@@ -43,7 +43,7 @@ Acceleration figures are design targets, not measurements. Wheel preload and a 3
 
 The donor price comes from a single $90 listing. Another I found was $200 plus $172 shipping, so Tier 2 only works with a local pickup.
 
-**My recommendation:** build Eco only if $300 in parts is a hard limit. If you can reach about $790 plus shipping, build the Pro. Its CAD exists, its bed holds without power, and it has direct drive and rails.
+**Procurement hold.** These are comparison scenarios. See the [build review](../docs/BUILD_REVIEW.md) before sourcing anything.
 
 ## What changed, and why
 
@@ -73,7 +73,7 @@ The wheels win on stiffness, mass and price. The beam uses a typical catalogue v
 
 ### Z: two synced screws, not belted Z
 
-One motor turns two TR8x8 screws at X ±183 through an 852 mm closed loop. The bed cannot twist out of sync. **It can drop when power is off:** TR8x8 needs a thread friction above 0.35 to hold, and greased brass gives 0.10 to 0.20. Park the bed at the bottom after each print. TR8x2 screws would fix it for about $9 more, which takes the total to about $306.85, over the cap. The loop path is 851.7 mm, with at least 5.1 teeth engaged on each pulley.
+One motor turns two TR8x8 screws at X ±183 through an 852 mm closed loop. The bed cannot twist out of sync. **It can drop when power is off:** TR8x8 needs a thread friction above 0.35 to hold, and greased brass gives 0.10 to 0.20. Park the bed at the bottom after each print. TR8x2 screws would fix it for about $9 more, which takes the total to about $310.49, over the cap. The loop path is 851.7 mm, with at least 5.1 teeth engaged on each pulley.
 
 A belt-lifted Z in the KevinAkaSam style would save roughly $13 on screws. It also needs a reduction or brake to stop the bed falling at power-off, which uses up the saving.
 
@@ -98,7 +98,7 @@ A generic 24 V supply would save about $8-12. The cheapest live one ($11.99) sho
 | Bed clips | 3.29 |
 | **Total** | **64.65** |
 
-Recommended safety parts, also outside the total: fuse holders with fuses ($8.99) and a 115 C manual-reset cut-off ($13.74, eBay, grade B), $22.73 together. Hawco 311-834 is cheaper at GBP 5.06 before tax and UK shipping. A 130 C cut-off is too hot: a stuck, insulated 220 W bed settles near 124 C. Wire it in the control wire with a relay in the bed supply, as in the [wiring guide](../electronics/WIRING_AND_ELECTRONICS.md). The relay costs $15.30 more. If money is tight, skip something else first.
+The provisional fuse holders and disc add $22.73. That excludes the relay, independent heater protection and any further corrective parts. See the [electrical holds](../docs/BUILD_REVIEW.md).
 
 Tools, solder, heat-shrink and a PC to run Klipper are also assumed.
 

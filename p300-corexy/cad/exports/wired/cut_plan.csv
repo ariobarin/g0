@@ -1,0 +1,37 @@
+ID,Gauge,Conductors,Path_mm,Blank_each_mm,Disposition
+W01a,18 AWG,1,55.86,120,dry fit before cutting
+W01b,18 AWG,1,324.88,390,dry fit before cutting
+W02,18 AWG,1,301.37,370,dry fit before cutting
+W03,18 AWG,1,100.65,170,dry fit before cutting
+W04,18 AWG,1,240.83,310,dry fit before cutting
+W05_bond_01,18 AWG,1,69.13,130,dry fit before cutting
+W05_bond_02,18 AWG,1,119.8,180,dry fit before cutting
+W05_bond_03,18 AWG,1,73.82,140,dry fit before cutting
+W05_bond_04,18 AWG,1,163.98,230,dry fit before cutting
+W05_bond_05,18 AWG,1,73.82,140,dry fit before cutting
+W05_bond_06,18 AWG,1,73.82,140,dry fit before cutting
+W05_bond_07,18 AWG,1,69.13,130,dry fit before cutting
+W05_bond_08,18 AWG,1,55.98,120,dry fit before cutting
+W05_bond_09,18 AWG,1,69.13,130,dry fit before cutting
+W05_bond_10,18 AWG,1,75.66,140,dry fit before cutting
+W05_bond_11,18 AWG,1,55.98,120,dry fit before cutting
+W05_bond_12,18 AWG,1,53.64,120,dry fit before cutting
+W06,14 AWG,2,562.34,630,dry fit before cutting
+W07,14 AWG,2,553.54,620,dry fit before cutting
+W08,22 AWG,1,96.2,160,dry fit before cutting
+W09,14 AWG,2,1149.68,1210,dry fit before cutting
+W10,22 AWG,2,1260.42,1330,dry fit before cutting
+W11,22 AWG,4,844.11,970,dry fit before cutting
+W12,22 AWG,4,479.44,580,dry fit before cutting
+W13,22 AWG,4,103.16,170,dry fit before cutting
+W14,22 AWG,4,1433.05,1510,dry fit before cutting
+W15,22 AWG,4,1439.82,1500,dry fit before cutting
+W16,22 AWG,2,1441.47,1530,dry fit before cutting
+W17,22 AWG,2,1498.88,1560,dry fit before cutting
+W18,22 AWG,2,1487.78,1560,dry fit before cutting
+W19,22 AWG,2,1450.1,1540,dry fit before cutting
+W20,22 AWG,2,32.58,150,measure supplied lead
+W21,USB cable,1,279.92,1500,external USB tail omitted
+W22,22 AWG,2,1287.78,1350,dry fit before cutting
+W23,22 AWG,2,127.09,190,dry fit before cutting
+W24,12 AWG,1,28.55,120,measure supplied lead

@@ -43,8 +43,8 @@ check("Extended = Qty x Unit", not bad, f"mismatches: {bad or 'none'}")
 bad = [r["Item_ID"] for r in rows if not re.fullmatch(r"\d+\.\d\d", r["Unit_Price_USD"])]
 check("Prices are whole cents", not bad, f"bad: {bad or 'none'}")
 total = sum(map(ext, rows))
-check("Total <= $300.00 cap", total <= CAP, f"${total} ({CAP - total} under)")
-check("Total <= $298.00 target", total <= TARGET, f"${total} ({TARGET - total} under)")
+check("Total <= $300.00 cap", total <= CAP, f"${total} ({total - CAP:+} vs cap)")
+check("Total <= $298.00 target", total <= TARGET, f"${total} ({total - TARGET:+} vs target)")
 
 # --- Transparency -------------------------------------------------------------------------
 check("Every line is NEW, OWNED or EXTRA", len(new) + len(own) + len(extra) == len(rows),
@@ -107,9 +107,13 @@ check("M5 nuts and M5x10 screws", need <= 10 * qty["HW-01"] and need <= 20 * qty
 check("M5 axles and lock nuts", 10 * qty["HW-03"] >= 16 and 10 * qty["HW-04"] >= 6 and 20 * qty["HW-05"] >= 20,
       "16 wheel axles, 6 idler axles, 20 lock nuts")
 
-c14 = 650 + 810                          # W07 + W09 in electronics/WIRE_SCHEDULE.csv
-check("14 AWG wire per colour", c14 <= 1524, f"{c14} of 1524 mm")
-green = 140 + 310 + 12 * 120             # W03 + W04 + W05
+with (HERE.parent / "electronics" / "WIRE_SCHEDULE.csv").open(encoding="utf-8-sig") as f:
+    cuts = {r["Wire_ID"]: int(r["Cut_Length_mm"]) for r in csv.DictReader(f)}
+c14 = cuts["W07"] + cuts["W09"]
+stock = 3048 * qty["ELE-06"]
+check("14 AWG per colour, reference only", "10 ft of each" in by_id["ELE-06"]["Spec_Dimensions"] and c14 <= stock,
+      f"{c14} of {stock} mm. Eco has no routed CAD.")
+green = cuts["W03"] + cuts["W04"] + 12 * cuts["W05"]
 check("Green PE conductor", green <= 3000 * qty["ELE-05"], f"{green} of 3000 mm")
 
 # --- Engineering claims made in BUDGET_OPTIONS.md --------------------------------------------

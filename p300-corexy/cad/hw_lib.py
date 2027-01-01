@@ -185,7 +185,7 @@ def gt2_wheel(x, y, zc, flange_d, bore, hub: str | None = None, root_d: float | 
 
 def nema17(x, y, z0, z1, prefix: str) -> list[Part]:
     """NEMA 17, shaft +Z. Body faces at z0..z1."""
-    f = 21.0                                             # 42.0 square; see DESIGN NOTE in xy_gantry
+    f = P.NEMA17_FACE / 2
     def sq(a, b, half, c):
         return cq.Workplane("XY").rect(2 * half, 2 * half).extrude(b - a).edges("|Z").chamfer(c).translate((0, 0, a))
     lam = sq(z0 + 9, z1 - 9, f - 0.15, 4.2)
